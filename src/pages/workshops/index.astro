@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import WorkshopList from "../../components/WorkshopList.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+---
+
+<Base title="Workshops — Spark">
+  <section class="workshops">
+    <header class="workshops-head">
+      <span class="label">Workshops</span>
+      <p>Workshops written and built by the Spark Community</p>
+    </header>
+    <hr class="rule" />
+    <WorkshopList />
+  </section>
+  <SiteFooter />
+</Base>
+
+<style>
+  .workshops {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+  .workshops-head {
+    border: 1px solid var(--rule);
+    background-image: var(--texture);
+    background-repeat: repeat;
+    background-origin: content-box;
+    background-clip: content-box;
+    padding: 12px;
+    font-size: 21px;
+    line-height: 1;
+  }
+  .workshops-head .label {
+    display: block;
+    font-family: var(--mono);
+    font-size: clamp(40px, 8vw, 80px);
+    margin: 8px 0 0 8px;
+  }
+  .workshops-head p {
+    margin: 4px 0 8px 8px;
+  }
+  .rule {
+    margin: 48px 0 96px;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+</style>

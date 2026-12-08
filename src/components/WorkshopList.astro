@@ -1,0 +1,40 @@
+---
+/**
+ * WorkshopList.astro — every workshop from the docs content, as a stack of cards.
+ *
+ * Responsibility: read the hierarchy and render one WorkshopCard per workshop
+ *   (title, description, cover, page count, word count).
+ * Used by: src/pages/workshops/index.astro and, until the new homepage lands,
+ *   src/pages/index.astro.
+ */
+import WorkshopCard from "./WorkshopCard.astro";
+import { loadContent } from "../lib/load-content";
+
+const { hierarchy } = loadContent();
+
+const cards = hierarchy.workshops.map((w) => {
+  const wordCount = [w, ...w.children].reduce(
+    (sum, n) => sum + (n.rawContent ?? "").split(/\s+/).filter(Boolean).length,
+    0,
+  );
+  return {
+    href: w.url,
+    title: w.displayTitle,
+    description: w.description,
+    cover: w.cover,
+    pageCount: 1 + w.children.length,
+    wordCount,
+  };
+});
+---
+
+<div class="workshop-list">
+  {cards.map((c) => <WorkshopCard {...c} />)}
+</div>
+
+<style>
+  .workshop-list {
+    display: grid;
+    gap: 80px;
+  }
+</style>

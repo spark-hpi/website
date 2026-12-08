@@ -1,26 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import WorkshopCard from "../components/WorkshopCard.astro";
+import WorkshopList from "../components/WorkshopList.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import VoxelStar from "../components/VoxelStar.astro";
-import { loadContent } from "../lib/load-content";
-
-const { hierarchy } = loadContent();
-
-const cards = hierarchy.workshops.map((w) => {
-  const wordCount = [w, ...w.children].reduce(
-    (sum, n) => sum + (n.rawContent ?? "").split(/\s+/).filter(Boolean).length,
-    0,
-  );
-  return {
-    href: w.url,
-    title: w.displayTitle,
-    description: w.description,
-    cover: w.cover,
-    pageCount: 1 + w.children.length,
-    wordCount,
-  };
-});
 ---
 
 <Base title="Spark">
@@ -36,7 +18,7 @@ const cards = hierarchy.workshops.map((w) => {
     </div>
     <hr class="home-rule" />
     <div class="workshop-list">
-      {cards.map((c) => <WorkshopCard {...c} />)}
+      <WorkshopList />
     </div>
   </section>
   <SiteFooter />
@@ -91,8 +73,6 @@ const cards = hierarchy.workshops.map((w) => {
   }
   .workshop-list {
     margin-top: 96px;
-    display: grid;
-    gap: 80px;
   }
   .home-rule {
     margin: 48px 0;
