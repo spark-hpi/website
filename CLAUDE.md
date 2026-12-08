@@ -8,8 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev          # astro dev — http://localhost:4321
 npm run build        # static build into dist/
 npm run preview      # serve the built site
-npm run sync-content # git pull (or clone) the workshop content into ./content
-npm run deploy       # sync-content + build + wrangler pages deploy (Cloudflare Pages, project "spark")
+npm run sync         # git pull (or clone) spark-hpi/docs into ./content
 npm test             # vitest run --passWithNoTests
 npm run test:watch   # vitest in watch mode
 npx vitest run path/to/file.test.ts                  # single test file
@@ -18,7 +17,9 @@ npm run generate-link-previews                        # fetch OG metadata for ne
 npm run refresh-link-previews                         # wipe src/data/link-previews.json, then regenerate it from scratch
 ```
 
-Requires Node ≥ 22.12 and a `.env` with `CONTENT_PATH` pointing at the workshop Markdown folder. The canonical content is the separate repo **github.com/spark-hpi/docs**; `npm run sync-content` clones/pulls it into `./content` (gitignored), and `.env` sets `CONTENT_PATH=./content/res`. Without `CONTENT_PATH`, `loadContent()` throws and the site cannot build.
+Requires Node ≥ 22.12, Git LFS, and a `.env` with `CONTENT_PATH` pointing at the workshop Markdown folder. The canonical content is the separate repo **github.com/spark-hpi/docs**; `npm run sync` clones/pulls it into `./content` (gitignored), and `.env` sets `CONTENT_PATH=./content/res` (see `.env.example`). Without `CONTENT_PATH`, `loadContent()` throws and the site cannot build. The docs repo stores images in LFS: without `git lfs pull` they are pointer files and the build fails with `NoImageMetadata`.
+
+**Deploy:** `.github/workflows/pages.yaml` builds and deploys to GitHub Pages (custom domain spark-hpi.de) on every push to `main`, so work on branches. A push to the docs repo's `main` triggers a rebuild via `repository_dispatch` (`content-updated`).
 
 ## Architecture
 
@@ -76,5 +77,5 @@ The animated star on the homepage is a Three.js voxel system, loaded only on cap
 
 - Tests live alongside source as `*.test.ts` and run in node (`vitest.config.ts`). Pure logic modules (slugify, sort-key, hierarchy, frontmatter, remark plugins, voxel math) have unit tests; rendering/Astro layers don't.
 - TypeScript is `astro/tsconfigs/strict`. No build-time TS check beyond what Astro runs.
-- The repo uses Astro v6 with no integrations configured.
+- The repo uses Astro v6; the only integration is `@astrojs/sitemap` (needs `site` in `astro.config.mjs`).
 - Do not add a `Co-Authored-By: Claude` trailer to commits — the user wants human-only attribution.
