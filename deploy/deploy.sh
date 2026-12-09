@@ -46,6 +46,10 @@ ls -1dt "$sites"/spark/releases/*/ | tail -n +$((keep + 1)) | while read -r old;
   [ "$(realpath "$old")" = "$(realpath "$sites/spark/current")" ] || rm -rf "$old"
 done
 
-code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: spark-hpi.de' http://127.0.0.1/)
-[ "$code" = 200 ] || { echo "spark-hpi.de answers $code" >&2; exit 1; }
-echo "spark-hpi.de answers 200"
+# The catch-all Maker Night site also answers 200, so compare the page itself
+if curl -fsS -H 'Host: spark-hpi.de' http://127.0.0.1/ | cmp -s - "$sites/spark/current/index.html"; then
+  echo "spark-hpi.de serves this release"
+else
+  echo "spark-hpi.de does not serve this release (is SITES_DIR mounted into $web?)" >&2
+  exit 1
+fi
