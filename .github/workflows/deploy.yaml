@@ -1,0 +1,68 @@
+name: Deploy
+
+# Builds the site on GitHub's machines and puts it live on the spark VM, where the
+# Maker Night stack's Caddy serves it (see deploy/spark.caddy and deploy/deploy.sh).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Sent by spark-hpi/docs on every push to its main, so new workshop content goes live
+  repository_dispatch:
+    types: [content-updated]
+
+permissions:
+  contents: read
+
+# One deploy at a time, and none cancelled halfway through
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out the workshop content
+        uses: actions/checkout@v7
+        with:
+          repository: spark-hpi/docs
+          path: content
+          lfs: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          CONTENT_PATH: content/res
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: |
+            dist
+            deploy/spark.caddy
+          retention-days: 7
+
+  # Runs on the server itself: a self-hosted runner on the spark VM, registered for
+  # the spark-hpi org with the label spark-deploy, as the user that owns ~/sites.
+  deploy:
+    needs: build
+    runs-on: [self-hosted, spark-deploy]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: deploy
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+
+      - run: deploy/deploy.sh "$RUNNER_TEMP/site"
