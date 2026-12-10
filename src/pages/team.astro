@@ -1,0 +1,105 @@
+---
+/** /team — the people behind Spark. Data: src/content/team.yaml. */
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PixelAvatar from "../components/PixelAvatar.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { CLUB } from "../data/club";
+
+const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.order);
+const speakers = team.filter((m) => m.data.group === "speakers");
+const core = team.filter((m) => m.data.group === "core");
+---
+
+<Base title="Team — Spark" description="The people who run Spark, the student maker club at HPI.">
+  <main class="page">
+    <header class="page-head">
+      <p class="label">Team</p>
+      <h1 class="display">The people behind Spark</h1>
+      <p class="lede">
+        Spark is run by students, for students. More than 80 members build with
+        us; these are the people who keep it going.
+      </p>
+    </header>
+
+    <section aria-labelledby="speakers">
+      <SectionHead index="01" id="speakers" title="Club speakers" />
+      <ul class="people">
+        {
+          speakers.map((m) => (
+            <li>
+              <div class="avatar">
+                <PixelAvatar colorway={m.data.colorway} seed={m.data.name} />
+              </div>
+              <p class="name">{m.data.name}</p>
+              <p class="label">{m.data.role}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      core.length > 0 && (
+        <section class="section" aria-labelledby="core">
+          <SectionHead index="02" id="core" title="Core team" />
+          <ul class="people">
+            {core.map((m) => (
+              <li>
+                <div class="avatar">
+                  <PixelAvatar colorway={m.data.colorway} seed={m.data.name} />
+                </div>
+                <p class="name">{m.data.name}</p>
+                <p class="label">{m.data.role}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="section contact">
+      <p>
+        Questions, ideas, or want to help organise? Write to the club speakers
+        at <a href={`mailto:${CLUB.email}`}>{CLUB.email}</a>, or say hi on a
+        Tuesday.
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 20px;
+  }
+  @media (min-width: 900px) {
+    .people {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 48px 32px;
+    }
+  }
+  .avatar {
+    border: 1px solid var(--rule);
+    background-image: var(--texture);
+    padding: 8px;
+  }
+  .name {
+    margin: 16px 0 2px;
+    font-family: var(--mono);
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  .label {
+    margin: 0;
+  }
+  .contact p {
+    max-width: 55ch;
+    font-size: 22px;
+    line-height: 1.45;
+  }
+</style>

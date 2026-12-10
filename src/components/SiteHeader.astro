@@ -2,16 +2,27 @@
 /**
  * SiteHeader.astro — the top bar: brand mark and the main navigation.
  *
- * Responsibility: the site-wide nav. NAV is the one list of top-level sections;
- *   add Team / Events / Blog here when their pages exist. The link for the
- *   section the current page belongs to gets aria-current="page".
+ * Responsibility: the site-wide nav. NAV is the one list of top-level sections.
+ *   Blog joins it once a published post exists. The link for the section the
+ *   current page belongs to gets aria-current="page".
  * Used by: src/layouts/Base.astro (every page).
  */
 import { WORKSHOPS_BASE } from "../lib/routes";
+import Wordmark from "./Wordmark.astro";
+
+// Checked with a plain glob, not getCollection("blog"): Astro warns on every
+// page that queries an empty collection.
+const posts = import.meta.glob<{ frontmatter: { draft?: boolean } }>(
+  ["../content/blog/**/*.md", "!../content/blog/**/_*.md"],
+  { eager: true },
+);
+const hasPosts = Object.values(posts).some((p) => !p.frontmatter.draft);
 
 const NAV = [
+  { href: "/events", label: "Events" },
+  { href: "/team", label: "Team" },
   { href: WORKSHOPS_BASE, label: "Workshops" },
-  { href: "/info", label: "Info" },
+  ...(hasPosts ? [{ href: "/blog", label: "Blog" }] : []),
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -25,7 +36,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
         d="M125.5 9C125.5 9 126.082 65.3023 151.611 80.0986C177.139 94.8949 226 67.25 226 67.25C226 67.25 177.721 95.9074 177.721 125.5C177.721 155.093 226 183.75 226 183.75C226 183.75 177.139 156.105 151.611 170.901C126.082 185.698 125.5 242 125.5 242C125.5 242 124.918 185.698 99.3893 170.901C73.8609 156.105 25 183.75 25 183.75C25 183.75 73.2787 155.093 73.2787 125.5C73.2787 95.9074 25 67.25 25 67.25C25 67.25 73.8609 94.8949 99.3893 80.0986C124.918 65.3023 125.5 9 125.5 9Z"
       ></path>
     </svg>
-    <span>Spark</span>
+    <Wordmark variant="spark" />
   </a>
   <nav aria-label="Main">
     <ul>
@@ -71,14 +82,21 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     color: var(--fg);
     text-decoration: none;
   }
-  .brand svg {
-    width: 20px;
-    height: 20px;
+  .brand > svg {
+    width: 22px;
+    height: 22px;
     fill: currentColor;
+  }
+  .brand :global(.wordmark) {
+    width: 62px;
+    /* the p's descender hangs below; nudge so the x-height sits on the star's centre */
+    margin-top: 5px;
   }
   nav ul {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px 20px;
     margin: 0;
     padding: 0;
     list-style: none;

@@ -1,0 +1,56 @@
+---
+/**
+ * SectionHead.astro — the numbered section label with a hatched rule:
+ *   01  WHAT WE DO  ////////////////////  ALL EVENTS →
+ */
+interface Props {
+  index?: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+  id?: string;
+}
+const { index, title, href, linkLabel, id } = Astro.props;
+---
+
+<div class="section-head">
+  {index && <span class="sh-index">{index}</span>}
+  <h2 id={id}>{title}</h2>
+  <span class="sh-rule" aria-hidden="true"></span>
+  {href && <a href={href}>{linkLabel ?? "More"} →</a>}
+</div>
+
+<style>
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sh-index {
+    color: var(--muted);
+  }
+  h2 {
+    margin: 0;
+    font: inherit;
+    white-space: nowrap;
+  }
+  .sh-rule {
+    flex: 1;
+    height: 8px;
+    background-image: var(--texture);
+    min-width: 24px;
+  }
+  a {
+    color: var(--link);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

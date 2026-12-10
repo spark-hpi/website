@@ -57,6 +57,84 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* ── Page furniture shared by the club pages ── */
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px;
+}
+@media (min-width: 640px) {
+  .page {
+    padding: 32px;
+  }
+}
+/* Small uppercase mono label, the site's meta voice */
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+/* Big pixel-font headline (Departure Mono) */
+.display {
+  font-family: var(--mono);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.section {
+  margin-top: 96px;
+}
+@media (min-width: 1024px) {
+  .section {
+    margin-top: 144px;
+  }
+}
+.page-head {
+  margin: 32px 0 64px;
+  max-width: 900px;
+}
+.page-head .display {
+  font-size: clamp(48px, 9vw, 112px);
+  margin-top: 12px;
+}
+.page-head .lede {
+  font-size: 22px;
+  line-height: 1.45;
+  margin: 24px 0 0;
+  max-width: 40ch;
+}
+/* Buttons: a mono label in a 1px box; .btn-solid is filled with ink */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  padding: 10px 14px;
+}
+.btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-solid {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-solid:hover {
+  background: var(--link);
+  border-color: var(--link);
+  color: #fff;
+}
+
 /* ── Syntax highlighting (GitHub light / dark) ── */
 pre code.hljs {
   display: block;

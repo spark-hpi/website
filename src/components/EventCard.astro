@@ -1,0 +1,88 @@
+---
+/**
+ * EventCard.astro — one event in a grid: Lens cover, date, kind, title, summary.
+ */
+import type { CollectionEntry } from "astro:content";
+import Lens from "./Lens.astro";
+import { formatDateRange, isoDate } from "../lib/club";
+
+interface Props {
+  event: CollectionEntry<"events">;
+  headingLevel?: 2 | 3;
+}
+const { event, headingLevel = 3 } = Astro.props;
+const { title, date, endDate, kind, location, summary, cover, colorway } = event.data;
+const H = `h${headingLevel}` as "h2" | "h3";
+---
+
+<a class="event-card" href={`/events/${event.id}`}>
+  {
+    cover ? (
+      <Lens name={cover} alt="" colorway={colorway} />
+    ) : (
+      <div class="ec-blank" aria-hidden="true" />
+    )
+  }
+  <div class="ec-meta">
+    <time datetime={isoDate(date)}>{formatDateRange(date, endDate)}</time>
+    <span>{kind}</span>
+  </div>
+  <H class="ec-title">{title}</H>
+  <p class="ec-summary">{summary}</p>
+  <p class="ec-where">{location}</p>
+</a>
+
+<style>
+  .event-card {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .event-card:hover :global(.lens-frame) {
+    border-color: var(--fg);
+  }
+  .event-card:hover .ec-title {
+    color: var(--link);
+  }
+  .ec-blank {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--rule);
+    background-image: var(--texture);
+  }
+  .ec-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .ec-title {
+    margin: 10px 0 0;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .ec-summary {
+    margin: 10px 0 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .ec-where {
+    margin: 12px 0 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+</style>

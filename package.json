@@ -15,7 +15,8 @@
     "generate-link-previews": "tsx scripts/generate-link-previews.ts",
     "refresh-link-previews": "rm -f src/data/link-previews.json && echo '{}' > src/data/link-previews.json && npm run generate-link-previews",
     "test": "vitest run --passWithNoTests",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lens": "tsx scripts/spark-lens.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
