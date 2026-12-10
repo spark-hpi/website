@@ -2,7 +2,7 @@
  * colorways.ts — the Spark Lens colorways: six colours each, sampled from
  * Nextcloud 07_assets/motion/brand/colorways.png (the Figma "Spark_Design" export).
  *
- * Used by: scripts/spark-lens.ts (dithers photos into a colorway) and the event
+ * Used by: scripts/spark-lens.ts (tints photos into a colorway) and the event
  *   pages (an event's accent colours). Purple (P1 Nightshade) is Maker Night only.
  * Order is as in the source chart; spark-lens sorts by brightness itself.
  */
