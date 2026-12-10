@@ -12,8 +12,6 @@
   --serif: "EB Garamond", "Iowan Old Style", Garamond, "Times New Roman", serif;
   --mono:
     "Departure Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --display: "Clash Grotesk", system-ui, sans-serif;
-  --logo: "Epoch";
 }
 
 :root[data-theme="dark"] {

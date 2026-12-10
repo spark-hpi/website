@@ -82,12 +82,12 @@ async function doBuild(
   for (const node of hierarchy.byFilename.values()) {
     const root = hierarchy.byFilename.get(node.workshopRootFilename)!;
     const wsTitle = root.displayTitle;
-    const wsSlug = root.slug;
+    const wsUrl = root.url;
     const nodeTitle = node.displayTitle;
     const tree = parse(node.rawContent ?? "");
 
     if (node.depth === 0) {
-      out[`/${wsSlug}`] = {
+      out[wsUrl] = {
         kind: "workshop",
         tag: "WORKSHOP",
         title: wsTitle,
@@ -96,7 +96,7 @@ async function doBuild(
         image: node.cover,
       };
       for (const h of headingsWithExcerpts(tree)) {
-        out[`/${wsSlug}#${slugify(h.text)}`] = {
+        out[`${wsUrl}#${slugify(h.text)}`] = {
           kind: "chapter",
           tag: "CHAPTER",
           title: h.text,
@@ -105,14 +105,14 @@ async function doBuild(
       }
     } else if (node.depth === 1) {
       const chapterSlug = node.slug;
-      out[`/${wsSlug}#${chapterSlug}`] = {
+      out[`${wsUrl}#${chapterSlug}`] = {
         kind: "chapter",
         tag: "CHAPTER",
         title: nodeTitle,
         excerpt: firstParagraph(tree),
       };
       for (const h of headingsWithExcerpts(tree)) {
-        out[`/${wsSlug}#${slugify(h.text)}`] = {
+        out[`${wsUrl}#${slugify(h.text)}`] = {
           kind: "chapter",
           tag: "CHAPTER",
           title: h.text,
@@ -120,15 +120,14 @@ async function doBuild(
         };
       }
     } else {
-      const subSlug = node.slug;
-      out[`/${wsSlug}/${subSlug}`] = {
+      out[node.url] = {
         kind: "subpage",
         tag: "PAGE",
         title: nodeTitle,
         excerpt: firstParagraph(tree),
       };
       for (const h of headingsWithExcerpts(tree)) {
-        out[`/${wsSlug}/${subSlug}#${slugify(h.text)}`] = {
+        out[`${node.url}#${slugify(h.text)}`] = {
           kind: "chapter",
           tag: "CHAPTER",
           title: h.text,

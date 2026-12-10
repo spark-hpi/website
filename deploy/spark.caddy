@@ -1,0 +1,28 @@
+# spark-hpi.de on the spark VM.
+#
+# The Maker Night stack's Caddy (makernight26-website) owns port 80 there and
+# imports every *.caddy file in SITES_DIR (~/sites, mounted at /srv/sites). The
+# netrunner proxy in front terminates HTTPS and passes plain HTTP on, so these
+# blocks are http:// and Caddy fetches no certificates for them.
+# deploy/deploy.sh copies this file to ~/sites/spark.caddy and the build to
+# ~/sites/spark/current.
+
+http://spark-hpi.de {
+	root * /srv/sites/spark/current
+	encode zstd gzip
+
+	# Astro's bundles carry a content hash in their name, so they never change
+	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+
+	file_server
+
+	handle_errors 404 {
+		root * /srv/sites/spark/current
+		rewrite * /404.html
+		file_server
+	}
+}
+
+http://www.spark-hpi.de {
+	redir https://spark-hpi.de{uri} permanent
+}

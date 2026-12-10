@@ -29,17 +29,26 @@ export function nodeSlug(node: TitledFile): string {
   return slugify(displayTitle(node));
 }
 
+/** Where the workshop docs live on the site. Every workshop URL starts here. */
+export const WORKSHOPS_BASE = "/workshops";
+
+/** A workshop's own URL, from its slug: "/workshops/<slug>". */
+export function workshopUrl(workshopSlug: string): string {
+  return `${WORKSHOPS_BASE}/${workshopSlug}`;
+}
+
 /**
  * A node's absolute site URL, given the slug of the workshop it belongs to:
- *   Workshop (tier 0) → /workshop
- *   Chapter  (tier 1) → /workshop#chapter   (chapters render inline on the workshop page)
- *   Subpage  (tier 2) → /workshop/subpage
+ *   Workshop (tier 0) → /workshops/workshop
+ *   Chapter  (tier 1) → /workshops/workshop#chapter   (chapters render inline on the workshop page)
+ *   Subpage  (tier 2) → /workshops/workshop/subpage
  */
 export function nodeUrl(
   node: { depth: 0 | 1 | 2; slug: string },
   workshopSlug: string,
 ): string {
-  if (node.depth === 0) return `/${workshopSlug}`;
-  if (node.depth === 1) return `/${workshopSlug}#${node.slug}`;
-  return `/${workshopSlug}/${node.slug}`;
+  const base = workshopUrl(workshopSlug);
+  if (node.depth === 0) return base;
+  if (node.depth === 1) return `${base}#${node.slug}`;
+  return `${base}/${node.slug}`;
 }

@@ -1,0 +1,48 @@
+---
+/**
+ * CodeCopy.astro — a copy button on every highlighted code block.
+ *
+ * Responsibility: wrap each `pre > code.hljs` (rehype-highlight output) in a
+ *   .code-block div and add a copy-to-clipboard button. Styles live in
+ *   global.css (.code-block, .copy-btn).
+ * Used by: src/layouts/Docs.astro (workshop pages only).
+ */
+---
+
+<script is:inline>
+  (() => {
+    const attach = () => {
+      const blocks = document.querySelectorAll("pre > code.hljs");
+      for (const code of blocks) {
+        const pre = code.parentElement;
+        if (!pre || pre.parentElement?.classList.contains("code-block"))
+          continue;
+        const wrap = document.createElement("div");
+        wrap.className = "code-block";
+        pre.replaceWith(wrap);
+        wrap.appendChild(pre);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.setAttribute("aria-label", "Copy code");
+        btn.innerHTML =
+          '<span class="copy-icon" aria-hidden="true"></span><span class="copy-done" aria-hidden="true">✓</span>';
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent ?? "");
+            btn.dataset.copied = "true";
+            setTimeout(() => {
+              delete btn.dataset.copied;
+            }, 1500);
+          } catch (_) {}
+        });
+        wrap.appendChild(btn);
+      }
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", attach);
+    } else {
+      attach();
+    }
+  })();
+</script>

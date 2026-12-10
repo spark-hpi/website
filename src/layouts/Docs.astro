@@ -1,0 +1,25 @@
+---
+/**
+ * Docs.astro — the shell for workshop pages: Base plus the docs-only behavior.
+ *
+ * Responsibility: everything workshop pages need that the rest of the site
+ *   doesn't: link-preview popovers (LinkPreviews) and code-block copy buttons
+ *   (CodeCopy). Keeping them here means the homepage, team, events and blog
+ *   pages don't load the whole workshop content or the preview map.
+ * Used by: src/pages/workshops/[workshop]/index.astro and [subpage].astro.
+ */
+import Base from "./Base.astro";
+import LinkPreviews from "../components/LinkPreviews.astro";
+import CodeCopy from "../components/CodeCopy.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+---
+
+<Base {...Astro.props}>
+  <slot />
+  <LinkPreviews />
+  <CodeCopy />
+</Base>

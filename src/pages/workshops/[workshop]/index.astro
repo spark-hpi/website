@@ -1,21 +1,21 @@
 ---
-import Base from "../../layouts/Base.astro";
-import BackLink from "../../components/BackLink.astro";
-import WorkshopHero from "../../components/WorkshopHero.astro";
-import TocRail from "../../components/TocRail.astro";
-import ScrollSpy from "../../components/ScrollSpy.astro";
-import SiteFooter from "../../components/SiteFooter.astro";
-import ChapterDivider from "../../components/ChapterDivider.astro";
-import Prose from "../../components/Prose.astro";
+import Docs from "../../../layouts/Docs.astro";
+import BackLink from "../../../components/BackLink.astro";
+import WorkshopHero from "../../../components/WorkshopHero.astro";
+import TocRail from "../../../components/TocRail.astro";
+import ScrollSpy from "../../../components/ScrollSpy.astro";
+import ChapterDivider from "../../../components/ChapterDivider.astro";
+import Prose from "../../../components/Prose.astro";
 import { getCollection, render } from "astro:content";
-import { loadContent } from "../../lib/load-content";
-import { buildWorkshopToc } from "../../lib/toc";
+import { loadContent } from "../../../lib/load-content";
+import { buildWorkshopToc } from "../../../lib/toc";
 import {
   collectLinkedPages,
   integrateLinkedIntoToc,
   splitGlossary,
-} from "../../lib/links";
-import { countWords } from "../../lib/word-count";
+} from "../../../lib/links";
+import { countWords } from "../../../lib/word-count";
+import { WORKSHOPS_BASE } from "../../../lib/routes";
 
 export async function getStaticPaths() {
   const { hierarchy } = loadContent();
@@ -75,9 +75,9 @@ const wordCount = [workshop, ...workshop.children].reduce(
 );
 ---
 
-<Base title={`${title} — Spark`}>
+<Docs title={`${title} — Spark`}>
   <section class="ws-page">
-    <BackLink href="/" label="Workshops" />
+    <BackLink href={WORKSHOPS_BASE} label="Workshops" />
     <WorkshopHero
       title={title}
       authors={workshop.authors}
@@ -105,8 +105,7 @@ const wordCount = [workshop, ...workshop.children].reduce(
     </div>
   </section>
   <ScrollSpy items={toc} />
-  <SiteFooter />
-</Base>
+</Docs>
 
 <style>
   .ws-page {

@@ -8,8 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev          # astro dev — http://localhost:4321
 npm run build        # static build into dist/
 npm run preview      # serve the built site
-npm run sync-content # git pull (or clone) the workshop content into ./content
-npm run deploy       # sync-content + build + wrangler pages deploy (Cloudflare Pages, project "spark")
+npm run sync         # git pull (or clone) spark-hpi/docs into ./content
 npm test             # vitest run --passWithNoTests
 npm run test:watch   # vitest in watch mode
 npx vitest run path/to/file.test.ts                  # single test file
@@ -18,11 +17,13 @@ npm run generate-link-previews                        # fetch OG metadata for ne
 npm run refresh-link-previews                         # wipe src/data/link-previews.json, then regenerate it from scratch
 ```
 
-Requires Node ≥ 22.12 and a `.env` with `CONTENT_PATH` pointing at the workshop Markdown folder. The canonical content is the separate repo **github.com/spark-hpi/docs**; `npm run sync-content` clones/pulls it into `./content` (gitignored), and `.env` sets `CONTENT_PATH=./content/res`. Without `CONTENT_PATH`, `loadContent()` throws and the site cannot build.
+Requires Node ≥ 22.12, Git LFS, and a `.env` with `CONTENT_PATH` pointing at the workshop Markdown folder. The canonical content is the separate repo **github.com/spark-hpi/docs**; `npm run sync` clones/pulls it into `./content` (gitignored), and `.env` sets `CONTENT_PATH=./content/res` (see `.env.example`). Without `CONTENT_PATH`, `loadContent()` throws and the site cannot build. The docs repo stores images in LFS: without `git lfs pull` they are pointer files and the build fails with `NoImageMetadata`.
+
+**Deploy:** `.github/workflows/pages.yaml` builds and deploys to GitHub Pages (custom domain spark-hpi.de) on every push to `main`, so work on branches. A push to the docs repo's `main` triggers a rebuild via `repository_dispatch` (`content-updated`).
 
 ## Architecture
 
-This is a static Astro site that compiles a folder of Obsidian-flavored Markdown into a workshop site. The Markdown source lives **outside** the repo at `CONTENT_PATH`; the repo only contains the build pipeline.
+This is a static Astro site: the club homepage of Spark, with the workshop docs as one section under `/workshops`. The workshops are a folder of Obsidian-flavored Markdown that lives **outside** the repo at `CONTENT_PATH` (the docs repo); this repo holds the site and the build pipeline. Club content (team, events, later blog) goes into this repo as Astro content collections.
 
 ### Content pipeline
 
@@ -47,16 +48,20 @@ Pipeline order (after Astro's parse + GFM):
 
 ### Link previews (hover popovers)
 
-`src/lib/previews.ts` exports two entry points. `buildPreviewMap` (memoized) runs at build time inside `Base.astro`: it walks every node to register internal preview entries (workshop / chapter / subpage / heading-anchored) and reads external-link metadata from the committed cache — it never touches the network, so `astro dev`/`astro build` startup isn't blocked on OpenGraph fetches. `generateLinkPreviews` does the actual fetching: it's invoked by `scripts/generate-link-previews.ts` (`npm run generate-link-previews`), which walks the same hierarchy, fetches OpenGraph metadata for any external `https?://` link not already cached (or whose cached failure is stale), and writes `src/data/link-previews.json`. Failed fetches are remembered for 7 days. `npm run refresh-link-previews` wipes the cache and re-runs the generator.
+`src/lib/previews.ts` exports two entry points. `buildPreviewMap` (memoized) runs at build time inside `LinkPreviews.astro` (workshop pages only, via `Docs.astro`): it walks every node to register internal preview entries (workshop / chapter / subpage / heading-anchored) and reads external-link metadata from the committed cache — it never touches the network, so `astro dev`/`astro build` startup isn't blocked on OpenGraph fetches. `generateLinkPreviews` does the actual fetching: it's invoked by `scripts/generate-link-previews.ts` (`npm run generate-link-previews`), which walks the same hierarchy, fetches OpenGraph metadata for any external `https?://` link not already cached (or whose cached failure is stale), and writes `src/data/link-previews.json`. Failed fetches are remembered for 7 days. `npm run refresh-link-previews` wipes the cache and re-runs the generator.
 
-The preview map is serialized into a `<script type="application/json" id="link-previews">` tag in `Base.astro`; an inline script wires hover behavior. Anchor keys come from `rehype-link-preview-keys.ts`, which adds `data-preview-key` attributes during rendering.
+The preview map is serialized into a `<script type="application/json" id="link-previews">` tag by `LinkPreviews.astro`; an inline script there wires hover behavior. Anchor keys come from `rehype-link-preview-keys.ts`, which adds `data-preview-key` attributes during rendering.
 
-### Routing
+### Routing and layouts
 
-- `src/pages/index.astro` — homepage with workshop cards
-- `src/pages/[workshop]/index.astro` — workshop page; `getStaticPaths` lists every depth-0 node
-- `src/pages/[workshop]/[subpage].astro` — depth-2 subpages
-- Slugs: `slugify(stripNumericPrefix(title || shortName(filename)))` — so `"01 My Workshop.md"` → `/my-workshop`. The wiki resolver and route generation MUST use the same slug rules.
+- `src/pages/index.astro` — homepage (still the old hero + workshop cards until the new homepage lands)
+- `src/pages/workshops/index.astro` — workshop list (`WorkshopList.astro`)
+- `src/pages/workshops/[workshop]/index.astro` — workshop page; `getStaticPaths` lists every depth-0 node
+- `src/pages/workshops/[workshop]/[subpage].astro` — depth-2 subpages
+- `src/pages/info.astro`, `src/pages/404.astro`
+- Workshop URLs come from `src/lib/routes.ts`: `WORKSHOPS_BASE` (`/workshops`) + `workshopUrl()`/`nodeUrl()`, precomputed onto `node.url` by `hierarchy.ts`. Build URLs from `node.url`, never by hand. Slugs: `slugify(stripNumericPrefix(title || shortName(filename)))` — so `"01 My Workshop.md"` → `/workshops/my-workshop`. The wiki resolver and route generation MUST use the same slug rules.
+- `astro.config.mjs` generates `redirects` from every old root-level workshop URL (`/how-to-home-server/...`) to its `/workshops/...` URL (static meta-refresh pages; the sitemap skips them).
+- **Layouts:** `Base.astro` = head, pre-paint theme script, `SiteHeader` (nav; the `NAV` list is the one place to add sections) and `SiteFooter`. Pages must not render header/footer themselves. `Docs.astro` wraps Base for workshop pages and adds `LinkPreviews` + `CodeCopy`, so non-docs pages don't ship the preview map.
 
 ### Voxel hero (`src/components/voxel/`)
 
@@ -76,5 +81,5 @@ The animated star on the homepage is a Three.js voxel system, loaded only on cap
 
 - Tests live alongside source as `*.test.ts` and run in node (`vitest.config.ts`). Pure logic modules (slugify, sort-key, hierarchy, frontmatter, remark plugins, voxel math) have unit tests; rendering/Astro layers don't.
 - TypeScript is `astro/tsconfigs/strict`. No build-time TS check beyond what Astro runs.
-- The repo uses Astro v6 with no integrations configured.
+- The repo uses Astro v6; the only integration is `@astrojs/sitemap` (needs `site` in `astro.config.mjs`).
 - Do not add a `Co-Authored-By: Claude` trailer to commits — the user wants human-only attribution.

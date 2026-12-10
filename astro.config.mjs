@@ -17,6 +17,7 @@ import {
   rehypeImagePaths,
 } from "./src/lib/rehype-markdown.ts";
 import { rehypeLinkPreviewKeys } from "./src/lib/rehype-link-preview-keys.ts";
+import { WORKSHOPS_BASE } from "./src/lib/routes.ts";
 
 /*
  * astro.config.mjs — wires the native markdown pipeline + content sync.
@@ -55,13 +56,26 @@ function resolvePageBase(filePath) {
   const node = hierarchy.byFilename.get(rel);
   if (!node) return undefined;
   const root = hierarchy.byFilename.get(node.workshopRootFilename);
-  return node.depth === 2 ? `/${root.slug}/${node.slug}` : `/${root.slug}`;
+  return node.depth === 2 ? node.url : root.url;
+}
+
+// Workshops used to live at the site root (/how-to-home-server). They moved
+// under WORKSHOPS_BASE; redirect every old workshop and subpage URL so links
+// shared before the move keep working. Chapters are #anchors on the workshop
+// page, so the workshop redirect covers them.
+const redirects = {};
+if (hierarchy) {
+  for (const node of hierarchy.byFilename.values()) {
+    if (node.depth === 1) continue;
+    redirects[node.url.slice(WORKSHOPS_BASE.length)] = node.url;
+  }
 }
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://spark-hpi.de",
   integrations: [sitemap()],
+  redirects,
   markdown: {
     syntaxHighlight: false,
     processor: unified({

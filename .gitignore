@@ -1,58 +1,26 @@
-# worktrees
-.worktrees/
-
-# build output
-dist/
-
-# generated types
-.astro/
-
 # dependencies
 node_modules/
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# build output
+dist/
+.astro/
 
+# copied from CONTENT_PATH by src/lib/copy-images.ts at build time
+public/images/
 
-# environment variables
+# workshop content: checkout of github.com/spark-hpi/docs (see .env.example)
+/content
+
+# environment
 .env
 .env.production
 
-# macOS-specific files
-.DS_Store
+# logs
+npm-debug.log*
 
-# jetbrains setting folder
+# editors, OS, tools
+.DS_Store
 .idea/
-
-# project additions
-.env
-.DS_Store
-mock.html
-pretty.html
-pretty.css
-chapter.html
-e36a228c4137a305.css
-Making Software.html
-Making Software: What is a color space?.html
-texture.svg
-DepartureMono-1.500/
-website/
-docs/
-
-# Tooling
-bun.lock
-
-# build output — populated by copy-images.ts from CONTENT_PATH at build time
-public/images/
-
-# workshop content — checkout of github.com/spark-hpi/docs (see .env.example)
-content/
-
-# playwright mcp test artifacts
-.playwright-mcp/
-
-# claude code local state
+.worktrees/
 .claude/
+.playwright-mcp/

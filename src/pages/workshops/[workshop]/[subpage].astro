@@ -1,18 +1,17 @@
 ---
-import Base from "../../layouts/Base.astro";
-import BackLink from "../../components/BackLink.astro";
-import TocRail from "../../components/TocRail.astro";
-import ScrollSpy from "../../components/ScrollSpy.astro";
-import SiteFooter from "../../components/SiteFooter.astro";
-import Prose from "../../components/Prose.astro";
+import Docs from "../../../layouts/Docs.astro";
+import BackLink from "../../../components/BackLink.astro";
+import TocRail from "../../../components/TocRail.astro";
+import ScrollSpy from "../../../components/ScrollSpy.astro";
+import Prose from "../../../components/Prose.astro";
 import { getCollection, render } from "astro:content";
-import { loadContent } from "../../lib/load-content";
-import { headingsToToc } from "../../lib/toc";
+import { loadContent } from "../../../lib/load-content";
+import { headingsToToc } from "../../../lib/toc";
 import {
   collectLinkedPages,
   integrateLinkedIntoToc,
   splitGlossary,
-} from "../../lib/links";
+} from "../../../lib/links";
 
 export async function getStaticPaths() {
   const { hierarchy } = loadContent();
@@ -49,7 +48,7 @@ const { glossary, regular } = splitGlossary(linked);
 const toc = integrateLinkedIntoToc(headingsToToc(headings), regular);
 ---
 
-<Base title={`${subTitle} — ${workshopTitle} — Spark`}>
+<Docs title={`${subTitle} — ${workshopTitle} — Spark`}>
   <section class="ws-page">
     <BackLink href={root.url} label={workshopTitle} />
     <header class="sub-hero">
@@ -62,8 +61,7 @@ const toc = integrateLinkedIntoToc(headingsToToc(headings), regular);
     </div>
   </section>
   <ScrollSpy items={toc} />
-  <SiteFooter />
-</Base>
+</Docs>
 
 <style>
   .ws-page { max-width: 1400px; margin: 0 auto; padding: 16px; }

@@ -1,12 +1,16 @@
 # Spark
 
-Source for the Spark workshop site. Workshops are authored in Markdown
-(Obsidian-flavored: wikilinks, `up:` frontmatter, callouts) and compiled into
-a static Astro site.
+Source for [spark-hpi.de](https://spark-hpi.de), the website of Spark, a maker
+club at the Hasso Plattner Institute. Workshops are authored in Markdown
+(Obsidian-flavored: wikilinks, `up:` frontmatter, callouts) in
+[spark-hpi/docs](https://github.com/spark-hpi/docs) and compiled into a static
+Astro site.
 
 ## Prerequisites
 
 - Node.js ≥ 22.12
+- Git LFS (the docs repo stores its images in LFS; without it the build fails
+  with `NoImageMetadata`)
 - The workshop content. The canonical source is the separate repo
   **github.com/spark-hpi/docs** (workshops live under its `res/` folder).
 
@@ -14,9 +18,8 @@ a static Astro site.
 
 ```sh
 npm install
-git clone https://github.com/spark-hpi/docs.git content   # content/ is gitignored
-cp .env.example .env
-# set CONTENT_PATH=./content/res in .env
+npm run sync          # clones spark-hpi/docs into ./content (gitignored)
+cp .env.example .env  # sets CONTENT_PATH=./content/res
 npm run dev
 ```
 
@@ -75,12 +78,17 @@ workshop whose name matches their enclosing folder.
 npm run dev       # dev server at http://localhost:4321 with hot reload
 npm run build     # static build into dist/
 npm run preview   # preview the built site locally
-npm run deploy    # build + deploy to Cloudflare Pages (project "spark")
+npm run sync      # pull (or clone) the docs repo into ./content
 npm test          # vitest
 ```
 
-To publish the latest content, refresh your `./content` checkout
-(`git -C content pull`) and run `npm run deploy`.
+## Deployment
+
+`.github/workflows/pages.yaml` builds and deploys to GitHub Pages on every
+push to `main` (custom domain spark-hpi.de). It checks out spark-hpi/docs with
+LFS and builds with `CONTENT_PATH=content/res`. A push to the docs repo's
+`main` triggers a rebuild through a `repository_dispatch` event
+(`content-updated`), so new content goes live without touching this repo.
 
 ## Where to look in the code
 
