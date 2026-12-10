@@ -71,8 +71,7 @@ const TUESDAY = [
           we solder, print, program and break things until they work.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href={CLUB.telegram} rel="noopener">Join us on Telegram</a>
-          <a class="btn" href="/events">See what we do</a>
+          <a class="btn btn-solid" href="/events">See what we do</a>
         </div>
       </div>
       <div class="hero-star">
@@ -129,7 +128,6 @@ const TUESDAY = [
             soldering stations and a table full of half-finished projects. Bring
             an idea, or come and find one. No experience needed.
           </p>
-          <a class="btn" href={CLUB.telegram} rel="noopener">Get the reminders</a>
         </div>
         <div class="tuesdays-photos">
           {TUESDAY.map((p) => <Lens name={p.name} alt={p.alt} />)}
@@ -180,9 +178,8 @@ const TUESDAY = [
           you know already.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href={CLUB.telegram} rel="noopener">Telegram</a>
+          <a class="btn btn-solid" href={`mailto:${CLUB.email}`}>E-mail</a>
           <a class="btn" href={CLUB.github} rel="noopener">GitHub</a>
-          <a class="btn" href={`mailto:${CLUB.email}`}>E-mail</a>
         </div>
       </div>
       <img
