@@ -9,7 +9,7 @@
  * Sources are read from the club Nextcloud (SPARK_NEXTCLOUD, default
  * ~/repos/spark/nextcloud); results go to public/media/lens/<out>.png and are
  * committed, so building the site doesn't need the Nextcloud.
- * The PNG holds one pixel per dither cell (e.g. 240 px wide). CSS scales it up
+ * The PNG holds one pixel per dither cell (400 px wide, 560 for 16:9). CSS scales it up
  * with `image-rendering: pixelated` (.lens in global.css), which keeps the
  * pixels crisp and the files at a few dozen KB.
  */
@@ -24,7 +24,7 @@ interface Entry {
   src: string; // path inside the Nextcloud
   out: string; // file name in public/media/lens, without .png
   colorway: ColorwayId;
-  cells?: number; // dither cells across, default 240
+  cells?: number; // dither cells across, default 400 (560 for wide crops)
   aspect?: number; // width / height crop, default 4/3
   gamma?: number; // >1 lightens mid-tones, default 1
 }
@@ -33,7 +33,7 @@ const hexToRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2),
 const luma = ([r, g, b]: number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 export async function lens(input: Buffer | string, e: Omit<Entry, "src" | "out">): Promise<Buffer> {
-  const cells = e.cells ?? 240;
+  const cells = e.cells ?? (e.aspect && e.aspect > 1.5 ? 560 : 400);
   const aspect = e.aspect ?? 4 / 3;
   const w = cells;
   const h = Math.round(cells / aspect);
@@ -46,6 +46,8 @@ export async function lens(input: Buffer | string, e: Omit<Entry, "src" | "out">
     .resize(w, h, { fit: "cover", position: "attention" })
     .greyscale()
     .normalise()
+    // crisper edges survive the dither better, so faces and objects stay readable
+    .sharpen({ sigma: 0.8 })
     .raw()
     .toBuffer({ resolveWithObject: true });
 

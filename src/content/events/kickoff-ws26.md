@@ -5,7 +5,7 @@ location: D-School, HPI, Potsdam
 kind: kick-off
 summary: We opened the winter semester at the D-School with talks about the club and a Zumo sumo match in blue light.
 cover: kickoff-ws26
-gallery: [kickoff-ws26-zumos]
+gallery: [kickoff-ws26-1, kickoff-ws26-2, kickoff-ws26-3]
 colorway: P11
 ---
 

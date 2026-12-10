@@ -4,29 +4,24 @@
   order: 1
   name: Nicola Peter Abel
   role: Club speaker
-  group: speakers
   colorway: P15
 - id: tomic-riedel
   order: 2
   name: Tomic Riedel
   role: Club speaker
-  group: speakers
   colorway: P17
 - id: vadim-samborski
   order: 3
   name: Vadim Samborski
   role: Club speaker
-  group: speakers
   colorway: P11
 - id: juel-tekie
   order: 4
   name: Juel Tekie
   role: Club speaker
-  group: speakers
   colorway: P10
 - id: mattes-lunau
   order: 5
   name: Mattes Lunau
   role: Website & infrastructure
-  group: core
   colorway: P18

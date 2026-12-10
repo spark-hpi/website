@@ -17,15 +17,22 @@ interface Props {
   aspect?: number;
   caption?: string;
   eager?: boolean;
+  /**
+   * Shown smaller than the file's own size (timeline, photo grids). Then the
+   * browser smooths the downscale instead of dropping cells, which would turn
+   * the dither into a moiré.
+   */
+  thumb?: boolean;
   class?: string;
 }
-const { name, alt, colorway, aspect = 4 / 3, caption, eager = false, class: cls } = Astro.props;
+const { name, alt, colorway, aspect = 4 / 3, caption, eager = false, thumb = false, class: cls } = Astro.props;
 const cw = colorway ? COLORWAYS[colorway] : undefined;
-const w = aspect > 1.5 ? 320 : 240;
+// Only the ratio matters here (CSS sets the size); this matches the generated files.
+const w = aspect > 1.5 ? 560 : 400;
 const h = Math.round(w / aspect);
 ---
 
-<figure class:list={["lens", cls]}>
+<figure class:list={["lens", { "lens-thumb": thumb }, cls]}>
   <div class="lens-frame">
     <img
       src={`/media/lens/${name}.png`}
@@ -69,6 +76,9 @@ const h = Math.round(w / aspect);
     width: 100%;
     height: auto;
     image-rendering: pixelated;
+  }
+  .lens-thumb img {
+    image-rendering: auto;
   }
   figcaption {
     display: flex;

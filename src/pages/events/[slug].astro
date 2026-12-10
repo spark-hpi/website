@@ -35,29 +35,32 @@ const { Content } = await render(event);
     <div class="ev-body">
       <Prose variant="subpage"><Content /></Prose>
       {
-        (links.length > 0 || gallery.length > 0) && (
+        links.length > 0 && (
           <aside class="ev-side">
-            {links.length > 0 && (
-              <div>
-                <p class="label">Links</p>
-                <ul class="ev-links">
-                  {links.map((l) => (
-                    <li>
-                      <a href={l.href} rel={l.href.startsWith("http") ? "noopener" : undefined}>
-                        {l.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {gallery.map((g) => (
-              <Lens name={g} alt="" colorway={colorway} />
-            ))}
+            <p class="label">Links</p>
+            <ul class="ev-links">
+              {links.map((l) => (
+                <li>
+                  <a href={l.href} rel={l.href.startsWith("http") ? "noopener" : undefined}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </aside>
         )
       }
     </div>
+
+    {
+      gallery.length > 0 && (
+        <section class="ev-gallery" aria-label="Photos">
+          {gallery.map((g) => (
+            <Lens name={g} alt="" colorway={colorway} thumb />
+          ))}
+        </section>
+      )
+    }
   </main>
 </Base>
 
@@ -101,12 +104,16 @@ const { Content } = await render(event);
     margin-top: 0;
   }
   .ev-side {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+    display: block;
   }
   .ev-side .label {
     margin: 0 0 12px;
+  }
+  .ev-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 72px;
   }
   .ev-links {
     list-style: none;

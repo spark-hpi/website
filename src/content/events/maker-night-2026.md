@@ -6,7 +6,7 @@ location: HPI, Potsdam
 kind: makerthon
 summary: An overnight robotics makerthon. Eight teams, one Zumo 2040 robot each, and a triathlon of race, sumo and push & pull.
 cover: maker-night-2026
-gallery: [maker-night-2026-kit]
+gallery: [maker-night-2026-2, maker-night-2026-3, maker-night-2026-1]
 colorway: P1
 links:
   - label: makernight.spark-hpi.de

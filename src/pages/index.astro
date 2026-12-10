@@ -10,11 +10,12 @@ import Wordmark from "../components/Wordmark.astro";
 import Lens from "../components/Lens.astro";
 import SectionHead from "../components/SectionHead.astro";
 import EventCard from "../components/EventCard.astro";
-import { newestFirst } from "../lib/club";
+import Timeline from "../components/Timeline.astro";
+import { splitByTime } from "../lib/club";
 import { CLUB, PARTNERS, PROJECTS } from "../data/club";
 import { WORKSHOPS_BASE } from "../lib/routes";
 
-const events = newestFirst(await getCollection("events")).slice(0, 3);
+const { upcoming, past } = splitByTime(await getCollection("events"));
 
 const WHAT = [
   {
@@ -109,11 +110,20 @@ const TUESDAY = [
       </ol>
     </section>
 
-    <section class="section" aria-labelledby="events">
-      <SectionHead index="02" id="events" title="Recent events" href="/events" linkLabel="All events" />
-      <div class="event-grid">
-        {events.map((e) => <EventCard event={e} />)}
-      </div>
+    {
+      upcoming.length > 0 && (
+        <section class="section" aria-labelledby="upcoming">
+          <SectionHead index="02" id="upcoming" title="Coming up" href="/events" linkLabel="All events" />
+          <div class="event-grid">
+            {upcoming.slice(0, 3).map((e) => <EventCard event={e} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section" aria-labelledby="timeline">
+      <SectionHead index="02" id="timeline" title="So far" href="/events" linkLabel="All events" />
+      <Timeline events={past} />
     </section>
 
     <section class="section tuesdays" aria-labelledby="tuesdays">
@@ -130,7 +140,7 @@ const TUESDAY = [
           </p>
         </div>
         <div class="tuesdays-photos">
-          {TUESDAY.map((p) => <Lens name={p.name} alt={p.alt} />)}
+          {TUESDAY.map((p) => <Lens name={p.name} alt={p.alt} thumb />)}
         </div>
       </div>
     </section>
