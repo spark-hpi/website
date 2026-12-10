@@ -34,7 +34,7 @@ const ticks = events.map((e, i) => {
       const { title, date, endDate, kind, cover, colorway } = e.data;
       const card = (
         <a class="tl-card" href={`/events/${e.id}`}>
-          {cover && <Lens name={cover} alt="" colorway={colorway} thumb />}
+          {cover && <Lens name={cover} alt="" colorway={colorway} />}
           <span class="tl-kind">{kind}</span>
           <span class="tl-title">{title}</span>
           <time class="tl-date" datetime={isoDate(date)}>

@@ -1,10 +1,8 @@
 ---
 /**
- * Lens.astro — a Spark Lens image (dithered, six colours) in the hatched frame.
+ * Lens.astro — a Spark Lens image (a photo in one colorway's tones) in the hatched frame.
  *
- * `name` is a file in public/media/lens/ without .png (made by `npm run lens`).
- * The PNG has one pixel per dither cell; CSS scales it up with
- * image-rendering: pixelated, so the cells stay crisp.
+ * `name` is a file in public/media/lens/ without .webp (made by `npm run lens`).
  * The caption row shows the colorway as six swatches, as on the brand chart.
  */
 import { COLORWAYS, type ColorwayId } from "../data/colorways";
@@ -17,25 +15,19 @@ interface Props {
   aspect?: number;
   caption?: string;
   eager?: boolean;
-  /**
-   * Shown smaller than the file's own size (timeline, photo grids). Then the
-   * browser smooths the downscale instead of dropping cells, which would turn
-   * the dither into a moiré.
-   */
-  thumb?: boolean;
   class?: string;
 }
-const { name, alt, colorway, aspect = 4 / 3, caption, eager = false, thumb = false, class: cls } = Astro.props;
+const { name, alt, colorway, aspect = 4 / 3, caption, eager = false, class: cls } = Astro.props;
 const cw = colorway ? COLORWAYS[colorway] : undefined;
 // Only the ratio matters here (CSS sets the size); this matches the generated files.
-const w = aspect > 1.5 ? 560 : 400;
+const w = aspect > 1.5 ? 1600 : 1200;
 const h = Math.round(w / aspect);
 ---
 
-<figure class:list={["lens", { "lens-thumb": thumb }, cls]}>
+<figure class:list={["lens", cls]}>
   <div class="lens-frame">
     <img
-      src={`/media/lens/${name}.png`}
+      src={`/media/lens/${name}.webp`}
       alt={alt}
       width={w}
       height={h}
@@ -75,10 +67,6 @@ const h = Math.round(w / aspect);
     display: block;
     width: 100%;
     height: auto;
-    image-rendering: pixelated;
-  }
-  .lens-thumb img {
-    image-rendering: auto;
   }
   figcaption {
     display: flex;
