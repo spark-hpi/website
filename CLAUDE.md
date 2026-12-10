@@ -83,9 +83,9 @@ The animated star on the homepage is a Three.js voxel system, loaded only on cap
 
 ### Club content and brand
 
-- Collections `events`, `team`, `blog` are declared in `src/content.config.ts` next to `docs`. Shared helpers (date ranges, newest-first, upcoming/past split, Bayer dither) are in `src/lib/club.ts` (tested); club facts (contact, Telegram, weekly meetup, projects, partners) in `src/data/club.ts`.
+- Collections `events`, `team`, `blog` are declared in `src/content.config.ts` next to `docs`. Shared helpers (date ranges, newest-first, upcoming/past split, Bayer dither) are in `src/lib/club.ts` (tested); club facts (contact, weekly meetup, projects, partners) in `src/data/club.ts`.
 - **Spark Lens** images: `npm run lens` (`scripts/spark-lens.ts`) turns photos from the club Nextcloud (`SPARK_NEXTCLOUD`, default `~/repos/spark/nextcloud`) listed in `scripts/lens-photos.json` into 6-colour Bayer-dithered PNGs at one pixel per cell in `public/media/lens/`. They are committed, so the build doesn't need the Nextcloud. Show them with `Lens.astro` (pixelated scaling, hatched frame, colorway swatches). Colorways are in `src/data/colorways.ts`; purple P1 is for Maker Night only.
-- The wordmark (`Wordmark.astro`) is the Epoch lettering converted to SVG outlines in `src/assets/brand/`; the Epoch and Clash fonts are not shipped (licences). Big headlines use Departure Mono (`.display`), body EB Garamond.
+- The wordmark (`Wordmark.astro`) is the Clash Display Semibold lettering (SPARK + THE MAKER CLUB) as SVG outlines in `src/assets/brand/`; no Clash font is shipped. No Telegram link on the site (Vadim, 10.12.). Big headlines use Departure Mono (`.display`), body EB Garamond.
 - `PixelAvatar.astro` draws a dithered star per team member until there are photos.
 
 ## Conventions

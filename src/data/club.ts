@@ -3,7 +3,6 @@
  */
 export const CLUB = {
   email: "klub-spark-sprecher@hpi.de",
-  telegram: "https://t.me/+c1rWzQPApmVhNGRi",
   github: "https://github.com/spark-hpi",
   weekly: { day: "Tuesday", time: "17:30", place: "Maker Universe, HPI" },
 };
