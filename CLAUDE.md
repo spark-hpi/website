@@ -19,7 +19,7 @@ npm run refresh-link-previews                         # wipe src/data/link-previ
 
 Requires Node ≥ 22.12, Git LFS, and a `.env` with `CONTENT_PATH` pointing at the workshop Markdown folder. The canonical content is the separate repo **github.com/spark-hpi/docs**; `npm run sync` clones/pulls it into `./content` (gitignored), and `.env` sets `CONTENT_PATH=./content/res` (see `.env.example`). Without `CONTENT_PATH`, `loadContent()` throws and the site cannot build. The docs repo stores images in LFS: without `git lfs pull` they are pointer files and the build fails with `NoImageMetadata`.
 
-**Deploy:** `.github/workflows/pages.yaml` builds and deploys to GitHub Pages (custom domain spark-hpi.de) on every push to `main`, so work on branches. A push to the docs repo's `main` triggers a rebuild via `repository_dispatch` (`content-updated`).
+**Deploy:** `.github/workflows/deploy.yaml` builds and tests on GitHub's runners, then deploys to the spark VM through the self-hosted runner (label `spark-deploy`) with `deploy/deploy.sh`, on every push to `main`, so work on branches. A push to the docs repo's `main` triggers a rebuild via `repository_dispatch` (`content-updated`).
 
 ## Architecture
 
@@ -54,7 +54,11 @@ The preview map is serialized into a `<script type="application/json" id="link-p
 
 ### Routing and layouts
 
-- `src/pages/index.astro` — homepage (still the old hero + workshop cards until the new homepage lands)
+- `src/pages/index.astro` — homepage (pitch, what we do, recent events, Tuesdays, open-source projects, partners, join)
+- `src/pages/events/index.astro` + `events/[slug].astro` — events from the `events` collection (`src/content/events/*.md`)
+- `src/pages/team.astro` — team from the `team` collection (`src/content/team.yaml`; names and roles only, no e-mails)
+- `src/pages/blog/index.astro` + `blog/[slug].astro` — the `blog` collection (`src/content/blog/`, `_template.md` documents the fields). The Blog nav link appears once a non-draft post exists.
+- `src/pages/impressum.astro` — legal notice (§ 5 DDG)
 - `src/pages/workshops/index.astro` — workshop list (`WorkshopList.astro`)
 - `src/pages/workshops/[workshop]/index.astro` — workshop page; `getStaticPaths` lists every depth-0 node
 - `src/pages/workshops/[workshop]/[subpage].astro` — depth-2 subpages
@@ -76,6 +80,13 @@ The animated star on the homepage is a Three.js voxel system, loaded only on cap
 ### Theming
 
 `src/layouts/Base.astro` runs an inline pre-paint script that reads `localStorage["spark-theme"]` (`light`/`dark`) and per-theme color overrides (`spark-colors-light` / `spark-colors-dark`) to set `data-theme` and `--bg`/`--fg`/`--link` before first paint, avoiding flash. CSS variables live in `src/styles/global.css`.
+
+### Club content and brand
+
+- Collections `events`, `team`, `blog` are declared in `src/content.config.ts` next to `docs`. Shared helpers (date ranges, newest-first, upcoming/past split, Bayer dither) are in `src/lib/club.ts` (tested); club facts (contact, Telegram, weekly meetup, projects, partners) in `src/data/club.ts`.
+- **Spark Lens** images: `npm run lens` (`scripts/spark-lens.ts`) turns photos from the club Nextcloud (`SPARK_NEXTCLOUD`, default `~/repos/spark/nextcloud`) listed in `scripts/lens-photos.json` into 6-colour Bayer-dithered PNGs at one pixel per cell in `public/media/lens/`. They are committed, so the build doesn't need the Nextcloud. Show them with `Lens.astro` (pixelated scaling, hatched frame, colorway swatches). Colorways are in `src/data/colorways.ts`; purple P1 is for Maker Night only.
+- The wordmark (`Wordmark.astro`) is the Epoch lettering converted to SVG outlines in `src/assets/brand/`; the Epoch and Clash fonts are not shipped (licences). Big headlines use Departure Mono (`.display`), body EB Garamond.
+- `PixelAvatar.astro` draws a dithered star per team member until there are photos.
 
 ## Conventions
 

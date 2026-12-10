@@ -1,0 +1,59 @@
+---
+/** /impressum — legal notice (§ 5 DDG). Kept in German, as the law asks. */
+import Base from "../layouts/Base.astro";
+import { CLUB } from "../data/club";
+---
+
+<Base title="Impressum — Spark">
+  <main class="page">
+    <article class="legal" lang="de">
+      <p class="label">Impressum</p>
+      <h1>Impressum</h1>
+      <p>Angaben gemäß § 5 DDG</p>
+      <p>Dieses Angebot („Spark“) ist ein Studierendenklub des</p>
+      <address>
+        Hasso-Plattner-Institut für Digital Engineering gGmbH<br />
+        Prof.-Dr.-Helmert-Str. 2–3<br />
+        14482 Potsdam
+      </address>
+      <p>
+        Telefon: +49 (0)331 5509-0<br />
+        E-Mail: <a href="mailto:hpi-info@hpi.de">hpi-info@hpi.de</a><br />
+        Internet: <a href="https://hpi.de">www.hpi.de</a>
+      </p>
+      <h2>Vertretungsberechtigte Geschäftsführung</h2>
+      <p>Prof. Dr. Tobias Friedrich, Prof. Dr. Ralf Herbrich, Dr. Marcus Kölling</p>
+      <h2>Kontakt zum Klub</h2>
+      <p><a href={`mailto:${CLUB.email}`}>{CLUB.email}</a></p>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .legal {
+    max-width: var(--content-w);
+    margin-top: 32px;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    margin: 12px 0 32px;
+  }
+  h2 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 40px 0 8px;
+  }
+  address {
+    font-style: normal;
+    margin: 16px 0;
+  }
+  p {
+    margin: 16px 0;
+  }
+</style>

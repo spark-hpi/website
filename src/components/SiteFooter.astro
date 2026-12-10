@@ -32,7 +32,10 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
     >
   </span>
   <div class="center"></div>
-  <a class="info-link" href="/info">info</a>
+  <span class="links">
+    <a class="info-link" href="/info">info</a>
+    <a class="info-link" href="/impressum">impressum</a>
+  </span>
 </footer>
 
 <SettingsPanel />
@@ -76,6 +79,10 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
   footer .edit:hover {
     color: var(--fg);
     border-color: var(--fg);
+  }
+  footer .links {
+    display: inline-flex;
+    gap: 16px;
   }
   footer .info-link {
     font-family: var(--mono);

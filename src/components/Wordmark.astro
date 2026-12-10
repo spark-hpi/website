@@ -1,0 +1,53 @@
+---
+/**
+ * Wordmark.astro — the Spark lockup: "Spark" over "The Maker Club".
+ *
+ * The letters are the Epoch outlines from the brand kit (Nextcloud
+ * 07_assets/digital/logo), converted to SVG paths so the font itself is never
+ * shipped (its licence is unclear). Both lines are drawn at the same width, as on
+ * the posters. Colour is currentColor.
+ */
+import spark from "../assets/brand/wordmark_spark.svg?raw";
+import club from "../assets/brand/wordmark_club.svg?raw";
+
+interface Props {
+  /** "lockup" = both lines, "spark" = just the word. */
+  variant?: "lockup" | "spark";
+  class?: string;
+}
+const { variant = "lockup", class: cls } = Astro.props;
+
+// Inline the SVG markup so it inherits currentColor; strip the root attributes
+// we set ourselves.
+const inline = (raw: string, label: string) =>
+  raw.replace(
+    "<svg ",
+    `<svg role="img" aria-label="${label}" fill="currentColor" preserveAspectRatio="xMinYMin meet" `,
+  );
+---
+
+<span class:list={["wordmark", `wordmark--${variant}`, cls]}>
+  <span class="wm-spark" set:html={inline(spark, "Spark")} />
+  {variant === "lockup" && <span class="wm-club" set:html={inline(club, "The Maker Club")} />}
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 0;
+  }
+  /* Same gap as on the posters: about 4% of the lockup's width. */
+  .wm-club {
+    display: block;
+    margin-top: 4%;
+  }
+  .wm-spark {
+    display: block;
+  }
+  .wordmark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

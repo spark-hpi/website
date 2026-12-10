@@ -1,0 +1,63 @@
+---
+/** /blog — posts from src/content/blog/. Hidden from the nav while empty. */
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDateRange, isoDate, newestFirst } from "../../lib/club";
+
+const posts = newestFirst(await getCollection("blog"));
+---
+
+<Base title="Blog — Spark" description="Notes from Spark, the student maker club at HPI.">
+  <main class="page">
+    <header class="page-head">
+      <p class="label">Blog</p>
+      <h1 class="display">Notes from the workbench</h1>
+    </header>
+    {
+      posts.length === 0 ? (
+        <p class="empty">Nothing here yet. The first post is on the bench.</p>
+      ) : (
+        <ul class="posts">
+          {posts.map((p) => (
+            <li>
+              <a href={`/blog/${p.id}`}>
+                <time class="label" datetime={isoDate(p.data.date)}>{formatDateRange(p.data.date)}</time>
+                <span class="title">{p.data.title}</span>
+                <span class="summary">{p.data.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </main>
+</Base>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+    max-width: 900px;
+  }
+  .posts a {
+    display: grid;
+    gap: 6px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    color: inherit;
+    text-decoration: none;
+  }
+  .posts a:hover .title {
+    color: var(--link);
+  }
+  .title {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .empty {
+    font-size: 22px;
+  }
+</style>

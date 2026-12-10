@@ -1,0 +1,17 @@
+[
+  { "out": "home-hero", "src": "07_assets/physical/best/hero_2026-07-01_hackathon_crowd-standing-in-brick-room_IMG9811.jpg", "colorway": "P15", "cells": 320, "aspect": 1.7778 },
+  { "out": "home-weekly", "src": "07_assets/physical/best/2026-05-19_weekly_students-building-robots-at-mat-table_IMG8812.jpg", "colorway": "P15" },
+  { "out": "home-makerspace", "src": "07_assets/physical/2026-01_makerspace/2026-01-13_makerspace_two-people-at-workbench-in-lab_MVI0036-t0059.jpg", "colorway": "P15" },
+  { "out": "home-gadget", "src": "07_assets/physical/best/2026-06-30_weekly_orange-3d-printed-gadget-on-desk_IMG9602.jpg", "colorway": "P15" },
+  { "out": "home-wiring", "src": "07_assets/physical/best/2026-06-09_weekly_student-wiring-red-box-with-cables_IMG9334-t0005.jpg", "colorway": "P15" },
+  { "out": "home-eink", "src": "07_assets/physical/best/hero_2026-07-05_weekly_eink-weather-station-display-on-grid-mat_IMG9683.jpg", "colorway": "P15" },
+  { "out": "home-outdoor", "src": "07_assets/physical/best/hero_2026-07-13_weekly_students-at-outdoor-table-under-blue-sky_IMG9742.jpg", "colorway": "P15" },
+  { "out": "maker-night-2026", "src": "07_assets/physical/best/2026-08-20_mn_hands-holding-zumo-robot-closeup_MVI9883-t0008.jpg", "colorway": "P1" },
+  { "out": "maker-night-2026-kit", "src": "07_assets/physical/best/2026-08-20_mn_zumo-robot-kit-on-pololu-box_IMG0138.jpg", "colorway": "P1" },
+  { "out": "kickoff-ws26", "src": "07_assets/digital/social/2026-10_kickoff/01_2026-10-14_kickoff_students-watching-zumo-sumo-match_P1214838.jpg", "colorway": "P11" },
+  { "out": "kickoff-ws26-zumos", "src": "07_assets/digital/social/2026-10_kickoff/04_2026-10-14_kickoff_two-zumo-robots-closeup-blue_P1214887.jpg", "colorway": "P11" },
+  { "out": "trmnl-hackathon", "src": "07_assets/physical/best/2026-07-01_hackathon_three-students-holding-eink-displays-up_IMG9823-b.jpg", "colorway": "P17" },
+  { "out": "trmnl-hackathon-group", "src": "07_assets/physical/best/2026-07-01_hackathon_group-of-students-smiling-together_MVI00022-t1541.jpg", "colorway": "P17" },
+  { "out": "home-server-workshop", "src": "07_assets/physical/best/2026-04-21_homeserver-ws_crowd-at-laptops-in-lounge_IMG8381.jpg", "colorway": "P10" },
+  { "out": "kickoff-ss26", "src": "07_assets/physical/best/2026-04-14_kickoff_audience-watching-presenters-on-stage_IMG4496.jpg", "colorway": "P20" }
+]
