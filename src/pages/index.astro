@@ -19,21 +19,17 @@ const { upcoming, past } = splitByTime(await getCollection("events"));
 
 const WHAT = [
   {
-    title: "Makerthons & hackathons",
-    text: "An idea in the evening, a working prototype by the morning.",
+    title: "Makerthons & Hackathons",
+    text: "We come up with ridiculous challenges and make people do them",
   },
   {
     title: "Semester projects",
-    text: "Bigger builds we work on together for months, like Spox, our sensor box.",
+    text: "Bigger builds we work on together for months, like Spox, our sensor box",
   },
   {
     title: "Workshops",
-    text: "We learn something new and write it down, so the next person can too.",
+    text: "We learn something new and write it down, so the next person can follow along anytime",
     href: WORKSHOPS_BASE,
-  },
-  {
-    title: "Design thinking",
-    text: "Understand the real problem first, then build the solution.",
   },
   {
     title: "Spark Archives",
@@ -298,7 +294,10 @@ const TUESDAY = [
   }
   @media (min-width: 1024px) {
     .what {
-      grid-template-columns: repeat(5, 1fr);
+      /* one column per item, however many there are */
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      grid-template-columns: none;
     }
   }
   .what li {
