@@ -82,7 +82,6 @@ const team = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
-    group: z.enum(["speakers", "core"]).default("core"),
     colorway: colorway.default("P15"),
     github: z.string().optional(),
     order: z.number().default(0),

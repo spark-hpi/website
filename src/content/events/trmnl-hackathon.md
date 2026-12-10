@@ -5,7 +5,7 @@ location: TRMNL Europe, Berlin
 kind: hackathon
 summary: One evening in Berlin building open-source plugins for the TRMNL e-ink display. Everyone built their own device and took it home.
 cover: trmnl-hackathon
-gallery: [trmnl-hackathon-group]
+gallery: [trmnl-hackathon-1, trmnl-hackathon-2, trmnl-hackathon-3, trmnl-hackathon-4]
 colorway: P17
 links:
   - label: trmnl-plugins

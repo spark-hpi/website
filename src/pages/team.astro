@@ -7,8 +7,6 @@ import SectionHead from "../components/SectionHead.astro";
 import { CLUB } from "../data/club";
 
 const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.order);
-const speakers = team.filter((m) => m.data.group === "speakers");
-const core = team.filter((m) => m.data.group === "core");
 ---
 
 <Base title="Team — Spark" description="The people who run Spark, the student maker club at HPI.">
@@ -22,11 +20,11 @@ const core = team.filter((m) => m.data.group === "core");
       </p>
     </header>
 
-    <section aria-labelledby="speakers">
-      <SectionHead index="01" id="speakers" title="Club speakers" />
+    <section aria-labelledby="core">
+      <SectionHead index="01" id="core" title="Core team" />
       <ul class="people">
         {
-          speakers.map((m) => (
+          team.map((m) => (
             <li>
               <div class="avatar">
                 <PixelAvatar colorway={m.data.colorway} seed={m.data.name} />
@@ -38,25 +36,6 @@ const core = team.filter((m) => m.data.group === "core");
         }
       </ul>
     </section>
-
-    {
-      core.length > 0 && (
-        <section class="section" aria-labelledby="core">
-          <SectionHead index="02" id="core" title="Core team" />
-          <ul class="people">
-            {core.map((m) => (
-              <li>
-                <div class="avatar">
-                  <PixelAvatar colorway={m.data.colorway} seed={m.data.name} />
-                </div>
-                <p class="name">{m.data.name}</p>
-                <p class="label">{m.data.role}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
 
     <section class="section contact">
       <p>
