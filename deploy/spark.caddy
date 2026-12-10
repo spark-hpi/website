@@ -13,6 +13,10 @@ http://spark-hpi.de {
 
 	# Astro's bundles carry a content hash in their name, so they never change
 	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+	# Everything else (pages, /media, fonts) keeps its name across deploys:
+	# browsers must revalidate (cheap 304 via ETag), or they show the old site
+	@mutable not path /_astro/*
+	header @mutable Cache-Control "no-cache"
 
 	file_server
 
