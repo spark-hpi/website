@@ -1,5 +1,5 @@
 ---
-title: Maker Night 2026
+title: Makernight 2026
 date: 2026-11-20
 endDate: 2026-11-21
 location: HPI, Potsdam
