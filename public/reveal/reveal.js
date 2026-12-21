@@ -156,14 +156,8 @@
   function aim(event) {
     if (reduced.matches) return;
     if (event.target.closest("a, button, header, .controls")) return leave();
-    // Both layers share this star position, even when WebGL hides the image.
-    // Leave the wordmark, navigation and negative space still. The full
-    // circuit lettering is there for anyone who pins the X-ray switch.
-    const star = front.getBoundingClientRect();
-    const distance = Math.hypot(event.clientX - star.left - star.width / 2,
-                                event.clientY - star.top - star.height / 2);
-    const overMotto = poster.dataset.reveal === "motto" && event.target.closest(".intro p");
-    if (!overMotto && distance > star.width * .46) return leave();
+    // The lens opens anywhere on the poster, except over links and controls
+    // (above); below the poster, PageLens.astro takes over.
     const rect = poster.getBoundingClientRect();
     const px = event.clientX - rect.left, py = event.clientY - rect.top;
     mirror?.aim(2 * px / rect.width - 1, 2 * py / rect.height - 1);

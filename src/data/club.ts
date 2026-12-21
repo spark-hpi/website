@@ -47,10 +47,10 @@ export const PROJECTS = [
   },
 ] as const;
 
-/** Organisations we have worked with. */
+/** Organisations we have worked with. `note` is what the homepage lens reveals. */
 export const PARTNERS = [
-  { name: "HPI Engine", href: "https://engine.hpi.de" },
-  { name: "HPI Maker Universe", href: "https://maker.hpi.de" },
-  { name: "Ambrosys", href: "https://ambrosys.de" },
-  { name: "TRMNL", href: "https://usetrmnl.com" },
+  { name: "HPI Engine", href: "https://engine.hpi.de", note: "Supported Maker Night 2026" },
+  { name: "HPI Maker Universe", href: "https://maker.hpi.de", note: "Where we meet every Tuesday" },
+  { name: "Ambrosys", href: "https://ambrosys.de", note: "Supported Maker Night 2026" },
+  { name: "TRMNL", href: "https://usetrmnl.com", note: "Hosted our hackathon in Berlin" },
 ] as const;

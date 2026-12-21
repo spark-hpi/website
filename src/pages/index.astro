@@ -6,14 +6,16 @@
  * language: Clash Grotesk on paper, the blueprint grid, white traces and
  * copper pads. Styles: src/styles/home.css.
  *
- * Two hover reveals, both opened from the pointer like the poster's lens
- * (script at the bottom): timeline photos with `facts`, and workshop rows
- * with more than one chapter, which trace their chapters on the grid.
+ * PageLens carries the poster's X-ray lens over the whole page. It reveals
+ * something only where there is something behind: event facts on timeline
+ * photos, the chapters behind a workshop's summary, what each partner did
+ * with us, and the circuit board inside the chrome star.
  */
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import RevealHero from "../components/RevealHero.astro";
 import Timeline from "../components/Timeline.astro";
+import PageLens from "../components/PageLens.astro";
 import { formatDateRange, splitByTime } from "../lib/club";
 import { loadContent } from "../lib/load-content";
 import { CLUB, PARTNERS, PROJECTS } from "../data/club";
@@ -157,13 +159,12 @@ const TUESDAY = [
             const traced = w.chapters.length > 1;
             return (
               <li>
-                <a class="ws-row" href={w.url} data-xray={traced ? "" : undefined}>
-                  {traced && <span class="ws-grid xray-layer" aria-hidden="true" />}
+                <a class="ws-row" href={w.url}>
                   <h3 class="ws-title">{w.title}</h3>
                   <span class="ws-side">
                     {w.summary && <span class="ws-summary">{w.summary}</span>}
                     {traced && (
-                      <span class="ws-route" aria-hidden="true">
+                      <span class="ws-alt xr" aria-hidden="true">
                         {w.chapters.map((c) => <span>{c}</span>)}
                       </span>
                     )}
@@ -235,7 +236,13 @@ const TUESDAY = [
         {
           PARTNERS.map((p) => (
             <li>
-              <a href={p.href} rel="noopener">{p.name}</a>
+              <a href={p.href} rel="noopener">
+                {p.name}
+                <span class="partner-alt xr" aria-hidden="true">
+                  {p.name}
+                  <small>{p.note}</small>
+                </span>
+              </a>
             </li>
           ))
         }
@@ -265,42 +272,12 @@ const TUESDAY = [
       </div>
       <div class="join-art" aria-hidden="true">
         <img src="/reveal/stars/mirror.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" />
+        <span class="join-board xr">
+          <img src="/reveal/board.webp" alt="" width="1254" height="1254" decoding="async" />
+        </span>
       </div>
     </section>
+    <PageLens />
   </main>
 </Base>
 
-<script>
-  // Hover reveals: the blueprint layer of a [data-xray] element opens from the
-  // pointer after a short pause (crossing the page shouldn't trigger it) and
-  // closes back towards where the pointer left. Mouse only; touch just follows
-  // the link, keyboard focus opens it from the centre (CSS).
-  const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let current: HTMLElement | null = null;
-  let timer = 0;
-
-  function close() {
-    clearTimeout(timer);
-    current?.classList.remove("xrayed");
-    current = null;
-  }
-
-  for (const el of document.querySelectorAll<HTMLElement>("[data-xray]")) {
-    el.addEventListener(
-      "pointermove",
-      (event) => {
-        if (event.pointerType !== "mouse" || !fine.matches) return;
-        const box = el.getBoundingClientRect();
-        el.style.setProperty("--px", `${event.clientX - box.left}px`);
-        el.style.setProperty("--py", `${event.clientY - box.top}px`);
-        if (current === el) return;
-        close();
-        current = el;
-        timer = window.setTimeout(() => el.classList.add("xrayed"), 140);
-      },
-      { passive: true },
-    );
-    el.addEventListener("pointerleave", close);
-  }
-  window.addEventListener("blur", close);
-</script>

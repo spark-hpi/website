@@ -45,12 +45,27 @@ main.start + footer { margin-top: 0; }
 .home-more:hover { color: var(--blue); }
 .home-more svg { width: .82em; height: .82em; }
 
-/* ── Hover reveals: a blueprint layer opened from the pointer ── */
-.xray-layer { clip-path: circle(0 at var(--px, 50%) var(--py, 50%)); }
-.xrayed .xray-layer { clip-path: circle(150% at var(--px, 50%) var(--py, 50%)); }
-a:focus-visible .xray-layer { clip-path: circle(150% at 50% 50%); }
-@media (prefers-reduced-motion: no-preference) {
-  .xray-layer { transition: clip-path .55s cubic-bezier(.25, .7, .2, 1); }
+/* ── The page lens (PageLens.astro) ──
+   .lens-field is the grid behind the paper, under all content. Each .xr is an
+   X-ray layer over something that has more behind it. Both stay clipped away
+   until the lens passes; the script clips them to the lens outline. Every grid
+   is fixed to the viewport, so the field and all layers share one grid. */
+.home { isolation: isolate; }
+.home > :not(.lens-field) { position: relative; z-index: 1; }
+.lens-field, .xr {
+  clip-path: inset(50%);
+  background-color: var(--grid);
+  background-image:
+    linear-gradient(var(--lines) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+}
+.lens-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.xr { position: absolute; z-index: 2; pointer-events: none; }
+a:focus-visible .xr { clip-path: none; }
+@media (hover: none) {
+  .lens-field, .xr { display: none; }
 }
 
 /* ── About ── */
@@ -126,24 +141,13 @@ a:focus-visible .xray-layer { clip-path: circle(150% at 50% 50%); }
   padding: clamp(24px, 2.6vw, 48px) var(--inset);
   margin-inline: calc(-1 * var(--inset));
 }
-.ws-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: var(--grid);
-  background-image:
-    linear-gradient(var(--lines) 1px, transparent 1px),
-    linear-gradient(90deg, var(--lines) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
 .ws-title {
   font-size: clamp(30px, 3.6vw, 66px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -.045em;
 }
-.ws-side { display: grid; }
-.ws-summary, .ws-route { grid-area: 1 / 1; align-self: center; }
+.ws-side { position: relative; }
 .ws-summary {
   max-width: 36ch;
   font-size: clamp(17px, 1.3vw, 22px);
@@ -153,18 +157,26 @@ a:focus-visible .xray-layer { clip-path: circle(150% at 50% 50%); }
   color: var(--soft);
 }
 .ws-pages { font-size: 16px; color: var(--soft); white-space: nowrap; }
-.ws-route {
+/* Behind the summary: the chapters, each on a copper pad. */
+.ws-alt {
+  left: -18px;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: calc(100% + 28px);
+  padding: 12px 18px;
   display: flex;
   flex-wrap: wrap;
+  align-content: center;
   align-items: center;
   gap: 10px 22px;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -.01em;
-  clip-path: inset(-6px 100% -6px -6px);
+  color: var(--ink);
 }
-.ws-route span { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; }
-.ws-route span::before {
+.ws-alt span { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; }
+.ws-alt span::before {
   content: "";
   flex: none;
   width: 14px;
@@ -172,18 +184,7 @@ a:focus-visible .xray-layer { clip-path: circle(150% at 50% 50%); }
   border-radius: 50%;
   background: radial-gradient(circle, var(--grid) 0 27%, var(--pad) 30%);
 }
-.xrayed .ws-route, .ws-row:focus-visible .ws-route { clip-path: inset(-6px); }
-.xrayed .ws-summary, .ws-row:focus-visible .ws-summary { opacity: 0; }
-.xrayed .ws-pages, .ws-row:focus-visible .ws-pages { color: var(--ink); }
-.ws-row:not([data-xray]):hover .ws-title { color: var(--blue); }
-@media (prefers-reduced-motion: no-preference) {
-  .ws-summary { transition: opacity .15s; }
-  .ws-route { transition: clip-path .5s cubic-bezier(.3, .7, .2, 1); }
-  .xrayed .ws-route { transition-delay: .12s; }
-}
-@media (hover: none), (max-width: 899px) {
-  .ws-route { display: none; }
-}
+.ws-row:hover .ws-title { color: var(--blue); }
 @media (max-width: 899px) {
   .ws-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; }
   .ws-side, .ws-pages { grid-column: 1; }
@@ -285,7 +286,25 @@ a:focus-visible .xray-layer { clip-path: circle(150% at 50% 50%); }
   background: var(--blue);
   mask: url("/star_monocolor.svg") center / contain no-repeat;
 }
+.partner-list a { position: relative; }
 .partner-list a:hover { color: var(--blue); }
+/* Behind each name: what they did with us. */
+.partner-alt {
+  left: -.3em;
+  top: -.1em;
+  min-width: calc(100% + .6em);
+  padding: .1em .3em .5em;
+  display: grid;
+  white-space: nowrap;
+}
+.partner-alt small {
+  margin-top: .3em;
+  font-size: max(15px, .32em);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
 .partners-note {
   margin-top: 32px;
   max-width: 60ch;
@@ -352,6 +371,9 @@ a:focus-visible .xray-layer { clip-path: circle(150% at 50% 50%); }
 .pill svg { width: .82em; height: .82em; }
 .join-art { position: relative; justify-self: center; width: min(70%, 460px); }
 .join-art img { display: block; width: 100%; height: auto; transform: rotate(12deg); }
+/* Behind the chrome: the same circuit board as on the poster. The layer
+   itself stays unrotated, so the lens can measure it; only the image turns. */
+.home .join-board { inset: 0; background: none; }
 .join-art::after {
   content: "";
   position: absolute;
