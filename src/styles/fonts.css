@@ -35,3 +35,12 @@
   font-display: swap;
 }
 
+
+/* Clash Grotesk (Indian Type Foundry, via Fontshare): the homepage's voice. */
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("/fonts/ClashGrotesk-Variable.woff2") format("woff2-variations");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}

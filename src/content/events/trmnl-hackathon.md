@@ -16,6 +16,10 @@ links:
     href: https://github.com/spark-hpi/larapaper
   - label: larapaper-serverless-runner
     href: https://github.com/spark-hpi/larapaper-serverless-runner
+facts:
+  - One evening in Berlin
+  - Everyone built their own TRMNL
+  - 4 repos, all open source
 ---
 
 Together with [TRMNL](https://usetrmnl.com) we ran a hackathon at their European

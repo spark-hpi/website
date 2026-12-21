@@ -13,6 +13,10 @@ links:
     href: https://makernight.spark-hpi.de
   - label: spark-sim on GitHub
     href: https://github.com/spark-hpi/spark-sim
+facts:
+  - 8 teams, one Zumo 2040 each
+  - 40 makers, 30+ helpers
+  - Race, sumo and push & pull
 ---
 
 Maker Night was our overnight event at HPI, taking place from the 20th-21st of November 2026. Eight teams each got a

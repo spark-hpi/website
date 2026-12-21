@@ -2,28 +2,12 @@
 /**
  * SiteHeader.astro — the top bar: brand mark and the main navigation.
  *
- * Responsibility: the site-wide nav. NAV is the one list of top-level sections.
- *   Blog joins it once a published post exists. The link for the section the
- *   current page belongs to gets aria-current="page".
+ * Responsibility: the site-wide nav (NAV comes from src/lib/nav.ts). The link
+ *   for the section the current page belongs to gets aria-current="page".
  * Used by: src/layouts/Base.astro (every page).
  */
-import { WORKSHOPS_BASE } from "../lib/routes";
+import { NAV } from "../lib/nav";
 import Wordmark from "./Wordmark.astro";
-
-// Checked with a plain glob, not getCollection("blog"): Astro warns on every
-// page that queries an empty collection.
-const posts = import.meta.glob<{ frontmatter: { draft?: boolean } }>(
-  ["../content/blog/**/*.md", "!../content/blog/**/_*.md"],
-  { eager: true },
-);
-const hasPosts = Object.values(posts).some((p) => !p.frontmatter.draft);
-
-const NAV = [
-  { href: "/events", label: "Events" },
-  { href: "/team", label: "Team" },
-  { href: WORKSHOPS_BASE, label: "Workshops" },
-  ...(hasPosts ? [{ href: "/blog", label: "Blog" }] : []),
-];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => path === href || path.startsWith(href + "/");

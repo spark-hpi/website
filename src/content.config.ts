@@ -72,6 +72,8 @@ const events = defineCollection({
     gallery: z.array(z.string()).default([]),
     colorway: colorway.default("P15"),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    /** Short lines the homepage timeline shows when you hover the photo. */
+    facts: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });

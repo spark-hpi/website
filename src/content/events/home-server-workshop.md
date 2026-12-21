@@ -9,6 +9,10 @@ colorway: P10
 links:
   - label: Read the workshop
     href: /workshops/how-to-home-server
+facts:
+  - Debian or Proxmox
+  - Docker and Home Assistant
+  - Remote access with NetBird
 ---
 
 A full room of laptops and one question: how do you run your own server at home?

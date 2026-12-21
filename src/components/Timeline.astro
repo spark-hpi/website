@@ -1,15 +1,18 @@
 ---
 /**
- * Timeline.astro — every past event on one line, oldest on the left.
+ * Timeline.astro — every past event on one line, oldest on the left, drawn as a
+ * strip of circuit board: a white trace on the blueprint grid with one copper
+ * pad per event, the cards alternating above and below it.
  *
- * Desktop: a horizontal hatched axis with one column per event; the cards
- * alternate above and below it. Narrow screens: a vertical axis on the left with
- * the cards stacked. The list is a grid; each <li> uses display: contents so its
- * three parts (top slot, axis slot, bottom slot) land in shared rows and line up
- * across columns.
+ * Narrow screens turn the strip upright on the left and stack the cards.
+ * Each <li> uses display: contents on wide screens, so its three parts (top
+ * slot, axis slot, bottom slot) land in shared grid rows and line up.
+ *
+ * Events with `facts` get an X-ray layer over the photo: the homepage script
+ * (src/pages/index.astro) opens it from the pointer, like the poster's lens.
+ * Used by: src/pages/index.astro (inside main.start, which defines the colours).
  */
 import type { CollectionEntry } from "astro:content";
-import Lens from "./Lens.astro";
 import { formatDateRange, isoDate } from "../lib/club";
 
 interface Props {
@@ -26,20 +29,35 @@ const ticks = events.map((e, i) => {
   if (!newYear && prev.getUTCMonth() === d.getUTCMonth()) return "";
   return newYear ? `${SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}` : SHORT[d.getUTCMonth()];
 });
+const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 
-<ol class="tl" style={`--n: ${events.length}`}>
+<ol class="tl" style={`--n: ${events.length}`} role="list">
   {
     events.map((e, i) => {
-      const { title, date, endDate, kind, cover, colorway } = e.data;
+      const { title, date, endDate, kind, cover, facts } = e.data;
       const card = (
         <a class="tl-card" href={`/events/${e.id}`}>
-          {cover && <Lens name={cover} alt="" colorway={colorway} />}
-          <span class="tl-kind">{kind}</span>
+          {cover && (
+            <span class="tl-photo" data-xray={facts.length ? "" : undefined}>
+              <img src={`/media/lens/${cover}.webp`} alt="" width="1200" height="900" loading="lazy" decoding="async" />
+              {facts.length > 0 && (
+                <>
+                  <span class="tl-hint" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20" />
+                    </svg>
+                  </span>
+                  <span class="tl-xray xray-layer" aria-hidden="true">
+                    {facts.map((f) => <span class="tl-fact">{f}</span>)}
+                  </span>
+                </>
+              )}
+            </span>
+          )}
+          <span class="tl-kind">{sentence(kind)}</span>
           <span class="tl-title">{title}</span>
-          <time class="tl-date" datetime={isoDate(date)}>
-            {formatDateRange(date, endDate)}
-          </time>
+          <time class="tl-date" datetime={isoDate(date)}>{formatDateRange(date, endDate)}</time>
         </a>
       );
       const up = i % 2 === 1;
@@ -47,7 +65,7 @@ const ticks = events.map((e, i) => {
         <li style={`--col: ${i + 1}`} class={up ? "up" : "down"}>
           <div class="tl-top">{up && card}</div>
           <div class="tl-axis" aria-hidden="true">
-            <span class="tl-dot" />
+            <span class="tl-pad" />
             {ticks[i] && <span class="tl-tick">{ticks[i]}</span>}
           </div>
           <div class="tl-bottom">{!up && card}</div>
@@ -59,131 +77,211 @@ const ticks = events.map((e, i) => {
 
 <style>
   .tl {
+    --strip: 40px;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 calc(var(--strip) + 20px);
     position: relative;
-  }
-
-  /* ── Narrow: vertical line on the left ── */
-  .tl li {
     display: grid;
-    grid-template-columns: 56px 1fr;
-    position: relative;
-    padding-bottom: 32px;
+    gap: 36px;
   }
-  .tl::before {
+  /* The board strip and its trace */
+  .tl::before,
+  .tl::after {
     content: "";
     position: absolute;
-    left: 24px;
+  }
+  .tl::before {
+    left: 0;
     top: 0;
     bottom: 0;
-    width: 8px;
-    background-image: var(--texture);
+    width: var(--strip);
+    background-color: var(--grid);
+    background-image:
+      linear-gradient(var(--lines) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: center top;
   }
-  .tl-top,
-  .tl-bottom {
-    grid-column: 2;
-    grid-row: 1;
+  .tl::after {
+    left: calc(var(--strip) / 2 - 2px);
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--trace);
+  }
+
+  .tl li {
+    position: relative;
   }
   .tl-top:empty,
   .tl-bottom:empty {
     display: none;
   }
   .tl-axis {
-    grid-column: 1;
-    grid-row: 1;
-    position: relative;
-  }
-  .tl-dot {
     position: absolute;
-    left: 20px;
-    top: 6px;
-    width: 16px;
-    height: 16px;
-    background: var(--bg);
-    border: 1px solid var(--fg);
+    left: calc(-1 * var(--strip) - 20px);
+    top: 0;
+    width: var(--strip);
+    height: 100%;
+    z-index: 1;
   }
-  .tl-dot::after {
-    content: "";
+  .tl-pad {
     position: absolute;
-    inset: 3px;
-    background: var(--fg);
+    left: 50%;
+    top: 28px;
+    width: 20px;
+    height: 20px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--grid) 0 27%, var(--pad) 30%);
   }
   .tl-tick {
     display: none;
   }
+
   .tl-card {
     display: grid;
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: minmax(0, min(38vw, 240px)) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
-    column-gap: 16px;
+    column-gap: 18px;
+    align-content: start;
     color: inherit;
-    text-decoration: none;
   }
-  .tl-card :global(.lens) {
+  .tl-photo {
     grid-row: 1 / 4;
+    position: relative;
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    line-height: 0;
+    isolation: isolate;
   }
-  .tl-card :global(.lens-frame) {
-    padding: 4px;
+  .tl-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
-  .tl-card :global(figcaption) {
-    display: none;
-  }
-  .tl-kind,
-  .tl-date {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
+  .tl-kind {
+    color: var(--blue);
+    font-size: 15px;
   }
   .tl-title {
-    font-size: 22px;
+    margin-top: 4px;
+    font-size: clamp(19px, 4.6vw, 24px);
     font-weight: 600;
-    line-height: 1.15;
-    margin: 4px 0;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .tl-date {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--soft);
   }
   .tl-card:hover .tl-title {
-    color: var(--link);
-  }
-  .tl-card:hover :global(.lens-frame) {
-    border-color: var(--fg);
+    color: var(--blue);
   }
 
-  /* ── Wide: horizontal axis, cards alternate above and below ── */
+  /* The X-ray layer: blueprint grid, facts as pads on one trace */
+  .tl-hint {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+  }
+  .tl-hint {
+    transition: opacity 0.2s;
+  }
+  .tl-photo:global(.xrayed) .tl-hint,
+  .tl-card:focus-visible .tl-hint {
+    opacity: 0;
+  }
+  .tl-xray {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75em;
+    padding: 6% 9%;
+    line-height: 1.12;
+    color: var(--ink);
+    background-color: var(--grid);
+    background-image:
+      linear-gradient(var(--lines) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+    background-size: 16px 16px;
+    font-size: clamp(14px, 1.15vw, 19px);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  .tl-fact {
+    position: relative;
+    padding-left: 1.5em;
+  }
+  .tl-fact::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.06em;
+    width: 0.95em;
+    height: 0.95em;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--grid) 0 27%, var(--pad) 30%);
+  }
+  /* trace from this pad down to the next one */
+  .tl-fact:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(0.475em - 1.5px);
+    top: 1.01em;
+    height: calc(100% - 0.95em + 0.75em);
+    width: 3px;
+    background: var(--trace);
+  }
+
+  /* ── Wide: the strip runs across, cards alternate above and below ── */
   @media (min-width: 900px) {
     .tl {
-      display: grid;
+      --strip: 72px;
+      padding: 0;
       grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-      grid-template-rows: auto 56px auto;
-      column-gap: 24px;
+      grid-template-rows: auto var(--strip) auto;
+      gap: 0 clamp(18px, 2vw, 40px);
     }
     .tl::before {
-      left: 0;
-      right: -16px;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      position: relative;
+      left: auto;
       top: auto;
       bottom: auto;
       width: auto;
-      height: 8px;
+      height: var(--strip);
+      margin-inline: calc(-1 * var(--gutter));
+      background-position: left center;
+      background-size: 24px 24px;
+    }
+    .tl::after {
       grid-column: 1 / -1;
       grid-row: 2;
       align-self: center;
       position: relative;
-    }
-    /* arrowhead: time goes on */
-    .tl::after {
-      content: "";
-      grid-column: -2;
-      grid-row: 2;
-      justify-self: end;
-      align-self: center;
-      margin-right: -24px;
-      width: 0;
-      height: 0;
-      border-left: 10px solid var(--fg);
-      border-top: 7px solid transparent;
-      border-bottom: 7px solid transparent;
+      left: auto;
+      top: auto;
+      bottom: auto;
+      width: auto;
+      height: 4px;
+      margin-inline: calc(-1 * var(--gutter));
     }
     .tl li {
       display: contents;
@@ -199,6 +297,9 @@ const ticks = events.map((e, i) => {
     }
     .tl-axis {
       grid-row: 2;
+      position: relative;
+      left: auto;
+      width: auto;
     }
     .tl-bottom {
       grid-row: 3;
@@ -207,65 +308,54 @@ const ticks = events.map((e, i) => {
     .tl-bottom:empty {
       display: block;
     }
-    .tl-dot {
-      left: 50%;
+    .tl-pad {
       top: 50%;
-      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
     }
     .tl-tick {
       display: block;
       position: absolute;
-      left: 50%;
-      transform: translateX(14px);
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      left: calc(50% + 20px);
+      font-size: 15px;
       white-space: nowrap;
-      background: var(--bg);
-      padding: 0 4px;
+      color: var(--ink);
     }
-    li.down .tl-tick {
-      top: 2px;
-    }
-    li.up .tl-tick {
-      bottom: 2px;
+    .tl-tick {
+      top: 5px;
     }
     .tl-card {
-      grid-template-columns: 1fr;
-      grid-template-rows: none;
       position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
     }
-    .tl-card :global(.lens) {
+    .tl-photo {
       grid-row: auto;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .tl-card :global(.lens-frame) {
-      padding: 6px;
+    .tl-title {
+      font-size: clamp(19px, 1.55vw, 26px);
     }
-    /* the stem from the card to its dot */
+    /* the stem from the card to its pad */
     .tl-card::before {
       content: "";
       position: absolute;
-      left: 50%;
-      width: 1px;
-      height: 16px;
-      background: var(--fg);
+      left: calc(50% - 1px);
+      width: 2px;
+      height: 26px;
+      background: var(--trace-ink);
     }
     li.down .tl-card {
-      padding-top: 16px;
+      padding-top: 26px;
     }
     li.down .tl-card::before {
       top: 0;
     }
     li.up .tl-card {
-      padding-bottom: 16px;
+      padding-bottom: 26px;
     }
     li.up .tl-card::before {
       bottom: 0;
-    }
-    .tl-title {
-      font-size: 22px;
     }
   }
 </style>

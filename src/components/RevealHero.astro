@@ -1,0 +1,109 @@
+---
+/**
+ * RevealHero.astro — the homepage poster: SPARK wordmark, chrome star, and the
+ * X-ray lens that reveals the circuit board and "The maker club" as traces.
+ *
+ * It carries its own masthead, so the homepage renders Base with header={false}.
+ * The behaviour lives in plain scripts in public/reveal/ (reveal.js drives the
+ * lens and pickers, mirror.js the WebGL chrome, slogan.js the trace lettering).
+ */
+import "../styles/reveal.css";
+import { NAV } from "../lib/nav";
+import { CLUB } from "../data/club";
+---
+
+<section class="poster" id="top" data-reveal="slogan" aria-labelledby="spark-title">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Spark home">
+      <span class="spark-symbol" aria-hidden="true"></span>Spark
+    </a>
+    <nav aria-label="Main">
+      {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="source" href={CLUB.github} target="_blank" rel="noopener">
+        GitHub
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" />
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <h1 class="sr-only" id="spark-title">Spark</h1>
+  <div class="artwork" aria-hidden="true">
+    <div class="layer">
+      <div class="word"></div>
+      <img class="device" src="/reveal/stars/mirror.webp" alt="" width="1254" height="1254" fetchpriority="high" />
+      <canvas class="device" width="1354" height="1354" hidden></canvas>
+    </div>
+    <div class="layer drawing">
+      <div class="word"></div>
+      <svg class="slogan" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <img class="device" src="/reveal/board.webp" alt="" width="1254" height="1254" />
+      <canvas class="device" width="1354" height="1354" hidden></canvas>
+      <p class="motto">Hardware<br />or nothing.</p>
+    </div>
+  </div>
+
+  <div class="intro">
+    <p><span>The maker club at<br />Hasso Plattner Institute.</span></p>
+    <a class="explore" href="#events">
+      Explore events
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" stroke-width="2" />
+      </svg>
+    </a>
+  </div>
+
+  <div class="controls">
+    <button class="xray" type="button" aria-pressed="false" aria-describedby="xray-description" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20" />
+      </svg>
+      X-ray mode
+      <span class="switch"></span>
+    </button>
+    <span class="sr-only" id="xray-description">Show the circuit board inside the Spark star.</span>
+    <details class="pickers" hidden>
+      <summary aria-label="Customize the star and reveal" title="Customize the star and reveal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M2 7h4m5 0h11M2 17h11m5 0h4" />
+          <circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+        </svg>
+      </summary>
+      <div class="settings">
+        <label class="reveal-picker" hidden>
+          Reveal
+          <select>
+            <option value="wordmark">Wordmark</option>
+            <option value="slogan" selected>Slogan</option>
+            <option value="motto">Motto</option>
+          </select>
+        </label>
+        <label class="finish-picker">
+          Star finish
+          <select>
+            <option value="chrome">Chrome</option>
+            <option value="satin">Satin</option>
+            <option value="mirror" selected>Mirror</option>
+            <option value="titanium">Titanium</option>
+            <option value="original">Original</option>
+            <option value="sculpted">Sculpted</option>
+            <option value="ribbon">Ribbon</option>
+            <option value="glacier">Glacier</option>
+          </select>
+        </label>
+        <label class="board-picker">
+          Circuit board
+          <select>
+            <option value="production" selected>Production</option>
+            <option value="macro">Macro</option>
+          </select>
+        </label>
+      </div>
+    </details>
+  </div>
+</section>
+<script is:inline src="/reveal/mirror-map.js" defer></script>
+<script is:inline src="/reveal/mirror.js" defer></script>
+<script is:inline src="/reveal/slogan.js" defer></script>
+<script is:inline src="/reveal/reveal.js" defer></script>
