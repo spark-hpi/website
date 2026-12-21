@@ -1,17 +1,18 @@
 ---
 /**
- * PageLens.astro — the poster's X-ray lens, carried over the rest of the homepage.
+ * PageLens.astro — the ground the poster's lens shows across the homepage.
  *
- * Below the poster, a lens follows the mouse everywhere and shows the blueprint
- * grid behind the paper (.lens-field, fixed to the viewport). Elements that have
- * something behind them carry an X-ray layer, `.xr`, positioned over them; the
- * lens shows that layer too, so it swaps in edge to edge. All grids are fixed to
- * the viewport, so every layer and the field share one seamless grid.
+ * One lens (public/reveal/reveal.js) follows the mouse over the whole page. Off
+ * the poster it shows the blueprint grid behind the paper (.lens-field, under
+ * all content), and an element that has something behind it carries an X-ray
+ * layer, `.xr`, absolutely positioned over it; the lens shows that layer too,
+ * so it swaps in edge to edge. To add one, put an `.xr` element in a positioned
+ * host; reveal.js finds it.
  *
- * The outline is the poster's (public/reveal/reveal.js, pool()): a wobbling
- * circle that stretches into the wake of a fast pointer and drops two blobs on
- * a flick. Mouse only; touch never sees it, keyboard focus shows a link's layer
- * whole (home.css). Styles: "The page lens" in src/styles/home.css.
+ * This file lines the grids up: every grid on the page (the poster's drawing,
+ * the timeline strip, the Join band, each `.xr`) gets --gx/--gy so its pattern
+ * starts at the field's corner, and the lens never shows a seam.
+ * Styles: "The page lens" in src/styles/home.css.
  * Used by: src/pages/index.astro, inside main.home.
  */
 ---
@@ -21,124 +22,25 @@
 <script>
   const home = document.querySelector<HTMLElement>("main.home");
   const field = home?.querySelector<HTMLElement>(".lens-field");
-  const poster = home?.querySelector<HTMLElement>(".poster");
 
   if (home && field) {
-    const layers = [...home.querySelectorAll<HTMLElement>(".xr")];
-    const lit = new Set<HTMLElement>();
-    const fine = matchMedia("(hover: hover) and (pointer: fine)");
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const supportsPath = CSS.supports("clip-path", 'path("M0 0L1 0L1 1Z")');
-    let x = 0, y = 0, tx = 0, ty = 0, tailX = 0, tailY = 0, r = 0;
-    let seen = false, active = false, frame = 0, last = 0;
+    const boards = [...home.querySelectorAll<HTMLElement>(".drawing, .tl, .join, .xr")];
+    const wide = matchMedia("(min-width: 900px)");
 
-    // About the poster lens at the same window width.
-    const size = () => Math.min(Math.max(innerWidth * 0.095, 100), 160);
-    const f = (v: number) => v.toFixed(1);
-
-    // The lens outline, moved by -ox, -oy into a layer's own coordinates.
-    function outline(s: number, ox: number, oy: number) {
-      if (!supportsPath) return `circle(${f(r)}px at ${f(x - ox)}px ${f(y - oy)}px)`;
-      const dx = tailX - x, dy = tailY - y;
-      const distance = Math.hypot(dx, dy);
-      const stretch = Math.min(distance, r * 1.15);
-      const angle = Math.atan2(dy, dx);
-      const phase = (x + y) / s;
-      const pts: [number, number][] = [];
-      for (let i = 0; i < 32; i++) {
-        const a = (i * Math.PI) / 16;
-        const wobble = 0.065 * Math.sin(3 * a + phase) + 0.043 * Math.cos(5 * a - phase);
-        const length = r * (1 + wobble) + stretch * Math.max(0, Math.cos(a - angle)) ** 6;
-        pts.push([x + length * Math.cos(a) - ox, y + length * Math.sin(a) - oy]);
-      }
-      const mid = (p: number[], q: number[]) => `${f((p[0] + q[0]) / 2)} ${f((p[1] + q[1]) / 2)}`;
-      let d = "M" + mid(pts[31], pts[0]);
-      pts.forEach((p, i) => (d += `Q${f(p[0])} ${f(p[1])} ${mid(p, pts[(i + 1) % 32])}`));
-      d += "Z";
-      const speed = Math.min(1, distance / s);
-      if (speed > 0.24) {
-        for (const [gap, offset, scale] of [[1.77, 0.62, 0.16], [2.13, -0.44, 0.075]]) {
-          const a = angle + offset * speed, reach = r * gap * speed, q = r * scale * speed;
-          const cx = x + reach * Math.cos(a) - ox, cy = y + reach * Math.sin(a) - oy;
-          d += `M${f(cx - q)} ${f(cy)}a${f(q)} ${f(q)} 0 1 1 ${f(2 * q)} 0a${f(q)} ${f(q)} 0 1 1 ${f(-2 * q)} 0Z`;
-        }
-      }
-      return `path("${d}")`;
-    }
-
-    // Clip the field and every layer the lens can touch; reset the rest.
-    function apply() {
-      if (r < 0.5) {
-        field!.style.clipPath = "";
-        for (const l of lit) l.style.clipPath = "";
-        lit.clear();
-        return;
-      }
-      const s = size(), reach = r * 2.5;
-      field!.style.clipPath = outline(s, 0, 0);
-      for (const l of layers) {
-        const b = l.getBoundingClientRect();
-        if (x + reach > b.left && x - reach < b.right && y + reach > b.top && y - reach < b.bottom) {
-          l.style.clipPath = outline(s, b.left, b.top);
-          lit.add(l);
-        } else if (lit.delete(l)) l.style.clipPath = "";
+    function anchor() {
+      const origin = field!.getBoundingClientRect();
+      for (const el of boards) {
+        const box = el.getBoundingClientRect();
+        // The wide timeline strip is the second grid row of .tl, level with the axes.
+        const axis = wide.matches && el.matches(".tl") ? el.querySelector(".tl-axis") : null;
+        const top = axis ? axis.getBoundingClientRect().top : box.top;
+        el.style.setProperty("--gx", `${origin.left - box.left}px`);
+        el.style.setProperty("--gy", `${origin.top - top}px`);
       }
     }
 
-    function draw(time: number) {
-      frame = 0;
-      const dt = Math.max(0, Math.min(time - last, 50));
-      last = time;
-      const goal = active ? size() : 0;
-      const ease = (n: number, to: number, ms: number) =>
-        reduced.matches || Math.abs(n - to) < 0.25 ? to : to + (n - to) * Math.exp(-dt / ms);
-      x = ease(x, tx, 42);
-      y = ease(y, ty, 42);
-      tailX = ease(tailX, x, 145);
-      tailY = ease(tailY, y, 145);
-      r = ease(r, goal, 83);
-      apply();
-      if (r !== goal || x !== tx || y !== ty || tailX !== x || tailY !== y) frame = requestAnimationFrame(draw);
-    }
-
-    function kick() {
-      if (frame) return;
-      last = performance.now() - 16;
-      frame = requestAnimationFrame(draw);
-    }
-
-    // Open below the poster (which has its own lens) and inside the homepage.
-    function aim() {
-      const box = home!.getBoundingClientRect();
-      const top = poster ? poster.getBoundingClientRect().bottom : box.top;
-      const was = active;
-      active = seen && fine.matches && ty > top && ty < box.bottom && tx > box.left && tx < box.right;
-      if (active && !was && r < 0.5) {
-        x = tailX = tx;
-        y = tailY = ty;
-      }
-      kick();
-    }
-
-    function close() {
-      active = false;
-      kick();
-    }
-
-    addEventListener(
-      "pointermove",
-      (event) => {
-        if (event.pointerType !== "mouse") return;
-        tx = event.clientX;
-        ty = event.clientY;
-        seen = true;
-        aim();
-      },
-      { passive: true },
-    );
-    // The page moves under a still pointer: follow it with the layers.
-    addEventListener("scroll", aim, { passive: true });
-    document.documentElement.addEventListener("pointerleave", close);
-    addEventListener("blur", close);
+    // Anything that moves a board also resizes the page around it.
+    new ResizeObserver(anchor).observe(home);
+    wide.addEventListener("change", anchor);
   }
 </script>

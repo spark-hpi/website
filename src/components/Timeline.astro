@@ -89,12 +89,14 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     top: 0;
     bottom: 0;
     width: var(--strip);
+    /* The page's grid (home.css), lined up by PageLens.astro: --gx/--gy are
+       measured from .tl, so they get the strip's own offset added here. */
     background-color: var(--grid);
     background-image:
       linear-gradient(var(--lines) 1px, transparent 1px),
       linear-gradient(90deg, var(--lines) 1px, transparent 1px);
-    background-size: 20px 20px;
-    background-position: center top;
+    background-size: 24px 24px;
+    background-position: var(--gx, 0) var(--gy, 0);
   }
   .tl::after {
     left: calc(var(--strip) / 2 - 2px);
@@ -236,8 +238,7 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       width: auto;
       height: var(--strip);
       margin-inline: calc(-1 * var(--gutter));
-      background-position: left center;
-      background-size: 24px 24px;
+      background-position: calc(var(--gx, 0px) + var(--gutter)) var(--gy, 0);
     }
     .tl::after {
       grid-column: 1 / -1;

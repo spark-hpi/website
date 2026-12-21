@@ -45,23 +45,26 @@ main.start + footer { margin-top: 0; }
 .home-more:hover { color: var(--blue); }
 .home-more svg { width: .82em; height: .82em; }
 
-/* ── The page lens (PageLens.astro) ──
+/* ── The page lens (reveal.js, PageLens.astro) ──
    .lens-field is the grid behind the paper, under all content. Each .xr is an
    X-ray layer over something that has more behind it. Both stay clipped away
-   until the lens passes; the script clips them to the lens outline. Every grid
-   is fixed to the viewport, so the field and all layers share one grid. */
-.home { isolation: isolate; }
+   until the lens passes; reveal.js clips them to the lens outline. Every grid
+   on the page starts at the field's corner: PageLens.astro sets --gx/--gy on
+   each one, so the poster, the timeline strip, the Join band and every layer
+   form one continuous board. */
+.home { position: relative; isolation: isolate; }
 .home > :not(.lens-field) { position: relative; z-index: 1; }
-.lens-field, .xr {
-  clip-path: inset(50%);
+.lens-field, .xr, .join {
   background-color: var(--grid);
   background-image:
     linear-gradient(var(--lines) 1px, transparent 1px),
     linear-gradient(90deg, var(--lines) 1px, transparent 1px);
   background-size: 24px 24px;
-  background-attachment: fixed;
+  background-position: var(--gx, 0) var(--gy, 0);
 }
-.lens-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.lens-field, .xr { clip-path: inset(50%); }
+.home .drawing { background-position: var(--gx, 0) var(--gy, 0); }
+.lens-field { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .xr { position: absolute; z-index: 2; pointer-events: none; }
 a:focus-visible .xr { clip-path: none; }
 @media (hover: none) {
@@ -328,11 +331,6 @@ a:focus-visible .xr { clip-path: none; }
   gap: 32px;
   margin-top: clamp(96px, 10vw, 180px);
   padding: clamp(56px, 7vw, 128px) var(--gutter);
-  background-color: var(--grid);
-  background-image:
-    linear-gradient(var(--lines) 1px, transparent 1px),
-    linear-gradient(90deg, var(--lines) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 @media (min-width: 900px) {
   .join { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }

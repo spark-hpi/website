@@ -11,11 +11,19 @@
   const motto = intro && layer.querySelector(".motto");
   const page = "M-99999 -99999H99999V99999H-99999Z";
   if (motto) motto.hidden = !CSS.supports("clip-path", `path(evenodd, "${page}")`);
+  // The rest of the homepage takes the same lens (PageLens.astro): the grid
+  // behind the paper and the X-ray layers over things with more behind them.
+  const pageLayers = [...document.querySelectorAll(".lens-field, .xr")];
+  const ground = poster.closest("main") || poster;
+  const lit = new Set();
   let locked = false;
   let active = false;
+  let pointer = "";
   let frame = 0;
   let last = 0;
   let radius = 0;
+  // Lens position in window coordinates, so it stays under a still pointer
+  // while the page scrolls. Each layer gets the outline in its own coordinates.
   let x = 0, y = 0, targetX = 0, targetY = 0;
   let tailX = 0, tailY = 0;
   let introX = 0, introY = 0;
@@ -65,25 +73,42 @@
   // Show the drawing through "" (closed), "none" (pinned open) or a lens of
   // the given size. Without a view, the last one is drawn again, for example
   // after the intro moved or the reveal changed.
+  // The lens as a clip-path for something whose box starts at (left, top).
+  function outline(view, left, top) {
+    if (!supportsPath) return `circle(${radius}px at ${x - left}px ${y - top}px)`;
+    const shape = pool(radius, view, left, top);
+    return 'path("' + shape.edge + shape.drops + '")';
+  }
+
   function clip(view = shown) {
     shown = view;
     const swap = motto && !motto.hidden && poster.dataset.reveal === "motto";
+    const rect = poster.getBoundingClientRect();
     let lens = "", drops = "";
     if (typeof view === "string") {
       layer.style.clipPath = view;
       if (view) lens = "inset(50%)";
-    } else if (!supportsPath) {
-      layer.style.clipPath = `circle(${radius}px at ${x}px ${y}px)`;
+      // "" hands the page layers back to their CSS (hidden), "none" shows them all.
+      for (const l of pageLayers) l.style.clipPath = view;
+      lit.clear();
     } else {
-      const shape = pool(radius, view);
-      layer.style.clipPath = 'path("' + shape.edge + shape.drops + '")';
-      if (swap) {
+      layer.style.clipPath = outline(view, rect.left, rect.top);
+      if (swap && supportsPath) {
         // The paragraph keeps everything but the lens, its inner box everything
         // but the drops. A drop can overlap the lens, and one even-odd path
         // would show the paragraph again where it does.
-        const own = pool(radius, view, introX, introY);
+        const own = pool(radius, view, rect.left + introX, rect.top + introY);
         lens = `path(evenodd, "${page}${own.edge}")`;
         if (own.drops) drops = `path(evenodd, "${page}${own.drops}")`;
+      }
+      // Only layers the lens (with its wake and drops) can reach are clipped.
+      const reach = radius * 2.5;
+      for (const l of pageLayers) {
+        const b = l.getBoundingClientRect();
+        if (x + reach > b.left && x - reach < b.right && y + reach > b.top && y - reach < b.bottom) {
+          l.style.clipPath = outline(view, b.left, b.top);
+          lit.add(l);
+        } else if (lit.delete(l)) l.style.clipPath = "";
       }
     }
     if (motto) {
@@ -106,9 +131,10 @@
     frame = 0;
     const dt = Math.max(0, Math.min(time - last, 50));
     last = time;
-    const w = poster.clientWidth, h = poster.clientHeight;
-    const size = Math.min(w * .29, h * .21);
-    const cover = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) * 1.14;
+    const rect = poster.getBoundingClientRect();
+    const size = Math.min(rect.width * .29, rect.height * .21);
+    // X-ray mode opens the whole page, so the circle has to cover the window.
+    const cover = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.14;
     const goal = locked ? cover * 1.18 : active ? size : 0;
     const ease = (n, to, ms) => Math.abs(n - to) < .25 ? to : to + (n - to) * Math.exp(-dt / ms);
     x = mirror?.enabled && active ? targetX : ease(x, targetX, 42);
@@ -118,11 +144,15 @@
     radius = ease(radius, goal, locked ? 170 : 83);
 
     if ((locked && radius >= cover) || (!locked && !active && radius === 0)) {
+      poster.classList.remove("exploring");
       mirror?.layers(!locked, locked);
       clip(locked ? "none" : "");
       return;
     }
-    mirror?.layers(true, true);
+    // The poster only works (WebGL board, trace signals) while the lens is on it.
+    const onPoster = y - radius * 2.5 < rect.bottom && y + radius * 2.5 > rect.top;
+    poster.classList.toggle("exploring", active && onPoster);
+    mirror?.layers(true, locked || onPoster);
     clip(size);
     if (radius !== goal || tailX !== targetX || tailY !== targetY || x !== targetX || y !== targetY) {
       frame = requestAnimationFrame(draw);
@@ -130,8 +160,8 @@
   }
 
   function update() {
-    poster.classList.toggle("exploring", active);
     if (reduced.matches || document.hidden) {
+      poster.classList.remove("exploring");
       cancelAnimationFrame(frame);
       frame = radius = 0;
       mirror?.layers(!locked, locked);
@@ -153,17 +183,17 @@
     hideLens();
   }
 
+  // One lens for the whole page: a mouse opens it anywhere. Touch inspects
+  // the poster only, so the rest of the page just scrolls.
   function aim(event) {
     if (reduced.matches) return;
-    if (event.target.closest("a, button, header, .controls")) return leave();
-    // The lens opens anywhere on the poster, except over links and controls
-    // (above); below the poster, PageLens.astro takes over.
+    pointer = event.pointerType;
+    if (!(pointer === "mouse" ? ground : poster).contains(event.target)) return leave();
     const rect = poster.getBoundingClientRect();
-    const px = event.clientX - rect.left, py = event.clientY - rect.top;
-    mirror?.aim(2 * px / rect.width - 1, 2 * py / rect.height - 1);
+    mirror?.aim(2 * (event.clientX - rect.left) / rect.width - 1, 2 * (event.clientY - rect.top) / rect.height - 1);
     if (locked) return;
-    targetX = px;
-    targetY = py;
+    targetX = event.clientX;
+    targetY = event.clientY;
     if (!radius) {
       x = tailX = targetX;
       y = tailY = targetY;
@@ -177,23 +207,28 @@
     locked = on;
     toggle.setAttribute("aria-pressed", String(on));
     if (on && !radius) {
-      targetX = x = tailX = poster.clientWidth / 2;
-      targetY = y = tailY = poster.clientHeight * .58;
+      const rect = poster.getBoundingClientRect();
+      targetX = x = tailX = rect.left + rect.width / 2;
+      targetY = y = tailY = rect.top + rect.height * .58;
     }
     update();
   }
 
   // Touch stays scrollable. A horizontal drag inspects, the switch pins either view.
-  poster.addEventListener("pointermove", aim, { passive: true });
+  document.addEventListener("pointermove", aim, { passive: true });
   poster.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "touch") aim(event);
   });
   poster.addEventListener("pointerup", (event) => {
     if (event.pointerType !== "mouse") leave();
   });
-  poster.addEventListener("pointerleave", leave);
+  document.documentElement.addEventListener("pointerleave", leave);
   poster.addEventListener("pointercancel", leave);
-  window.addEventListener("scroll", leave, { passive: true });
+  // A mouse lens stays put while the page scrolls under it; a touch lens closes.
+  window.addEventListener("scroll", () => {
+    if (pointer !== "mouse") leave();
+    else if (radius && !locked) update();
+  }, { passive: true });
   window.addEventListener("blur", leave);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
