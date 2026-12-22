@@ -1,7 +1,7 @@
 ---
 /**
  * The homepage: the reveal poster (RevealHero), then what's coming up, the
- * timeline, who we are, the workshops, Tuesdays, open-source projects,
+ * timeline, who we are, the workshops, the weekly meetup, open-source projects,
  * partners, and how to join. Everything after the poster speaks the poster's
  * language: Clash Grotesk on paper, the blueprint grid, white traces and
  * copper pads. Styles: src/styles/home.css.
@@ -16,9 +16,9 @@ import Base from "../layouts/Base.astro";
 import RevealHero from "../components/RevealHero.astro";
 import Timeline from "../components/Timeline.astro";
 import PageLens from "../components/PageLens.astro";
-import { formatDateRange, splitByTime } from "../lib/club";
+import { splitByTime } from "../lib/club";
 import { loadContent } from "../lib/load-content";
-import { CLUB, PARTNERS, PROJECTS } from "../data/club";
+import { CLUB, PARTNERS, PROJECTS, WORKSHOP_SUMMARIES } from "../data/club";
 import { WORKSHOPS_BASE } from "../lib/routes";
 import "../styles/home.css";
 
@@ -49,23 +49,18 @@ const WHAT = [
 ];
 
 // The docs have no descriptions yet; these stand in until they do.
-const SUMMARY: Record<string, string> = {
-  "how-to-home-server": "Set up a server, install Docker and run Home Assistant.",
-  "the-digital-maker-landscape": "Find makers, tools and places to get parts made.",
-  "trmnl-hackathon": "Build an open-source plugin for a TRMNL e-ink display.",
-};
 const { hierarchy } = loadContent();
 const workshops = hierarchy.workshops.map((w) => ({
   url: w.url,
   title: w.displayTitle,
-  summary: w.description || SUMMARY[w.slug],
+  summary: w.description || WORKSHOP_SUMMARIES[w.slug],
   pages: 1 + w.children.length,
   chapters: w.children
     .map((c) => c.displayTitle)
     .filter((t) => !/^glossary/i.test(t)),
 }));
 
-const TUESDAY = [
+const WEEKLY_PHOTOS = [
   { name: "home-weekly", alt: "Students building robots at a table" },
   { name: "home-wiring", alt: "A student wiring a box full of cables" },
   { name: "home-gadget", alt: "A 3D-printed gadget on a desk" },
@@ -83,33 +78,9 @@ const TUESDAY = [
   <main class="start home">
     <RevealHero />
 
-    {
-      upcoming.length > 0 && (
-        <section class="home-section" aria-labelledby="upcoming">
-          <div class="home-head">
-            <h2 id="upcoming">Coming up</h2>
-          </div>
-          <ul class="rows" role="list">
-            {upcoming.slice(0, 3).map((e) => (
-              <li>
-                <a class="row" href={`/events/${e.id}`}>
-                  <span class="row-name">{e.data.title}</span>
-                  <span class="row-text">{e.data.summary}</span>
-                  <span class="row-meta">{formatDateRange(e.data.date, e.data.endDate)}</span>
-                  <svg class="row-arrow" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <path d="M2 16h27M17 4l12 12-12 12" stroke="currentColor" stroke-width="2" />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
     <section class="home-section" id="events" aria-labelledby="timeline">
       <div class="home-head">
-        <h2 id="timeline">So far</h2>
+        <h2 id="timeline">So far, and next</h2>
         <a class="home-more" href="/events">
           All events
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -117,7 +88,7 @@ const TUESDAY = [
           </svg>
         </a>
       </div>
-      <Timeline events={past} />
+      <Timeline past={past} upcoming={upcoming} />
     </section>
 
     <section class="home-section about" id="about" aria-labelledby="about-title">
@@ -181,19 +152,19 @@ const TUESDAY = [
       </ul>
     </section>
 
-    <section class="home-section tuesdays" id="tuesdays" aria-labelledby="tuesdays-title">
-      <div class="tue-text">
-        <h2 id="tuesdays-title">{CLUB.weekly.day}s<br />{CLUB.weekly.time}</h2>
-        <p class="tue-place">{CLUB.weekly.place}</p>
+    <section class="home-section weekly" id="weekly" aria-labelledby="weekly-title">
+      <div class="weekly-text">
+        <h2 id="weekly-title">{CLUB.weekly.day}s<br />{CLUB.weekly.time}</h2>
+        <p class="weekly-place">{CLUB.weekly.place}</p>
         <p>
           Every week we meet in the Maker Universe at HPI: 3D printers,
           soldering stations and a table full of half-finished projects. Bring
           an idea, or come and find one. No experience needed.
         </p>
       </div>
-      <div class="tue-photos">
+      <div class="weekly-photos">
         {
-          TUESDAY.map((p) => (
+          WEEKLY_PHOTOS.map((p) => (
             <img src={`/media/lens/${p.name}.webp`} alt={p.alt} width="1200" height="900" loading="lazy" decoding="async" />
           ))
         }

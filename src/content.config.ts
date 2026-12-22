@@ -65,6 +65,9 @@ const events = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     endDate: z.coerce.date().optional(),
+    /** Shown instead of the date when only the month or season is known ("Fall 2027").
+     *  `date` then only sorts the event: put the earliest day it could be. */
+    when: z.string().optional(),
     location: z.string(),
     kind: z.enum(["hackathon", "makerthon", "workshop", "kick-off", "meetup", "trip"]),
     summary: z.string(),

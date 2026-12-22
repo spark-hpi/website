@@ -1,7 +1,7 @@
 ---
 /**
  * RevealHero.astro — the homepage poster: SPARK wordmark, chrome star, and the
- * X-ray lens that reveals the circuit board and "The maker club" as traces.
+ * X-ray lens that reveals the circuit board and swaps the intro for the motto.
  *
  * It carries its own masthead, so the homepage renders Base with header={false}.
  * The behaviour lives in plain scripts in public/reveal/ (reveal.js drives the
@@ -12,7 +12,7 @@ import { NAV } from "../lib/nav";
 import { CLUB } from "../data/club";
 ---
 
-<section class="poster" id="top" data-reveal="slogan" aria-labelledby="spark-title">
+<section class="poster" id="top" data-reveal="motto" aria-labelledby="spark-title">
   <header class="masthead">
     <a class="brand" href="/" aria-label="Spark home">
       <span class="spark-symbol" aria-hidden="true"></span>Spark
@@ -75,8 +75,8 @@ import { CLUB } from "../data/club";
           Reveal
           <select>
             <option value="wordmark">Wordmark</option>
-            <option value="slogan" selected>Slogan</option>
-            <option value="motto">Motto</option>
+            <option value="slogan">Slogan</option>
+            <option value="motto" selected>Motto</option>
           </select>
         </label>
         <label class="finish-picker">
@@ -95,7 +95,8 @@ import { CLUB } from "../data/club";
         <label class="board-picker">
           Circuit board
           <select>
-            <option value="production" selected>Production</option>
+            <option value="mix" selected>Mix</option>
+            <option value="production">Production</option>
             <option value="macro">Macro</option>
           </select>
         </label>

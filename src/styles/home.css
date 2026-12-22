@@ -3,16 +3,11 @@
    white traces and copper pads. Colours come from .start in reveal.css. */
 
 .home {
-  --pad: #e2ad48;
-  --trace: #fff;
   --soft: color-mix(in srgb, var(--ink) 66%, var(--paper));
   --hair: color-mix(in srgb, var(--ink) 16%, var(--paper));
   --trace-ink: color-mix(in srgb, var(--ink) 70%, var(--paper));
   background: var(--paper);
   color: var(--ink);
-}
-@supports (color: light-dark(black, white)) {
-  .home { --trace: light-dark(#fff, #a8c6ff); }
 }
 :where(.home ul[role="list"]) { list-style: none; margin: 0; padding: 0; }
 .home img { max-width: 100%; }
@@ -235,22 +230,22 @@ a:focus-visible .xr { clip-path: none; }
   :is(.row, .ws-row):hover .row-arrow { transform: translateX(5px); }
 }
 
-/* ── Tuesdays ── */
-.tuesdays { display: grid; gap: 40px clamp(32px, 5vw, 96px); }
+/* ── Weekly meetup ── */
+.weekly { display: grid; gap: 40px clamp(32px, 5vw, 96px); }
 @media (min-width: 1000px) {
-  .tuesdays { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
+  .weekly { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
 }
-.home .tuesdays h2 {
+.home .weekly h2 {
   font-size: clamp(56px, 8.4vw, 160px);
   line-height: .88;
   letter-spacing: -.055em;
 }
-.tue-place {
+.weekly-place {
   margin-top: 22px;
   font-size: clamp(19px, 1.5vw, 26px);
   color: var(--blue);
 }
-.tue-text p:not(.tue-place) {
+.weekly-text p:not(.weekly-place) {
   margin-top: 18px;
   max-width: 36ch;
   font-size: clamp(17px, 1.3vw, 21px);
@@ -258,11 +253,11 @@ a:focus-visible .xr { clip-path: none; }
   line-height: 1.42;
   letter-spacing: -.015em;
 }
-.tue-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.weekly-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 640px) {
-  .tue-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .weekly-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.tue-photos img {
+.weekly-photos img {
   display: block;
   width: 100%;
   height: auto;

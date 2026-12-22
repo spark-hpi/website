@@ -24,8 +24,8 @@
   const field = home?.querySelector<HTMLElement>(".lens-field");
 
   if (home && field) {
-    const boards = [...home.querySelectorAll<HTMLElement>(".drawing, .tl, .join, .xr")];
-    const wide = matchMedia("(min-width: 900px)");
+    const boards = [...home.querySelectorAll<HTMLElement>(".drawing, .tl, .tl-board, .join, .xr")];
+    const wide = matchMedia("(min-width: 1100px)");
 
     function anchor() {
       const origin = field!.getBoundingClientRect();

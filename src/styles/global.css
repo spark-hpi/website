@@ -1,13 +1,22 @@
 @import "./fonts.css";
 
+/* The palette of the homepage poster, for every page: paper and ink, one
+   blue, and the blueprint board (grid, its lines, white traces, copper pads)
+   that shows wherever something is opened up. Dark is the default theme. */
 :root {
-  --bg: #d4e3fe;
+  --bg: #edf3ff;
   --fg: #11053b;
-  --link: #3a88fe;
+  --link: #1346f2;
+  --grid: #92beff;
+  --lines: #ffffff73;
+  --trace: #fff;
+  --pad: #e2ad48;
+  color-scheme: light;
   --muted: color-mix(in oklab, var(--fg) 50%, var(--bg));
   --muted-2: color-mix(in oklab, var(--fg) 25%, var(--bg));
   --rule: color-mix(in oklab, var(--fg) 60%, var(--bg));
-  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='3' height='3'><line x1='0' y1='0' x2='0' y2='1' stroke='%230E003B' stroke-opacity='0.5' stroke-width='1'/></svg>");
+  /* Graph paper in the theme blue, for frames around pictures */
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 .5H8M.5 0V8' stroke='%231346f2' stroke-opacity='.22'/></svg>");
   --content-w: 720px;
   --serif: "EB Garamond", "Iowan Old Style", Garamond, "Times New Roman", serif;
   --mono:
@@ -16,19 +25,14 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #101010;
+  --bg: #0c1327;
   --fg: #ffffff;
-  --link: #3a88fe;
-  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='3' height='3'><line x1='0' y1='0' x2='0' y2='1' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1'/></svg>");
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #101010;
-    --fg: #ffffff;
-    --link: #3a88fe;
-    --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='3' height='3'><line x1='0' y1='0' x2='0' y2='1' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1'/></svg>");
-  }
+  --link: #85b3ff;
+  --grid: #0d3985;
+  --lines: #ffffff24;
+  --trace: #a8c6ff;
+  color-scheme: dark;
+  --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 .5H8M.5 0V8' stroke='%2385b3ff' stroke-opacity='.22'/></svg>");
 }
 
 * {
@@ -69,21 +73,24 @@ a:hover {
     padding: 32px;
   }
 }
-/* Small uppercase mono label, the site's meta voice */
+/* Small label, the site's meta voice */
 .label {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--display);
+  font-size: 15px;
   color: var(--muted);
 }
-/* Big pixel-font headline (Departure Mono) */
+/* Big headline, as on the homepage */
 .display {
-  font-family: var(--mono);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
   margin: 0;
+}
+/* Headings everywhere speak the homepage's Clash Grotesk; long text stays serif. */
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
 }
 .section {
   margin-top: 96px;
@@ -101,26 +108,32 @@ a:hover {
   font-size: clamp(48px, 9vw, 112px);
   margin-top: 12px;
 }
-.page-head .lede {
-  font-size: 22px;
-  line-height: 1.45;
-  margin: 24px 0 0;
-  max-width: 40ch;
+.lede {
+  font-family: var(--display);
+  letter-spacing: -0.015em;
 }
-/* Buttons: a mono label in a 1px box; .btn-solid is filled with ink */
+.page-head .lede {
+  font-family: var(--display);
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin: 24px 0 0;
+  max-width: 36ch;
+}
+/* Buttons: pills as on the homepage; .btn-solid is filled with ink */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
   text-decoration: none;
   color: var(--fg);
   background: var(--bg);
-  border: 1px solid var(--fg);
-  padding: 10px 14px;
+  border: 1.5px solid var(--fg);
+  border-radius: 999px;
+  padding: 11px 20px;
 }
 .btn:hover {
   background: var(--fg);
@@ -133,7 +146,7 @@ a:hover {
 .btn-solid:hover {
   background: var(--link);
   border-color: var(--link);
-  color: #fff;
+  color: var(--bg);
 }
 
 /* ── Syntax highlighting (GitHub light / dark) ── */
@@ -365,10 +378,8 @@ code.hljs {
 }
 
 .label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 15px;
   color: var(--fg);
 }
 
@@ -448,10 +459,8 @@ code.hljs {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--display);
+  font-size: 15px;
   color: var(--callout-accent);
   margin: 0 0 8px 0;
 }
@@ -490,15 +499,13 @@ code.hljs {
   margin-bottom: 6px;
 }
 #link-preview-popover .lp-tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--display);
+  font-size: 14px;
   color: var(--muted);
 }
 #link-preview-popover .lp-title {
   display: block;
-  font-family: var(--mono);
+  font-family: var(--display);
   font-size: 13px;
   line-height: 1.3;
   color: var(--fg);

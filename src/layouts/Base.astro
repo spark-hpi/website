@@ -3,9 +3,9 @@
  * Base.astro — the page shell every route wraps itself in.
  *
  * Owns the things that must be identical on every page: the <head>, the global
- * stylesheet, the pre-paint theme script (reads localStorage spark-theme +
- * per-theme color overrides and sets data-theme / --bg/--fg/--link before first
- * paint, so there's no flash), and the site header and footer. The homepage
+ * stylesheet, the pre-paint theme script (dark unless localStorage spark-theme
+ * says light; applies per-theme color overrides to --bg/--fg/--link before
+ * first paint, so there's no flash), and the site header and footer. The homepage
  * passes header={false} because its poster carries its own masthead.
  * Workshop pages use Docs.astro, which wraps this and adds link previews and
  * code-copy buttons.
@@ -23,7 +23,7 @@ const { title, description = "Spark", header = true } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -32,16 +32,12 @@ const { title, description = "Spark", header = true } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <script is:inline>
-      // Apply persisted theme + color overrides before paint to avoid flash
+      // Apply persisted theme + color overrides before paint to avoid flash.
+      // Dark is the default; only an explicit "light" changes it.
       try {
-        const t = localStorage.getItem("spark-theme");
-        if (t === "light" || t === "dark")
-          document.documentElement.dataset.theme = t;
         const active =
-          document.documentElement.dataset.theme ||
-          (matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light");
+          localStorage.getItem("spark-theme") === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = active;
         const raw = localStorage.getItem("spark-colors-" + active);
         if (raw) {
           const v = JSON.parse(raw);

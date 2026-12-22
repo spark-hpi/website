@@ -28,7 +28,7 @@
     uniform mat2 base;
     uniform vec4 word;
     uniform vec3 ink;
-    uniform float focal;
+    uniform float focal, span;
     uniform bool fill, rest, circuit, rail;
     in vec3 point, localNormal;
     in vec2 uv;
@@ -123,10 +123,12 @@
     void main() {
       float alpha = 253./255.;
       if (rest) {
-        // Match even the low-alpha fringe of the source at registration.
-        ivec2 at = ivec2(gl_FragCoord.x,1354.-gl_FragCoord.y)-50;
-        if(any(lessThan(at,ivec2(0))) || any(greaterThanEqual(at,ivec2(1254)))) discard;
-        vec4 original = texelFetch(board,at,0);
+        // Match even the low-alpha fringe of the source at registration:
+        // the canvas spans 1354 artwork pixels in span device pixels, and a
+        // board of any size is sampled at texel centres when they coincide.
+        vec2 at = vec2(gl_FragCoord.x,span-gl_FragCoord.y)*(1354./span)-50.;
+        if(any(lessThan(at,vec2(0))) || any(greaterThanEqual(at,vec2(1254)))) discard;
+        vec4 original = texture(board,at/1254.);
         alpha = original.a;
         if (fill || (circuit && !rail)) {
           pixel = vec4((circuit ? original.rgb : vec3(.46,.49,.55))*alpha,alpha);
@@ -209,9 +211,10 @@
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
 
     const loc = {};
-    for (const name of ["pose","base","focal","word","ink","rest","fill","circuit","rail","letters","board","bounds"])
+    for (const name of ["pose","base","focal","span","word","ink","rest","fill","circuit","rail","letters","board","bounds"])
       loc[name] = gl.getUniformLocation(program, name);
     gl.uniform1f(loc.focal, sparkMirrorMesh.focal);
+    gl.uniform1f(loc.span, canvas.width);
     gl.uniform1i(loc.circuit, circuit);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     function texture(name, unit, source) {
@@ -250,6 +253,7 @@
         if (canvas.width !== resolution) {
           canvas.width = canvas.height = resolution;
           gl.viewport(0, 0, resolution, resolution);
+          gl.uniform1f(loc.span, resolution);
         }
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniformMatrix4fv(loc.pose, false, pose);
@@ -298,8 +302,12 @@
     let x = 0, y = 0, vx = 0, vy = 0, targetX = 0, targetY = 0;
     let frame = 0, last = 0;
     let slow = 0, scaled = false;
+    // Canvas pixels, from 1354 up to 2708 (one per texel of a 2x board):
+    // one per device pixel for the silver, 1.5 for the board, whose fine
+    // print then survives the CSS rotation's resampling. Set from the layout.
+    let pixels = 1354, boardPixels = 1354;
     let silver = true, board = false;
-    // Reuse the artwork URL for the non-WebGL fallback and the 3D texture.
+    // The board texture: the drawing layer's own image until another is chosen.
     let boardSource = images[1].src, boardShown = "";
     const enabled = () => selected && !failed && !reduced.matches && !document.hidden;
 
@@ -324,10 +332,10 @@
       if (tilt) turn.rotateAxisAngleSelf(-base.c*x-base.d*y, base.a*x+base.b*y, 0, tilt);
       const pose = turn.toFloat32Array();
       // If the device repeatedly misses frames, reduce fragment work on
-      // both views together. Keep the 1:1 board texels at the rest pose.
-      const resolution = scaled && tilt ? 752 : 1354;
-      if (front) render[0].draw(pose, !tilt, resolution);
-      if (back) render[1].draw(pose, !tilt, resolution);
+      // both views together. Keep the full resolution at the rest pose.
+      const resolution = (n) => scaled && tilt ? Math.max(752, Math.round(n * .6)) : n;
+      if (front) render[0].draw(pose, !tilt, resolution(pixels));
+      if (back) render[1].draw(pose, !tilt, resolution(boardPixels));
     }
 
     function layout() {
@@ -337,6 +345,9 @@
         const style = getComputedStyle(images[0]);
         base = new DOMMatrix(style.transform);
         const size = parseFloat(style.width);
+        const device = size * 1354 / 1254 * devicePixelRatio;
+        pixels = Math.min(2708, Math.max(1354, Math.ceil(device)));
+        boardPixels = Math.min(2708, Math.max(1354, Math.ceil(device * 1.5)));
         const cx = rect.left + parseFloat(style.left) + size/2;
         const cy = rect.top + parseFloat(style.top) + size/2;
         const mark = word.getBoundingClientRect();

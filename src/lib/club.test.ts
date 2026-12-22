@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ditherIndex, formatDateRange, newestFirst, splitByTime } from "./club";
+import { ditherIndex, eventDate, formatDateRange, newestFirst, splitByTime } from "./club";
 
 const D = (s: string) => new Date(s + "T00:00:00Z");
 const ev = (date: string, extra: { endDate?: string; draft?: boolean } = {}) => ({
@@ -15,6 +15,13 @@ describe("formatDateRange", () => {
   it("spans years", () =>
     expect(formatDateRange(D("2026-12-31"), D("2027-01-01"))).toBe("31 Dec 2026 – 1 Jan 2027"));
   it("treats an equal end as a single day", () => expect(formatDateRange(D("2026-07-01"), D("2026-07-01"))).toBe("1 Jul 2026"));
+});
+
+describe("eventDate", () => {
+  it("uses the exact range by default", () =>
+    expect(eventDate({ date: D("2026-11-20"), endDate: D("2026-11-21") })).toEqual({ label: "20–21 Nov 2026", iso: "2026-11-20" }));
+  it("prefers a rough `when`, with a datetime only as precise as the year", () =>
+    expect(eventDate({ date: D("2027-10-01"), when: "Fall 2027" })).toEqual({ label: "Fall 2027", iso: "2027" }));
 });
 
 describe("newestFirst / splitByTime", () => {

@@ -252,8 +252,11 @@
   const front = poster.querySelector("img.device");
   const board = layer.querySelector("img");
   const boardPicker = pickers.querySelector(".board-picker select");
-  const production = board.src;
-  const macro = "/reveal/board-macro.webp";
+  const boards = {
+    mix: "/reveal/board.webp",
+    production: "/reveal/board-production.webp",
+    macro: "/reveal/board-macro.webp",
+  };
 
   function bindSelection(select, key, apply) {
     try {
@@ -268,7 +271,7 @@
   }
 
   bindSelection(boardPicker, "spark.board", () => {
-    const src = boardPicker.value === "macro" ? macro : production;
+    const src = boards[boardPicker.value];
     if (board.getAttribute("src") !== src) board.src = src;
     mirror?.setBoard(board.src);
   });

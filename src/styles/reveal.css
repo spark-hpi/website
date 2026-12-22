@@ -1,27 +1,11 @@
 .start {
   --gutter: clamp(24px, 4vw, 100px);
-  --paper: color-mix(in srgb, var(--bg) 43%, Canvas);
+  /* Colours come from :root in global.css (both themes). */
+  --paper: var(--bg);
   --ink: var(--fg);
-  --blue: color-mix(in srgb, #0437ef 75%, var(--link));
-  --grid: #92beff;
-  --lines: #ffffff73;
-  color-scheme: light;
+  --blue: var(--link);
   font: 500 18px/1.2 var(--display);
   letter-spacing: -.025em;
-}
-:root[data-theme="dark"] .start {
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .start { color-scheme: dark; }
-}
-@supports (color: light-dark(black, white)) {
-  .start {
-    --paper: light-dark(color-mix(in srgb, var(--bg) 43%, white), color-mix(in srgb, var(--bg) 60%, #071849));
-    --blue: light-dark(color-mix(in srgb, #0437ef 75%, var(--link)), #85b3ff);
-    --grid: light-dark(#92beff, #0d3985);
-    --lines: light-dark(#ffffff73, #ffffff24);
-  }
 }
 .start a { text-decoration: none; color: inherit; }
 /* Zero specificity, so section styles can set their own margins. */

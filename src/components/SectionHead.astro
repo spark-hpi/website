@@ -1,56 +1,54 @@
 ---
 /**
- * SectionHead.astro — the numbered section label with a hatched rule:
- *   01  WHAT WE DO  ////////////////////  ALL EVENTS →
+ * SectionHead.astro — a section title with a hairline to the right edge and an
+ * optional link, the homepage's section head at page scale:
+ *   Past events  ───────────────────────────  All events ↗
  */
 interface Props {
-  index?: string;
   title: string;
   href?: string;
   linkLabel?: string;
   id?: string;
 }
-const { index, title, href, linkLabel, id } = Astro.props;
+const { title, href, linkLabel, id } = Astro.props;
 ---
 
 <div class="section-head">
-  {index && <span class="sh-index">{index}</span>}
   <h2 id={id}>{title}</h2>
   <span class="sh-rule" aria-hidden="true"></span>
-  {href && <a href={href}>{linkLabel ?? "More"} →</a>}
+  {href && <a href={href}>{linkLabel ?? "More"}</a>}
 </div>
 
 <style>
   .section-head {
     display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 32px;
-    font-family: var(--mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .sh-index {
-    color: var(--muted);
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 36px;
+    font-family: var(--display);
   }
   h2 {
     margin: 0;
-    font: inherit;
+    font-size: clamp(28px, 2.6vw, 40px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
     white-space: nowrap;
   }
   .sh-rule {
     flex: 1;
-    height: 8px;
-    background-image: var(--texture);
     min-width: 24px;
+    align-self: center;
+    height: 1px;
+    background: color-mix(in oklab, var(--fg) 16%, var(--bg));
   }
   a {
-    color: var(--link);
+    font-size: 17px;
+    color: var(--fg);
     text-decoration: none;
     white-space: nowrap;
   }
   a:hover {
-    text-decoration: underline;
+    color: var(--link);
   }
 </style>

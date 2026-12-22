@@ -1,61 +1,78 @@
 ---
 /**
- * Timeline.astro — every past event on one line, oldest on the left, drawn as a
+ * Timeline.astro — every event on one line, oldest on the left, drawn as a
  * strip of circuit board: a white trace on the blueprint grid with one copper
- * pad per event, the cards alternating above and below it.
+ * pad per event, the cards alternating above and below it. Upcoming events are
+ * teasers: an empty footprint instead of a pad, a blank board instead of a
+ * photo. Events without a photo show their `facts` on the board instead.
  *
  * Narrow screens turn the strip upright on the left and stack the cards.
  * Each <li> uses display: contents on wide screens, so its three parts (top
  * slot, axis slot, bottom slot) land in shared grid rows and line up.
  *
  * Events with `facts` get an X-ray layer (.xr) over the photo, which the page
- * lens (PageLens.astro) reveals wherever it passes, like the poster's lens.
+ * lens (reveal.js) reveals wherever it passes. Every grid here is lined up
+ * with the page's by PageLens.astro (--gx/--gy).
  * Used by: src/pages/index.astro (inside main.start, which defines the colours).
  */
 import type { CollectionEntry } from "astro:content";
-import { formatDateRange, isoDate } from "../lib/club";
+import { eventDate } from "../lib/club";
 
 interface Props {
-  /** Past events, any order. */
-  events: CollectionEntry<"events">[];
+  /** Events, any order (splitByTime in src/lib/club.ts). */
+  past: CollectionEntry<"events">[];
+  upcoming: CollectionEntry<"events">[];
 }
-const events = [...Astro.props.events].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const byDate = (list: CollectionEntry<"events">[]) =>
+  [...list].sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const past = byDate(Astro.props.past);
+const events = [...past, ...byDate(Astro.props.upcoming)];
 const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-// Axis label: the month when it changes, plus the year when that changes.
+// Axis label: the month (or the rough `when`) when it changes, plus the year
+// when that changes.
 const ticks = events.map((e, i) => {
-  const d = e.data.date;
-  const prev = events[i - 1]?.data.date;
-  const newYear = !prev || prev.getUTCFullYear() !== d.getUTCFullYear();
-  if (!newYear && prev.getUTCMonth() === d.getUTCMonth()) return "";
+  const { date: d, when } = e.data;
+  const prev = events[i - 1]?.data;
+  const newYear = !prev || prev.date.getUTCFullYear() !== d.getUTCFullYear();
+  if (when) return newYear ? when : when.replace(/\s*\d{4}$/, "");
+  if (!newYear && !prev.when && prev.date.getUTCMonth() === d.getUTCMonth()) return "";
   return newYear ? `${SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}` : SHORT[d.getUTCMonth()];
 });
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 
-<ol class="tl" style={`--n: ${events.length}`} role="list">
+<ol class="tl" style={`--cols: ${events.length + 1}`} role="list">
   {
     events.map((e, i) => {
-      const { title, date, endDate, kind, cover, facts } = e.data;
+      const { title, kind, cover, facts } = e.data;
+      const next = i >= past.length;
+      const when = eventDate(e.data);
+      const list = facts.map((f) => <span class="tl-fact">{f}</span>);
       const card = (
         <a class="tl-card" href={`/events/${e.id}`}>
-          {cover && (
+          {cover ? (
             <span class="tl-photo">
               <img src={`/media/lens/${cover}.webp`} alt="" width="1200" height="900" loading="lazy" decoding="async" />
               {facts.length > 0 && (
-                <span class="tl-xray xr" aria-hidden="true">
-                  {facts.map((f) => <span class="tl-fact">{f}</span>)}
+                <span class="tl-facts tl-xray xr" aria-hidden="true">
+                  {list}
                 </span>
               )}
             </span>
+          ) : (
+            <span class="tl-photo tl-board" aria-hidden="true">
+              {next ? <span class="tl-soon">{when.label}</span> : <span class="tl-facts">{list}</span>}
+            </span>
           )}
-          <span class="tl-kind">{sentence(kind)}</span>
+          <span class="tl-kind">{next ? `${sentence(kind)}, coming up` : sentence(kind)}</span>
           <span class="tl-title">{title}</span>
-          <time class="tl-date" datetime={isoDate(date)}>{formatDateRange(date, endDate)}</time>
+          {/* A teaser's board already shows the date. */}
+          <time class:list={["tl-date", { "sr-only": next }]} datetime={when.iso}>{when.label}</time>
         </a>
       );
       const up = i % 2 === 1;
       return (
-        <li style={`--col: ${i + 1}`} class={up ? "up" : "down"}>
+        <li style={`--col: ${i + 1}`} class:list={[up ? "up" : "down", { next }]}>
           <div class="tl-top">{up && card}</div>
           <div class="tl-axis" aria-hidden="true">
             <span class="tl-pad" />
@@ -152,6 +169,46 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     line-height: 0;
     isolation: isolate;
   }
+  /* A blank board: the photo slot of an event without a photo */
+  .tl-board {
+    aspect-ratio: 4 / 3;
+    background-color: var(--grid);
+    background-image:
+      linear-gradient(var(--lines) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: var(--gx, 0) var(--gy, 0);
+    line-height: 1.12;
+  }
+  .tl-board .tl-facts {
+    height: 100%;
+  }
+  /* Too small for facts on narrow screens: an assembled footprint instead */
+  @media (max-width: 1099px) {
+    .tl-board .tl-facts {
+      display: none;
+    }
+    .tl-board:not(:has(.tl-soon))::after {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border: 2px solid var(--trace);
+      border-radius: 4px;
+    }
+  }
+  /* A teaser: an empty silkscreen outline with the date in it */
+  .tl-soon {
+    position: absolute;
+    inset: 12%;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--trace);
+    border-radius: 4px;
+    color: var(--trace);
+    font-size: clamp(20px, 1.9vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
   .tl-photo img {
     display: block;
     width: 100%;
@@ -179,10 +236,18 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   .tl-card:hover .tl-title {
     color: var(--blue);
   }
+  /* Not built yet: an empty footprint where the pad will go */
+  .next .tl-pad {
+    background: var(--grid);
+    border: 2px dashed var(--pad);
+  }
 
-  /* The X-ray layer (grid and clip from .xr in home.css): facts as pads on one trace */
+  /* Facts as pads on one trace: in the X-ray layer over a photo (grid and
+     clip from .xr in home.css), or straight on a blank board */
   .tl-xray {
     inset: 0;
+  }
+  .tl-facts {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -220,11 +285,13 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   }
 
   /* ── Wide: the strip runs across, cards alternate above and below ── */
-  @media (min-width: 900px) {
+  /* Each card spans two columns, centred on its pad; neighbours sit on the
+     other side of the strip, so the cards never collide. */
+  @media (min-width: 1100px) {
     .tl {
       --strip: 72px;
       padding: 0;
-      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
       grid-template-rows: auto var(--strip) auto;
       gap: 0 clamp(18px, 2vw, 40px);
     }
@@ -258,7 +325,7 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     .tl-top,
     .tl-axis,
     .tl-bottom {
-      grid-column: var(--col);
+      grid-column: var(--col) / span 2;
     }
     .tl-top {
       grid-row: 1;
@@ -272,10 +339,6 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     }
     .tl-bottom {
       grid-row: 3;
-    }
-    .tl-top:empty,
-    .tl-bottom:empty {
-      display: block;
     }
     .tl-pad {
       top: 50%;
@@ -313,6 +376,9 @@ const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       width: 2px;
       height: 26px;
       background: var(--trace-ink);
+    }
+    .next .tl-card::before {
+      background: repeating-linear-gradient(var(--trace-ink) 0 4px, transparent 4px 8px);
     }
     li.down .tl-card {
       padding-top: 26px;
