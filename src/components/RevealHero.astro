@@ -1,32 +1,44 @@
 ---
 /**
- * RevealHero.astro — the homepage poster: SPARK wordmark, chrome star, and the
- * X-ray lens that reveals the circuit board and swaps the intro for the motto.
+ * RevealHero.astro — the homepage poster: the SPARK wordmark, the chrome star
+ * with a window cut into it, and what a first-time visitor needs: who we are,
+ * when to come by, how to write to us.
  *
- * It carries its own masthead, so the homepage renders Base with header={false}.
- * The behaviour lives in plain scripts in public/reveal/ (reveal.js drives the
- * lens and pickers, mirror.js the WebGL chrome, slogan.js the trace lettering).
+ * Two layers share one geometry: the front (wordmark, chrome) and the drawing
+ * (.drawing: the same things as a blueprint, the circuit board in the star).
+ * The drawing shows through the window in the star, through the lens that
+ * follows a mouse, and all over once the star is opened. Opening is a click or
+ * tap on the star, or the "Look inside" button, never hover alone.
+ *
+ * The behaviour is in reveal/reveal.ts (lens, opening) and in plain scripts in
+ * public/reveal/ (mirror.js: the WebGL chrome, slogan.js: the trace lettering).
+ * The star finish, board and reveal pickers are our own tools: open the page
+ * with ?studio to see them.
+ *
+ * It carries the site header itself (the poster is one picture), so the
+ * homepage renders Base with header={false}.
  */
 import "../styles/reveal.css";
-import { NAV } from "../lib/nav";
+import SiteHeader from "./SiteHeader.astro";
 import { CLUB } from "../data/club";
+
+/** Spark's lettering, as in the mask of .word in reveal.css. */
+const LETTERS = [
+  "M0 169H74Q76 200 116 200C137 200 148 193 148 181C148 165 130 162 89 153C39 142 6 123 6 77C6 27 50 0 110 0C178 0 213 28 216 82H144Q141 56 109 56C90 56 80 63 80 73C80 86 93 90 134 99C196 112 223 134 223 176C223 227 180 256 113 256C40 256 2 225 0 169Z",
+  "M231 5H353C419 5 452 37 452 94S414 184 354 184H306V251H231ZM306 64V125H345C366 125 377 115 377 94S365 64 345 64Z",
+  "M407 251 493 5H588L675 251H596L584 210H493L481 251ZM510 154H567L539 60Z",
+  "M681 5H809C874 5 903 33 903 81Q903 127 859 143C888 151 895 170 897 199L899 225Q900 241 907 251H830C822 241 823 218 821 201C819 180 809 171 785 171H756V251H681ZM756 63V116H799C818 116 828 106 828 89S818 63 798 63Z",
+  "M914 5H989V98L1067 5H1159L1064 112L1172 251H1077L1014 165L989 192V251H914Z",
+];
+/** Where the letters start and end: the construction lines stand on these. */
+const STEMS = [0, 223, 231, 452, 493, 588, 675, 681, 907, 914, 1172];
+/** The star's six tips from its centre, in artwork px (from the mesh in mirror-map.js). */
+const TIPS = [[0, -616.5], [569.5, -332.7], [563.5, 297.7], [-33, 604.5], [-582.5, 291.7], [-573.5, -328.7]];
+const C = 627;
 ---
 
 <section class="poster" id="top" data-reveal="motto" aria-labelledby="spark-title">
-  <header class="masthead">
-    <a class="brand" href="/" aria-label="Spark home">
-      <span class="spark-symbol" aria-hidden="true"></span>Spark
-    </a>
-    <nav aria-label="Main">
-      {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a class="source" href={CLUB.github} target="_blank" rel="noopener">
-        GitHub
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" />
-        </svg>
-      </a>
-    </nav>
-  </header>
+  <SiteHeader />
 
   <h1 class="sr-only" id="spark-title">Spark</h1>
   <div class="artwork" aria-hidden="true">
@@ -36,42 +48,51 @@ import { CLUB } from "../data/club";
       <canvas class="device" width="1354" height="1354" hidden></canvas>
     </div>
     <div class="layer drawing">
-      <div class="word"></div>
+      <svg class="word-plan" viewBox="0 0 1172 256">
+        <path class="guide" d="M-400 0H1572M-400 5H1572M-400 251H1572M-400 256H1572" />
+        <path class="guide" d={STEMS.map((x) => `M${x} -48V304`).join("")} />
+        {LETTERS.map((d) => <path d={d} fill-rule="evenodd" />)}
+      </svg>
       <svg class="slogan" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <svg class="device star-plan" viewBox="0 0 1254 1254">
+        <circle cx={C} cy={C} r="661" />
+        <path d={TIPS.map(([x, y]) => `M${C} ${C}L${C + x * 1.2} ${C + y * 1.2}`).join("")} />
+      </svg>
       <img class="device" src="/reveal/board.webp" alt="" width="1254" height="1254" />
       <canvas class="device" width="1354" height="1354" hidden></canvas>
       <p class="motto">Hardware<br />or nothing.</p>
     </div>
+    <svg class="lens-line"><path></path></svg>
+    <svg class="lens-line leader"></svg>
   </div>
 
   <div class="intro">
-    <p><span>The maker club at<br />Hasso Plattner Institute.</span></p>
-    <a class="explore" href="#events">
-      Explore events
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" stroke-width="2" />
-      </svg>
-    </a>
+    <p class="claim">The maker club at<br />Hasso Plattner Institute.</p>
+    <p class="pitch">
+      We build hardware together, every {CLUB.weekly.day} at {CLUB.weekly.time}. No experience needed.
+    </p>
+    <div class="actions">
+      <a class="pill" href="#thursdays">
+        Come by on {CLUB.weekly.day}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2v19M4 13l8 8 8-8" stroke="currentColor" stroke-width="2"></path>
+        </svg>
+      </a>
+      <a class="pill pill-line" href="#write">Write to us</a>
+    </div>
   </div>
 
   <div class="controls">
-    <button class="xray" type="button" aria-pressed="false" aria-describedby="xray-description" hidden>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M2 12h20" />
-      </svg>
-      X-ray mode
-      <span class="switch"></span>
-    </button>
-    <span class="sr-only" id="xray-description">Show the circuit board inside the Spark star.</span>
+    <button class="look" type="button" data-open="Close it" hidden>Look inside</button>
     <details class="pickers" hidden>
       <summary aria-label="Customize the star and reveal" title="Customize the star and reveal">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M2 7h4m5 0h11M2 17h11m5 0h4" />
-          <circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+          <path d="M2 7h4m5 0h11M2 17h11m5 0h4"></path>
+          <circle cx="8.5" cy="7" r="2.5"></circle><circle cx="15.5" cy="17" r="2.5"></circle>
         </svg>
       </summary>
       <div class="settings">
-        <label class="reveal-picker" hidden>
+        <label class="reveal-picker">
           Reveal
           <select>
             <option value="wordmark">Wordmark</option>
@@ -107,4 +128,6 @@ import { CLUB } from "../data/club";
 <script is:inline src="/reveal/mirror-map.js" defer></script>
 <script is:inline src="/reveal/mirror.js" defer></script>
 <script is:inline src="/reveal/slogan.js" defer></script>
-<script is:inline src="/reveal/reveal.js" defer></script>
+<script>
+  import "./reveal/reveal";
+</script>

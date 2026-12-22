@@ -1,4 +1,4 @@
-// "The maker club", routed as copper traces on the X-ray layer. The geometry
+// "The maker club", routed as copper traces on the drawing layer. The geometry
 // is rebuilt in poster pixels whenever the poster resizes, so every bend sits
 // on a subdivision of the 24px blueprint grid drawn by `.drawing`.
 (() => {

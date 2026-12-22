@@ -1,9 +1,12 @@
+/* reveal.css — the homepage poster (RevealHero.astro) and the base of the
+   homepage's type and colours (.start). home.css continues below the poster. */
+
 .start {
-  --gutter: clamp(24px, 4vw, 100px);
   /* Colours come from :root in global.css (both themes). */
   --paper: var(--bg);
   --ink: var(--fg);
   --blue: var(--link);
+  --soft: color-mix(in srgb, var(--ink) 68%, var(--paper));
   font: 500 18px/1.2 var(--display);
   letter-spacing: -.025em;
 }
@@ -22,48 +25,62 @@
   html:has(.start) { scroll-behavior: smooth; }
 }
 
-/* Both views use the exact same wordmark box and star pivot. */
+/* Pills: filled for the one thing to do, outlined for everything else. */
+.start .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  min-height: 48px;
+  height: 3em;
+  padding: 0 1.35em;
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  font: inherit;
+  font-size: clamp(16px, 1.2vw, 21px);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--paper);
+  background: var(--ink);
+}
+.start .pill:hover { color: var(--paper); background: var(--blue); border-color: var(--blue); }
+.start .pill-line { color: var(--ink); background: transparent; }
+.start .pill svg { width: 1.05em; height: 1.05em; }
+
+/* ── The poster ──
+   Everything is measured from the page's width, so the wordmark keeps its
+   shape and the star its place in it on every screen. */
 .poster {
   --head: clamp(74px, 6vw, 110px);
-  --foot: clamp(34px, 3vw, 68px);
-  --size: min(41vw, clamp(372px, 49svh, 37vw));
-  --center: 59%;
+  --foot: clamp(32px, 3vw, 64px);
+  --word-top: calc(var(--head) + min(1vw, 24px));
+  --word-h: calc((100vw - 2 * var(--gutter)) * 256 / 1172);
+  --size: clamp(380px, 32vw, 820px);
+  --center: calc(var(--word-top) + var(--word-h) + 1.4vw);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: clamp(clamp(542px, 36vw, 730px), 72svh, 55vw);
+  height: calc(var(--word-top) + var(--word-h) + clamp(306px, 21.5vw, 500px));
   background: var(--paper);
   color: var(--ink);
   user-select: none;
   -webkit-user-select: none;
   touch-action: pan-y pinch-zoom;
 }
-.masthead {
-  position: relative;
-  height: var(--head);
-  padding: 0 var(--gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.masthead .brand, .masthead nav, .masthead nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.masthead .brand { gap: .24em; font-weight: 650; font-size: clamp(29px, 2.25vw, 46px); letter-spacing: -.045em; }
-.spark-symbol { width: .94em; height: 1.1em; background: currentColor; mask: url("/star_monocolor.svg") center / contain no-repeat; }
-.masthead nav { gap: clamp(24px, 3vw, 68px); font-size: clamp(17px, 1.3vw, 24px); }
-.masthead nav a { gap: .28em; }
-.masthead nav a:hover { color: var(--blue); }
-.masthead nav svg { width: .82em; height: .82em; }
+.poster.on-star { cursor: pointer; }
 
 .artwork, .layer { position: absolute; inset: 0; pointer-events: none; }
 .artwork { z-index: -1; }
-.word {
+/* Both views use the exact same wordmark box and star pivot. */
+.word, .word-plan {
   position: absolute;
-  inset: calc(var(--head) + min(1vw, 24px)) var(--gutter) auto;
-  height: min(22vw, 40%);
+  top: var(--word-top);
+  left: var(--gutter);
+  width: calc(100% - 2 * var(--gutter));
+  aspect-ratio: 1172 / 256;
+}
+/* mirror.js reads the lettering from this mask for its reflection. */
+.word {
   background: var(--blue);
   mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTcyIDI1NiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICA8cGF0aCBkPSJNMCAxNjlINzRRNzYgMjAwIDExNiAyMDBDMTM3IDIwMCAxNDggMTkzIDE0OCAxODFDMTQ4IDE2NSAxMzAgMTYyIDg5IDE1M0MzOSAxNDIgNiAxMjMgNiA3N0M2IDI3IDUwIDAgMTEwIDBDMTc4IDAgMjEzIDI4IDIxNiA4MkgxNDRRMTQxIDU2IDEwOSA1NkM5MCA1NiA4MCA2MyA4MCA3M0M4MCA4NiA5MyA5MCAxMzQgOTlDMTk2IDExMiAyMjMgMTM0IDIyMyAxNzZDMjIzIDIyNyAxODAgMjU2IDExMyAyNTZDNDAgMjU2IDIgMjI1IDAgMTY5WiIvPgogIDxwYXRoIGQ9Ik0yMzEgNUgzNTNDNDE5IDUgNDUyIDM3IDQ1MiA5NFM0MTQgMTg0IDM1NCAxODRIMzA2VjI1MUgyMzFaTTMwNiA2NFYxMjVIMzQ1QzM2NiAxMjUgMzc3IDExNSAzNzcgOTRTMzY1IDY0IDM0NSA2NFoiLz4KICA8cGF0aCBkPSJNNDA3IDI1MSA0OTMgNUg1ODhMNjc1IDI1MUg1OTZMNTg0IDIxMEg0OTNMNDgxIDI1MVpNNTEwIDE1NEg1NjdMNTM5IDYwWiIvPgogIDxwYXRoIGQ9Ik02ODEgNUg4MDlDODc0IDUgOTAzIDMzIDkwMyA4MVE5MDMgMTI3IDg1OSAxNDNDODg4IDE1MSA4OTUgMTcwIDg5NyAxOTlMODk5IDIyNVE5MDAgMjQxIDkwNyAyNTFIODMwQzgyMiAyNDEgODIzIDIxOCA4MjEgMjAxQzgxOSAxODAgODA5IDE3MSA3ODUgMTcxSDc1NlYyNTFINjgxWk03NTYgNjNWMTE2SDc5OUM4MTggMTE2IDgyOCAxMDYgODI4IDg5UzgxOCA2MyA3OTggNjNaIi8+CiAgPHBhdGggZD0iTTkxNCA1SDk4OVY5OEwxMDY3IDVIMTE1OUwxMDY0IDExMkwxMTcyIDI1MUgxMDc3TDEwMTQgMTY1TDk4OSAxOTJWMjUxSDkxNFoiLz4KPC9zdmc+Cg==") 0 0 / 100% 100% no-repeat;
 }
@@ -79,7 +96,7 @@
 canvas.device {
   transform: rotate(12deg) scale(calc(1354 / 1254));
 }
-.layer::before {
+.layer:not(.drawing)::before {
   content: "";
   position: absolute;
   width: calc(var(--size) * .68);
@@ -90,19 +107,41 @@ canvas.device {
   background: radial-gradient(closest-side, #06133d35, transparent);
   filter: blur(7px);
 }
+
+/* The same poster as a drawing: grid, outlines, construction lines, board. */
 .drawing {
   clip-path: circle(0 at 50% 50%);
   background-color: var(--grid);
   background-image:
-    linear-gradient(var(--lines, #ffffff73) 1px, transparent 1px),
-    linear-gradient(90deg, var(--lines, #ffffff73) 1px, transparent 1px);
+    linear-gradient(var(--lines) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lines) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-.drawing .word { background: white; }
+.word-plan, .star-plan { overflow: visible; fill: none; stroke: var(--plan-line); }
+.word-plan path, .star-plan > :where(path, circle) { vector-effect: non-scaling-stroke; }
+.word-plan path { stroke-width: 2px; }
+.word-plan .guide, .star-plan { stroke-width: 1px; stroke-opacity: .6; }
+.star-plan { stroke-dasharray: 14 5 2 5; }
+
+/* The lens and the window in the star are cut along a copper trace; another
+   one (.leader) runs from the window to the button that opens it. */
+.lens-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.leader circle { fill: var(--grid); stroke-width: 6px; }
+.poster.open .leader { opacity: 0; }
 
 /* Slogan reveal: "The maker club" routed as traces on the blueprint grid.
    slogan.js draws the geometry; the motion lives here. Each trace carries
-   one signal packet at a time while the lens is open or X-ray mode is on. */
+   one signal packet at a time while the lens is on the poster or the star is open. */
 .slogan {
   --trace: #fff;
   --pulse: #124af6;
@@ -125,7 +164,7 @@ canvas.device {
   }
 }
 .poster:not([data-reveal="slogan"]) .slogan { display: none; }
-.poster[data-reveal="slogan"] .drawing .word { visibility: hidden; }
+.poster[data-reveal="slogan"] .word-plan { visibility: hidden; }
 .slogan .shadow { stroke: var(--shade); transform: translateY(3px); }
 .slogan .traces { stroke: var(--trace); }
 .slogan :is(.shadow, .traces) path { stroke-dasharray: 1 1; }
@@ -143,14 +182,14 @@ canvas.device {
   .slogan :is(.halos, .tails, .pulses) path {
     animation: slogan-signal var(--t) linear calc(var(--d) * -2.4s) infinite paused;
   }
-  .poster:is(.exploring, :has(.xray[aria-pressed=true])) .slogan :is(.halos, .tails, .pulses) path {
+  .poster:is(.exploring, .open) .slogan :is(.halos, .tails, .pulses) path {
     animation-play-state: running;
   }
   /* Each time the lens opens, the letters route themselves in. */
-  .poster:is(.exploring, :has(.xray[aria-pressed=true])) .slogan :is(.shadow, .traces) path {
+  .poster:is(.exploring, .open) .slogan :is(.shadow, .traces) path {
     animation: slogan-route .62s cubic-bezier(.25, .7, .2, 1) calc(var(--d) * .5s) backwards;
   }
-  .poster:is(.exploring, :has(.xray[aria-pressed=true])) .slogan .pads g {
+  .poster:is(.exploring, .open) .slogan .pads g {
     transform-box: fill-box;
     transform-origin: center;
     animation: slogan-pad .4s cubic-bezier(.3, 1.6, .5, 1) calc(var(--d) * .5s + .32s) backwards;
@@ -165,77 +204,54 @@ canvas.device {
 }
 @keyframes slogan-route { from { stroke-dashoffset: 1; } }
 @keyframes slogan-pad { from { transform: scale(0); } }
-
-/* Motto reveal: the wordmark view, and under the lens the intro reads
-   "Hardware or nothing." reveal.js pins .motto onto the real paragraph and
-   clips that paragraph to the inverse of the lens, so they swap edge to edge.
-   Ink on the grid keeps well above 3:1 in both schemes. */
+/* Motto reveal: where the drawing shows, the claim reads "Hardware or nothing."
+   reveal.ts pins .motto onto the claim and cuts the lens out of the claim, so
+   they swap edge to edge. Ink on the grid keeps well above 3:1 in both themes. */
 .motto {
   position: absolute;
   color: var(--ink);
   white-space: nowrap;
 }
 .poster:not([data-reveal="motto"]) .motto { display: none; }
-/* The paragraph clips the lens, this inner box the flick drops. */
-.intro p > span { display: block; }
 
 .intro, .controls { position: absolute; bottom: var(--foot); }
 .intro { left: var(--gutter); }
-.intro p, .motto {
-  font-size: clamp(22px, 2.1vw, 44px);
-  line-height: 1.09;
+.claim, .motto {
+  font-size: clamp(23px, 2.15vw, 44px);
+  line-height: 1.08;
   letter-spacing: -.035em;
 }
-.intro .explore {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.3em;
-  margin-top: clamp(18px, 1.65vw, 32px);
-  padding: 0 1.32em;
-  height: 3em;
-  min-height: 48px;
-  font-size: clamp(16px, 1.25vw, 23px);
-  color: var(--paper);
-  background: var(--ink);
-  border-radius: 100px;
+.start .pitch {
+  max-width: 21em;
+  margin-top: .8em;
+  font-size: clamp(16px, 1.2vw, 22px);
+  font-weight: 450;
+  line-height: 1.36;
+  letter-spacing: -.012em;
 }
-.explore svg { width: 1.1em; height: 1.1em; }
-.intro .explore:hover { background: var(--blue); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(18px, 1.6vw, 30px); }
 
 .controls {
   right: var(--gutter);
   display: flex;
   align-items: center;
-  gap: 18px;
-  font-size: clamp(16px, 1.2vw, 22px);
+  gap: 14px;
+  font-size: clamp(16px, 1.2vw, 21px);
 }
-.xray {
-  font: inherit;
-  letter-spacing: -.02em;
-  align-items: center;
-  gap: .48em;
+.look {
   min-height: 48px;
   padding: 0;
-  cursor: pointer;
+  border: 0;
   background: none;
-  border: none;
+  font: inherit;
   color: inherit;
+  letter-spacing: -.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .22em;
+  cursor: pointer;
 }
-.xray:not([hidden]) { display: inline-flex; }
-.xray:hover, .pickers summary:hover, .pickers[open] summary { color: var(--blue); }
-.switch {
-  width: 2.6em;
-  height: 1.5em;
-  border: 1.5px solid currentColor;
-  border-radius: 30px;
-  margin-left: .25em;
-  display: flex;
-  align-items: center;
-  padding: .18em;
-}
-.switch::after { content: ""; width: .97em; height: .97em; border-radius: 50%; background: currentColor; }
-.xray[aria-pressed=true] .switch { background: var(--ink); border-color: var(--ink); }
-.xray[aria-pressed=true] .switch::after { transform: translateX(1.07em); background: var(--paper); }
+.look:hover, .pickers summary:hover, .pickers[open] summary { color: var(--blue); }
 .pickers summary {
   display: grid;
   place-items: center;
@@ -277,52 +293,23 @@ canvas.device {
   cursor: pointer;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .masthead a, .explore, .explore svg, .xray, .switch, .switch::after {
+  .start .pill, .start .pill svg, .look {
     transition: .2s ease;
     transition-property: transform, color, background-color, border-color;
   }
-  .explore:hover svg { transform: translateY(3px); }
+  .start .pill[href="#thursdays"]:hover svg { transform: translateY(3px); }
+  .leader { transition: opacity .2s; }
 }
 
-@media (max-width: 1140px) {
-  .controls { gap: 12px; }
-  .intro .explore { gap: .7em; padding-inline: 1em; }
-}
-@media (max-width: 920px) {
-  .xray > svg { display: none; }
-  .poster { --size: 40vw; }
-  .intro p, .motto { font-size: 2.4vw; }
+/* Too narrow for the text beside the star: below it, then. */
+@media (max-width: 1020px) {
+  .poster {
+    --size: min(82vw, 440px);
+    --center: calc(var(--word-top) + var(--word-h) + var(--size) * .36);
+    height: calc(var(--center) + var(--size) * .52 + 236px);
+  }
+  .controls { bottom: auto; top: calc(var(--center) + var(--size) * .4); }
 }
 @media (max-width: 760px) {
-  .start { --gutter: 5vw; }
-  .poster {
-    --head: clamp(64px, 14vw, 78px);
-    --foot: clamp(24px, 5vw, 34px);
-    --size: min(80vw, 354px);
-    --center: calc(var(--head) + min(21vw, 124px) + var(--size) * .5);
-    height: calc(var(--center) + var(--size) * .5 + 206px);
-  }
-  .word { inset-block-start: var(--head); height: min(34vw, 200px); }
-  .intro p, .motto { font-size: clamp(23px, 6.2vw, 31px); }
-  .intro .explore { font-size: clamp(14px, 3.65vw, 17px); gap: .65em; }
-  .controls { font-size: clamp(14px, 3.65vw, 17px); gap: 10px; }
-  .masthead nav .source { display: none; }
-  .masthead .brand { font-size: clamp(23px, 6.6vw, 30px); }
-  .masthead nav { gap: 4vw; font-size: clamp(14px, 3.9vw, 17px); }
-  .masthead nav a { gap: .1em; }
-}
-@media (max-width: 410px) {
-  .controls { gap: 6px; }
-  .intro .explore { gap: .38em; padding-inline: .88em; }
-  .xray { gap: .16em; }
-}
-@media (max-width: 376px) {
-  .controls { gap: 4px; }
-  .intro .explore { padding-inline: .8em; }
-  .intro .explore svg, .masthead nav svg { display: none; }
-  .masthead nav { gap: 3.2vw; }
-}
-@media (max-width: 345px) {
-  .intro .explore, .controls { font-size: 13px; }
-  .intro .explore { padding-inline: .65em; }
+  .poster { --head: 64px; --foot: 22px; }
 }
