@@ -2,9 +2,9 @@
 /**
  * SiteFooter.astro — the page footer bar.
  *
- * Responsibility: the footer strip (theme cycle button, "edit" trigger for the
- *   settings panel, texture rule, info link) and the theme-cycle logic itself
- *   (system → light → dark). It renders the SettingsPanel; all settings logic
+ * Responsibility: the footer strip (theme button, "Edit colors" trigger for
+ *   the settings panel, a hairline, info links) and the theme-cycle logic itself
+ *   (dark ⇄ light; dark is the default). It renders the SettingsPanel; all settings logic
  *   lives there.
  * Used by: every page (src/pages/*).
  * STORAGE CONTRACT: the "spark-theme" key is shared, by literal string, with the
@@ -21,20 +21,20 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
       id="theme-toggle"
       class="edit"
       type="button"
-      aria-label="Toggle color theme">theme: system</button
+      aria-label="Toggle color theme">Theme: dark</button
     >
     <button
       id="theme-edit-btn"
       class="edit"
       type="button"
       aria-controls="theme-edit-panel"
-      aria-label="Edit colors">edit</button
+      aria-label="Edit colors">Edit colors</button
     >
   </span>
   <div class="center"></div>
   <span class="links">
-    <a class="info-link" href="/info">info</a>
-    <a class="info-link" href="/impressum">impressum</a>
+    <a class="info-link" href="/info">Info</a>
+    <a class="info-link" href="/impressum">Impressum</a>
   </span>
 </footer>
 
@@ -44,36 +44,39 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
   footer {
     max-width: 1400px;
     margin: 96px auto 0;
-    padding: 32px;
+    padding: 28px 16px 32px;
     display: grid;
     grid-template-columns: auto 1fr auto;
     gap: 16px;
     align-items: center;
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--display);
+    font-size: 15px;
+    letter-spacing: -0.01em;
     color: var(--muted);
   }
+  @media (min-width: 640px) {
+    footer {
+      padding-inline: 32px;
+    }
+  }
+  /* A thin trace between the two ends, as on the homepage timeline */
   footer .center {
-    background-image: var(--texture);
-    background-repeat: repeat;
-    height: 8px;
+    height: 1px;
+    background: var(--rule);
+    opacity: 0.5;
   }
   footer .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
   footer .edit {
-    font-family: var(--mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font: inherit;
     color: var(--muted);
     background: transparent;
-    border: 1px solid var(--rule);
-    padding: 2px 6px;
+    border: 1px solid color-mix(in oklab, var(--fg) 25%, var(--bg));
+    border-radius: 999px;
+    padding: 5px 12px;
     cursor: pointer;
   }
   footer .edit:hover {
@@ -82,26 +85,23 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
   }
   footer .links {
     display: inline-flex;
-    gap: 16px;
+    gap: 20px;
   }
   footer .info-link {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
     color: var(--muted);
     text-decoration: none;
   }
   footer .info-link:hover {
-    color: var(--fg);
+    color: var(--link);
   }
 </style>
 
 <script>
-  // Theme cycle button: system → light → dark. Sets data-theme on <html>
-  // (which ColorEditor watches) and persists the choice.
+  // Theme button: dark ⇄ light, dark by default. Sets data-theme on <html>
+  // (which ColorEditor watches) and persists the choice. An old stored
+  // "system" (it used to be saved on every first visit) counts as dark.
   const root = document.documentElement;
-  const themeOrder = ["system", "light", "dark"] as const;
+  const themeOrder = ["dark", "light"] as const;
   type ThemeMode = (typeof themeOrder)[number];
   const themeBtn = document.getElementById("theme-toggle") as HTMLButtonElement;
 
@@ -109,12 +109,11 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
     const v = localStorage.getItem("spark-theme");
     return (themeOrder as readonly string[]).includes(v ?? "")
       ? (v as ThemeMode)
-      : "system";
+      : "dark";
   }
   function applyThemeMode(m: ThemeMode) {
-    if (m === "system") root.removeAttribute("data-theme");
-    else root.setAttribute("data-theme", m);
-    themeBtn.textContent = `theme: ${m}`;
+    root.setAttribute("data-theme", m);
+    themeBtn.textContent = `Theme: ${m}`;
     try {
       localStorage.setItem("spark-theme", m);
     } catch {}

@@ -19,6 +19,16 @@ export function formatDateRange(start: Date, end?: Date): string {
 /** ISO date (YYYY-MM-DD) for <time datetime>. */
 export const isoDate = (x: Date) => x.toISOString().slice(0, 10);
 
+/**
+ * How an event's date reads: its `when` ("Fall 2027") if only that much is
+ * known, else the exact range. `iso` is for <time datetime>, and only as
+ * precise as the label (the year, for a `when`).
+ */
+export function eventDate(e: { date: Date; endDate?: Date; when?: string }): { label: string; iso: string } {
+  if (e.when) return { label: e.when, iso: String(e.date.getUTCFullYear()) };
+  return { label: formatDateRange(e.date, e.endDate), iso: isoDate(e.date) };
+}
+
 interface Dated {
   data: { date: Date; endDate?: Date; draft?: boolean };
 }

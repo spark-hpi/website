@@ -4,11 +4,11 @@
  *
  * Responsibility: read the hierarchy and render one WorkshopCard per workshop
  *   (title, description, cover, page count, word count).
- * Used by: src/pages/workshops/index.astro and, until the new homepage lands,
- *   src/pages/index.astro.
+ * Used by: src/pages/workshops/index.astro.
  */
 import WorkshopCard from "./WorkshopCard.astro";
 import { loadContent } from "../lib/load-content";
+import { WORKSHOP_SUMMARIES } from "../data/club";
 
 const { hierarchy } = loadContent();
 
@@ -20,7 +20,7 @@ const cards = hierarchy.workshops.map((w) => {
   return {
     href: w.url,
     title: w.displayTitle,
-    description: w.description,
+    description: w.description || WORKSHOP_SUMMARIES[w.slug],
     cover: w.cover,
     pageCount: 1 + w.children.length,
     wordCount,

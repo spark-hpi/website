@@ -4,7 +4,14 @@
 export const CLUB = {
   email: "klub-spark-sprecher@hpi.de",
   github: "https://github.com/spark-hpi",
-  weekly: { day: "Tuesday", time: "17:30", place: "Maker Universe, HPI" },
+  weekly: { day: "Thursday", time: "18:00", place: "Maker Universe, HPI" },
+};
+
+/** One line per workshop, used where the docs frontmatter has no description. */
+export const WORKSHOP_SUMMARIES: Record<string, string> = {
+  "how-to-home-server": "Set up a server, install Docker and run Home Assistant.",
+  "the-digital-maker-landscape": "Find makers, tools and places to get parts made.",
+  "trmnl-hackathon": "Build an open-source plugin for a TRMNL e-ink display.",
 };
 
 /** Public repositories we show on the homepage, most interesting first. */
@@ -47,10 +54,10 @@ export const PROJECTS = [
   },
 ] as const;
 
-/** Organisations we have worked with. */
+/** Organisations we have worked with. `note` is what the homepage lens reveals. */
 export const PARTNERS = [
-  { name: "HPI Engine", href: "https://engine.hpi.de" },
-  { name: "HPI Maker Universe", href: "https://maker.hpi.de" },
-  { name: "Ambrosys", href: "https://ambrosys.de" },
-  { name: "TRMNL", href: "https://usetrmnl.com" },
+  { name: "HPI Engine", href: "https://engine.hpi.de", note: "Supported Maker Night 2026" },
+  { name: "HPI Maker Universe", href: "https://maker.hpi.de", note: `Where we meet every ${CLUB.weekly.day}` },
+  { name: "Ambrosys", href: "https://ambrosys.de", note: "Supported Maker Night 2026" },
+  { name: "TRMNL", href: "https://usetrmnl.com", note: "Hosted our hackathon in Berlin" },
 ] as const;

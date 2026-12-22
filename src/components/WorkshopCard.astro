@@ -24,7 +24,7 @@ const minutes = Math.max(1, Math.round(wordCount / 230));
   <div>
     <div class="ws-title-row">
       <h2 class="ws-title">{title}</h2>
-      <div class="ws-meta">{pageCount} pages</div>
+      <div class="ws-meta">{pageCount} {pageCount === 1 ? "page" : "pages"}</div>
     </div>
     {description && <p class="ws-desc">{description}</p>}
     <div class="ws-cta">Read workshop</div>
@@ -55,6 +55,7 @@ const minutes = Math.max(1, Math.round(wordCount / 230));
     background-image: var(--texture);
     background-repeat: repeat;
     border: 1px solid var(--rule);
+    border-radius: 6px;
     aspect-ratio: 4 / 3;
     position: relative;
     display: grid;
@@ -71,9 +72,8 @@ const minutes = Math.max(1, Math.round(wordCount / 230));
     object-position: center;
   }
   .ws-cover .placeholder {
-    font-family: var(--mono);
-    font-size: 10px;
-    text-transform: uppercase;
+    font-family: var(--display);
+    font-size: 14px;
     color: var(--muted);
   }
 
@@ -84,37 +84,36 @@ const minutes = Math.max(1, Math.round(wordCount / 230));
     align-items: baseline;
   }
   .ws-title {
-    font-family: var(--serif);
-    font-size: 36px;
+    font-family: var(--display);
+    font-size: clamp(28px, 3vw, 44px);
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1;
     margin: 0;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.045em;
   }
   .ws-meta {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--display);
+    font-size: 15px;
     color: var(--muted);
     white-space: nowrap;
   }
   .ws-desc {
     margin: 16px 0 0;
-    max-width: 60ch;
-    line-height: 1.55;
-    font-size: 19px;
+    max-width: 44ch;
+    font-family: var(--display);
+    line-height: 1.35;
+    font-size: clamp(18px, 1.4vw, 21px);
+    letter-spacing: -0.015em;
     color: var(--fg);
   }
   .ws-cta {
     margin-top: 24px;
-    font-family: var(--mono);
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 500;
     color: var(--link);
   }
-  .ws-cta::after {
-    content: " →";
+  a.ws-row:hover .ws-title {
+    color: var(--link);
   }
 </style>

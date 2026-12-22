@@ -73,10 +73,8 @@
   border-bottom: 1px solid var(--rule);
 }
 .prose th {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--display);
+  font-size: 15px;
   color: var(--muted);
   border-bottom-width: 2px;
 }
@@ -105,10 +103,8 @@
   height: auto;
 }
 .prose figure.md-figure figcaption {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-family: var(--display);
+  font-size: 15px;
   color: var(--muted);
   text-align: center;
   max-width: 90%;
@@ -120,7 +116,7 @@
 
 /* --- WORKSHOP variant: denser headings, lists, and the chapter divider --- */
 .prose.workshop h1 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 34px;
   font-weight: 600;
   line-height: 1.1;
@@ -129,10 +125,8 @@
   margin-bottom: 20px;
 }
 .prose.workshop h2.chapter-divider {
-  font-family: var(--mono);
+  font-family: var(--display);
   font-size: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   margin-top: 80px;
   margin-bottom: 24px;
   color: var(--fg);
@@ -145,12 +139,12 @@
 .prose.workshop h2.chapter-divider::before,
 .prose.workshop h2.chapter-divider::after {
   content: "";
-  height: 16px;
-  background-image: var(--texture);
-  background-repeat: repeat;
+  /* a trace, as on the homepage timeline */
+  height: 2px;
+  background: color-mix(in oklab, var(--link) 55%, transparent);
 }
 .prose.workshop h2:not(.chapter-divider) {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 26px;
   font-weight: 600;
   line-height: 1.15;
@@ -159,7 +153,7 @@
   margin-bottom: 16px;
 }
 .prose.workshop h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 20px;
   font-weight: 600;
   margin-top: 32px;
@@ -178,7 +172,7 @@
 
 /* --- SUBPAGE variant: lighter heading scale --- */
 .prose.subpage h1 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 32px;
   font-weight: 600;
   margin-top: 56px;
@@ -187,14 +181,14 @@
   letter-spacing: -0.01em;
 }
 .prose.subpage h2 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 24px;
   font-weight: 600;
   margin-top: 40px;
   margin-bottom: 14px;
 }
 .prose.subpage h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 18px;
   font-weight: 600;
   margin-top: 28px;

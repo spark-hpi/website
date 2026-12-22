@@ -65,6 +65,9 @@ const events = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     endDate: z.coerce.date().optional(),
+    /** Shown instead of the date when only the month or season is known ("Fall 2027").
+     *  `date` then only sorts the event: put the earliest day it could be. */
+    when: z.string().optional(),
     location: z.string(),
     kind: z.enum(["hackathon", "makerthon", "workshop", "kick-off", "meetup", "trip"]),
     summary: z.string(),
@@ -72,6 +75,8 @@ const events = defineCollection({
     gallery: z.array(z.string()).default([]),
     colorway: colorway.default("P15"),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    /** Short lines the homepage timeline shows when you hover the photo. */
+    facts: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
 });

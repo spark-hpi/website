@@ -13,7 +13,6 @@ const { upcoming, past } = splitByTime(await getCollection("events"));
 <Base title="Events — Spark" description="Hackathons, makerthons, workshops and kick-offs by Spark, the student maker club at HPI.">
   <main class="page">
     <header class="page-head">
-      <p class="label">Events</p>
       <h1 class="display">What we've been up to</h1>
       <p class="lede">
         Hackathons, an overnight robot makerthon, workshops and a kick-off every
@@ -24,7 +23,7 @@ const { upcoming, past } = splitByTime(await getCollection("events"));
     {
       upcoming.length > 0 && (
         <section aria-labelledby="upcoming">
-          <SectionHead index="01" id="upcoming" title="Upcoming" />
+          <SectionHead id="upcoming" title="Upcoming" />
           <div class="grid">
             {upcoming.map((e) => <EventCard event={e} headingLevel={3} />)}
           </div>
@@ -33,7 +32,7 @@ const { upcoming, past } = splitByTime(await getCollection("events"));
     }
 
     <section class:list={[{ section: upcoming.length > 0 }]} aria-labelledby="past">
-      <SectionHead index={upcoming.length > 0 ? "02" : "01"} id="past" title="Past events" />
+      <SectionHead id="past" title="Past events" />
       <div class="grid">
         {past.map((e) => <EventCard event={e} headingLevel={3} />)}
       </div>

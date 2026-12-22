@@ -1,0 +1,46 @@
+---
+/**
+ * PageLens.astro — the ground the poster's lens shows across the homepage.
+ *
+ * One lens (public/reveal/reveal.js) follows the mouse over the whole page. Off
+ * the poster it shows the blueprint grid behind the paper (.lens-field, under
+ * all content), and an element that has something behind it carries an X-ray
+ * layer, `.xr`, absolutely positioned over it; the lens shows that layer too,
+ * so it swaps in edge to edge. To add one, put an `.xr` element in a positioned
+ * host; reveal.js finds it.
+ *
+ * This file lines the grids up: every grid on the page (the poster's drawing,
+ * the timeline strip, the Join band, each `.xr`) gets --gx/--gy so its pattern
+ * starts at the field's corner, and the lens never shows a seam.
+ * Styles: "The page lens" in src/styles/home.css.
+ * Used by: src/pages/index.astro, inside main.home.
+ */
+---
+
+<div class="lens-field" aria-hidden="true"></div>
+
+<script>
+  const home = document.querySelector<HTMLElement>("main.home");
+  const field = home?.querySelector<HTMLElement>(".lens-field");
+
+  if (home && field) {
+    const boards = [...home.querySelectorAll<HTMLElement>(".drawing, .tl, .tl-board, .join, .xr")];
+    const wide = matchMedia("(min-width: 1100px)");
+
+    function anchor() {
+      const origin = field!.getBoundingClientRect();
+      for (const el of boards) {
+        const box = el.getBoundingClientRect();
+        // The wide timeline strip is the second grid row of .tl, level with the axes.
+        const axis = wide.matches && el.matches(".tl") ? el.querySelector(".tl-axis") : null;
+        const top = axis ? axis.getBoundingClientRect().top : box.top;
+        el.style.setProperty("--gx", `${origin.left - box.left}px`);
+        el.style.setProperty("--gy", `${origin.top - top}px`);
+      }
+    }
+
+    // Anything that moves a board also resizes the page around it.
+    new ResizeObserver(anchor).observe(home);
+    wide.addEventListener("change", anchor);
+  }
+</script>
