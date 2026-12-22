@@ -63,8 +63,8 @@ workshop whose name matches their enclosing folder.
   ```yaml
   ---
   title: Workshop Name
-  description: One-line homepage tagline
-  order: 2                       # controls homepage order
+  description: One-line tagline
+  order: 2                       # controls the order on /workshops
   cover: images/my-workshop/cover.png
   authors: [Vadim, Lina]
   date: 2026-04-12
