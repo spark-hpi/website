@@ -25,6 +25,7 @@ interface Entry {
   width?: number; // output width in px, default 1200 (1600 for wide crops)
   aspect?: number; // width / height crop, default 4/3
   gamma?: number; // >1 lightens mid-tones, default 1
+  position?: string; // where the crop sits, as sharp's resize position ("north", "centre", …), default "attention"
 }
 
 const hexToRgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -52,7 +53,7 @@ export async function lens(input: Buffer | string, e: Omit<Entry, "src" | "out">
 
   const { data } = await sharp(input)
     .rotate()
-    .resize(w, h, { fit: "cover", position: "attention" })
+    .resize(w, h, { fit: "cover", position: e.position ?? "attention" })
     .greyscale()
     .normalise()
     .raw()

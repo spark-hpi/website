@@ -6,7 +6,9 @@ when: Summer 2026
 location: HPI, Potsdam
 kind: workshop
 summary: Part two of the Smart Home series. We built the Spox, a sensor box on an ESP32-C6 with mmWave presence and air quality, and brought it into Home Assistant.
-colorway: P10
+cover: spox-workshop
+gallery: [spox-workshop-1, spox-workshop-2, spox-workshop-3, spox-workshop-4]
+colorway: P14
 links:
   - label: Spox on GitHub
     href: https://github.com/spark-hpi/spox
