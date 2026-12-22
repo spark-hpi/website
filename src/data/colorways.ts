@@ -26,6 +26,11 @@ export const COLORWAYS = {
   P23: { name: "Absolute Zero", colors: ["#f2fbff", "#bdebff", "#5cc8ff", "#0a84ff", "#003c99", "#001233"] },
   P24: { name: "Hazard", colors: ["#fff36b", "#ffd21f", "#ff8a00", "#e0101e", "#5a0008", "#120003"] },
   P25: { name: "Afterhours", colors: ["#050508", "#08233a", "#00a8c8", "#00f0ff", "#ff2e88", "#ffe8f2"] },
+  // Monochrome (one hue, dark to pale), made for the event photos so each event
+  // has its own colour, like P1 (Maker Night), P10 (Home Server) and P15 (Thursdays).
+  P26: { name: "Ember", colors: ["#140600", "#3f1500", "#8a3300", "#f06a10", "#ffb070", "#fff1e6"] },
+  P27: { name: "Fuchsia", colors: ["#16020c", "#44052b", "#830f56", "#db2593", "#ff98ca", "#ffeef5"] },
+  P28: { name: "Verdigris", colors: ["#000c0b", "#012b29", "#025653", "#0a938e", "#02d9d1", "#d6fdf9"] },
 } as const;
 
 export type ColorwayId = keyof typeof COLORWAYS;
