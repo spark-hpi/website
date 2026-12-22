@@ -29,6 +29,39 @@ export function eventDate(e: { date: Date; endDate?: Date; when?: string }): { l
   return { label: formatDateRange(e.date, e.endDate), iso: isoDate(e.date) };
 }
 
+/** The date for an axis that shows the year once: "14 Apr", "20–21 Nov", "Fall". */
+export function axisDate(e: Parameters<typeof eventDate>[0]): string {
+  const { label } = eventDate(e);
+  return label.replace(/ ?\b\d{4}\b/g, "").trim() || label;
+}
+
+/** "Workshop", or nothing if the title already says so ("Spark × TRMNL Hackathon"). */
+export function kindLabel({ title, kind }: { title: string; kind: string }): string {
+  return title.toLowerCase().includes(kind) ? "" : kind.charAt(0).toUpperCase() + kind.slice(1);
+}
+
+interface Listed {
+  name: string;
+  text?: string;
+  links: [string, string][];
+}
+
+/** The homepage's list of things to build: `builds`, then every workshop they leave out. */
+export function listBuilds(
+  builds: { name: string; text: string; guide?: string; code?: [string, string][] }[],
+  workshops: { slug: string; url: string; title: string; text?: string }[],
+): Listed[] {
+  const url = new Map(workshops.map((w) => [w.slug, w.url]));
+  const guide = (slug?: string): [string, string][] => (slug && url.has(slug) ? [["Guide", url.get(slug)!]] : []);
+  const listed = new Set(builds.map((b) => b.guide));
+  return [
+    ...builds.map(({ name, text, guide: g, code = [] }) => ({ name, text, links: [...guide(g), ...code] })),
+    ...workshops
+      .filter((w) => !listed.has(w.slug))
+      .map((w) => ({ name: w.title, text: w.text, links: guide(w.slug) })),
+  ].filter((b) => b.links.length > 0);
+}
+
 interface Dated {
   data: { date: Date; endDate?: Date; draft?: boolean };
 }

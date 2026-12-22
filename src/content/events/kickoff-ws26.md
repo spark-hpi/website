@@ -1,9 +1,9 @@
 ---
-title: Kick-off, winter semester 2026/27
+title: Winter kick-off 2026
 date: 2026-10-14
 location: D-School, HPI, Potsdam
 kind: kick-off
-summary: We opened the winter semester at the D-School with talks about the club and a Zumo sumo match in blue light.
+summary: We opened the winter semester at the D-School with talks about the club and a Zumo sumo match.
 cover: kickoff-ws26
 gallery: [kickoff-ws26-1, kickoff-ws26-4, kickoff-ws26-2, kickoff-ws26-3]
 colorway: P28

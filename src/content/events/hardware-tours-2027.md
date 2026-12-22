@@ -4,6 +4,7 @@ date: 2027-05-01
 when: May 2027
 location: To be announced
 kind: trip
+drawing: board
 summary: Tours to places where hardware is designed and built. Stops and dates follow.
 ---
 

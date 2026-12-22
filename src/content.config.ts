@@ -75,7 +75,9 @@ const events = defineCollection({
     gallery: z.array(z.string()).default([]),
     colorway: colorway.default("P15"),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-    /** Short lines the homepage timeline shows when you hover the photo. */
+    /** Stands in for the photo until there is one: a line drawing in public/blueprint/. */
+    drawing: z.enum(["star", "board"]).default("star"),
+    /** What to remember about it, listed on the event's page. */
     facts: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

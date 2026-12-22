@@ -1,5 +1,5 @@
 ---
-title: Kick-off, summer semester 2026
+title: Summer kick-off 2026
 date: 2026-04-14
 location: HPI, Potsdam
 kind: kick-off
@@ -9,5 +9,5 @@ gallery: [kickoff-ss26-1, kickoff-ss26-2, kickoff-ss26-3]
 colorway: P27
 ---
 
-The summer semester started with a full audience: who we are, what we build on
-Tuesdays, and the projects for the months ahead.
+The summer semester started with a full audience: who we are, what we build at
+the weekly meetups, and the projects for the months ahead.

@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { event } = Astro.props;
-const { title, location, kind, summary, cover, gallery, colorway, links } = event.data;
+const { title, location, kind, summary, cover, gallery, colorway, links, facts } = event.data;
 const when = eventDate(event.data);
 const { Content } = await render(event);
 ---
@@ -36,18 +36,24 @@ const { Content } = await render(event);
     <div class="ev-body">
       <Prose variant="subpage"><Content /></Prose>
       {
-        links.length > 0 && (
+        links.length + facts.length > 0 && (
           <aside class="ev-side">
-            <p class="label">Links</p>
-            <ul class="ev-links">
-              {links.map((l) => (
-                <li>
-                  <a href={l.href} rel={l.href.startsWith("http") ? "noopener" : undefined}>
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {facts.length > 0 && (
+              <ul class="ev-facts">
+                {facts.map((f) => <li>{f}</li>)}
+              </ul>
+            )}
+            {links.length > 0 && (
+              <ul class="ev-links" aria-label="Links">
+                {links.map((l) => (
+                  <li>
+                    <a href={l.href} rel={l.href.startsWith("http") ? "noopener" : undefined}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </aside>
         )
       }
@@ -104,11 +110,49 @@ const { Content } = await render(event);
   .ev-body :global(.prose > :first-child) {
     margin-top: 0;
   }
-  .ev-side {
-    display: block;
+  /* In short: pads on one trace, on a piece of board */
+  .ev-facts {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+    border-radius: 6px;
+    background-color: var(--grid);
+    background-image:
+      linear-gradient(var(--lines) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+    background-size: 24px 24px;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
   }
-  .ev-side .label {
-    margin: 0 0 12px;
+  .ev-facts li {
+    position: relative;
+    padding-left: 30px;
+  }
+  .ev-facts li::before,
+  .ev-facts li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+  }
+  .ev-facts li::before {
+    left: 0;
+    top: 2px;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--grid) 0 27%, var(--pad) 30%);
+  }
+  .ev-facts li:not(:last-child)::after {
+    left: 7.5px;
+    top: 19px;
+    width: 3px;
+    height: calc(100% - 2px);
+    background: var(--trace);
   }
   .ev-gallery {
     display: grid;
