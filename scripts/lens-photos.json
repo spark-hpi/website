@@ -25,7 +25,7 @@
   {"out": "home-server-workshop-1", "src": "07_assets/physical/2026-04_kickoff/2026-04-12_kickoff_two-students-at-desks-one-thinking_MVI0092-t0005.jpg", "colorway": "P10"},
   {"out": "home-server-workshop-2", "src": "07_assets/physical/2026-04_weeklies/2026-05-12_weekly_people-at-bar-stools-in-lounge_IMG8716.jpg", "colorway": "P10", "position": "centre"},
   {"out": "spox-workshop", "src": "07_assets/physical/2026-04_weeklies/2026-05-26_weekly_hand-holding-oled-sensor-display_A00105262111C144-t0000.jpg", "colorway": "P14", "position": "centre"},
-  {"out": "spox-workshop-1", "src": "07_assets/physical/2026-04_weeklies/2026-06-09_weekly_student-wiring-red-box-with-cables_IMG9334-t0005.jpg", "colorway": "P14", "position": "north"},
+  {"out": "spox-workshop-1", "src": "07_assets/physical/2026-04_weeklies/2026-06-09_weekly_student-wiring-red-box-with-cables_IMG9334-t0005.jpg", "colorway": "P14", "aspect": 0.75, "position": "centre"},
   {"out": "spox-workshop-2", "src": "07_assets/physical/2026-04_weeklies/2026-05-15_weekly_hand-holding-board-over-kit_A00105151553C134-t0351.jpg", "colorway": "P14", "position": "centre"},
   {"out": "spox-workshop-3", "src": "07_assets/physical/2026-04_weeklies/2026-07-05_weekly_eink-weather-station-display-on-grid-mat_IMG9683.jpg", "colorway": "P14"},
   {"out": "spox-workshop-4", "src": "07_assets/physical/2026-04_weeklies/2026-05-19_weekly_students-building-robots-at-mat-table_IMG8812.jpg", "colorway": "P14"},

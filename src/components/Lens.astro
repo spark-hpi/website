@@ -6,25 +6,26 @@
  * The caption row shows the colorway as six swatches, as on the brand chart.
  */
 import { COLORWAYS, type ColorwayId } from "../data/colorways";
+import { lensAspect } from "../lib/lens";
 
 interface Props {
   name: string;
   alt: string;
   colorway?: ColorwayId;
-  /** width / height, must match the generated file (4/3 unless set in lens-photos.json). */
+  /** width / height; by default the photo's own, from lens-photos.json (4/3 unless set there). */
   aspect?: number;
   caption?: string;
   eager?: boolean;
   class?: string;
 }
-const { name, alt, colorway, aspect = 4 / 3, caption, eager = false, class: cls } = Astro.props;
+const { name, alt, colorway, aspect = lensAspect(name), caption, eager = false, class: cls } = Astro.props;
 const cw = colorway ? COLORWAYS[colorway] : undefined;
 // Only the ratio matters here (CSS sets the size); this matches the generated files.
 const w = aspect > 1.5 ? 1600 : 1200;
 const h = Math.round(w / aspect);
 ---
 
-<figure class:list={["lens", cls]}>
+<figure class:list={["lens", cls]} style={`--aspect: ${aspect}`}>
   <div class="lens-frame">
     <img
       src={`/media/lens/${name}.webp`}

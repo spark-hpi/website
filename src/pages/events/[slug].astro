@@ -113,8 +113,20 @@ const { Content } = await render(event);
   .ev-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-items: start;
     gap: 16px;
     margin-top: 72px;
+  }
+  /* Wide screens: one row at one height. Each tile is the frame's 18px plus a
+     width in proportion to its photo's shape (--aspect, set by Lens), so a
+     portrait shot stays portrait and lines up with the others. */
+  @media (min-width: 1000px) {
+    .ev-gallery {
+      display: flex;
+    }
+    .ev-gallery > :global(.lens) {
+      flex: var(--aspect) 1 18px;
+    }
   }
   .ev-links {
     list-style: none;
