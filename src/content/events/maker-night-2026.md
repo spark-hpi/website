@@ -6,7 +6,7 @@ location: HPI, Potsdam
 kind: makerthon
 summary: An overnight autonomous robotics makerthon and our biggest event to date. Eight teams, one Zumo 2040 robot each, and a triathlon of race, sumo and push & pull. Winning team members got an A1 mini plus AMS each.
 cover: maker-night-2026
-gallery: [maker-night-2026-2, maker-night-2026-3, maker-night-2026-1]
+gallery: [maker-night-2026-5, maker-night-2026-2, maker-night-2026-3, maker-night-2026-1]
 colorway: P1
 links:
   - label: makernight.spark-hpi.de
