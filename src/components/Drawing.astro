@@ -1,0 +1,54 @@
+---
+/**
+ * Drawing.astro — a line drawing of something we haven't built yet.
+ *
+ * The drawings in public/blueprint/ are traced from the club's own CAD (the
+ * star's mesh, the Spox board). They take their colours from the page:
+ * --plan-line, --plan-body (what hides the lines behind it) and the widths
+ * --plan-line-width / --plan-edge / --plan-fine, see src/styles/global.css.
+ * Set `board` to mount the drawing on a piece of the blueprint grid, in the
+ * shape of a photo: it stands in for one until there is one.
+ * Used by: Timeline.astro, EventCard.astro, src/pages/index.astro.
+ */
+interface Props {
+  name: "star" | "board";
+  board?: boolean;
+  class?: string;
+}
+const { name, board = false, class: cls } = Astro.props;
+const BOX = { star: "0 0 1234 1117", board: "0 0 985 1007" };
+---
+
+<span class:list={["linework", { "on-board": board }, cls]} aria-hidden="true">
+  <svg viewBox={BOX[name]}><use href={`/blueprint/${name}.svg#${name}`}></use></svg>
+</span>
+
+<style>
+  .linework {
+    display: block;
+    line-height: 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .on-board {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    background-color: var(--grid);
+    background-image:
+      linear-gradient(var(--lines) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+  .on-board svg {
+    position: absolute;
+    inset: 7%;
+    width: 86%;
+    height: 86%;
+  }
+</style>

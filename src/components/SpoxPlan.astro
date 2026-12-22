@@ -1,0 +1,271 @@
+---
+/**
+ * SpoxPlan.astro — the Spox, our sensor box, as an exploded drawing on a piece
+ * of blueprint board. The lines are traced from its own CAD files, one group
+ * per part in public/blueprint/spox.svg.
+ *
+ * Every part is drawn where it sits in the finished box; `dy` is how far it
+ * flies when the box is taken apart, in drawing units. The page is delivered
+ * with the box apart and labelled. If the visitor scrolls to it, it comes apart
+ * once in front of them; the button (or a click on the drawing) toggles it.
+ * Used by: src/pages/index.astro.
+ */
+
+/** Painted in this order: the case and its base first, what sits on top last. */
+const PARTS: [id: string, dy: number][] = [
+  ["base", 353],
+  ["board", -35],
+  ["esp", -300],
+  ["radar", -477],
+  ["oled", -547],
+  ["dome", -1642],
+  ["mini", 353],
+  ["bme", -53],
+  ["lid", -441],
+];
+
+/** The parts take up 2152 × 3137; the labels stand in the space right of them. */
+const W = 2940;
+const H = 3137;
+/** Where the labels start. */
+const X = 2270;
+/**
+ * A pad on the part, and the trace from there to its label. A small drawing
+ * shows only the names, so those stay short (\u2060 keeps ESP32-C6 on one line).
+ */
+const LABELS = [
+  { name: "Case", text: "3D-printed", route: [[2026, 556], [X, 556]] },
+  { name: "Display", text: "shows the readings", route: [[1634, 1356], [X, 1356]] },
+  { name: "Radar", text: "follows up to three people", route: [[1634, 1716], [1770, 1580], [X, 1580]] },
+  { name: "ESP32-\u2060C6", text: "runs ESPHome", route: [[1823, 1797], [1896, 1870], [X, 1870]] },
+  { name: "Circuit board", text: "by Alexander Kutschera", route: [[2026, 2346], [X, 2346]] },
+  { name: "Air sensor", text: "temperature, humidity, pressure, air quality", route: [[229, 2386], [229, 2690]], below: true },
+];
+const pct = (n: number, of: number) => `${((100 * n) / of).toFixed(2)}%`;
+---
+
+<div class="plan">
+  <div class="plan-text">
+    <h3>Spox</h3>
+    <p>Our own sensor box for Home Assistant.</p>
+    <p class="links">
+      <a href="/events/spox-workshop">How we built it</a>
+      <a href="https://github.com/spark-hpi/spox" rel="noopener" aria-label="Code: Spox">Code ↗</a>
+    </p>
+  </div>
+  <div class="plan-drawing">
+    <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      {PARTS.map(([id, dy], i) => <use href={`/blueprint/spox.svg#${id}`} style={`--dy: ${dy}px; --i: ${i}`} />)}
+      <g class="routes">
+        {
+          LABELS.map(({ route }) => (
+            <>
+              <path d={"M" + route.map((p) => p.join(" ")).join("L")} />
+              <circle cx={route[0][0]} cy={route[0][1]} r="22" />
+            </>
+          ))
+        }
+      </g>
+    </svg>
+    <ul role="list">
+      {
+        LABELS.map(({ name, text, route, below }) => {
+          const [x, y] = route.at(-1)!;
+          return (
+            <li class:list={{ below }} style={`left: ${pct(x, W)}; top: ${pct(y, H)}`}>
+              {name}
+              <span>{text}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+  <button type="button" data-other="Take it apart" hidden>Put it together</button>
+</div>
+
+<style>
+  .plan {
+    position: relative;
+    padding: clamp(20px, 3vw, 56px) var(--gutter) clamp(20px, 3vw, 56px) clamp(20px, 3vw, 56px);
+    border-radius: 6px 0 0 6px;
+    background-color: var(--grid);
+    background-image:
+      linear-gradient(var(--lines) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: var(--gx, 0) var(--gy, 0);
+  }
+  h3 {
+    font-size: clamp(26px, 2.1vw, 38px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .plan-text p {
+    margin-top: 12px;
+    font-size: 17px;
+    font-weight: 450;
+    line-height: 1.36;
+    letter-spacing: -0.01em;
+  }
+  .plan-text .links {
+    margin-top: 6px;
+  }
+  .plan-drawing {
+    position: relative;
+    margin-top: 24px;
+    container-type: inline-size;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    cursor: pointer;
+  }
+  use {
+    transform: translateY(var(--dy));
+  }
+  /* Together, the box sits in the middle of the sheet. */
+  .together use {
+    transform: translateY(-620px);
+  }
+  .routes {
+    fill: none;
+    stroke: var(--route);
+  }
+  .routes path {
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+  .routes circle {
+    fill: var(--grid);
+    stroke-width: 16;
+  }
+  ul {
+    font-size: 15px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  li {
+    position: absolute;
+    right: 0;
+    padding-left: 8px;
+    font-weight: 600;
+    transform: translateY(-0.62em);
+  }
+  li span {
+    display: none;
+    font-weight: 450;
+  }
+  li.below {
+    right: 76%;
+    padding: 6px 0 0;
+    margin-left: -7%;
+    transform: none;
+  }
+  .routes,
+  li {
+    transition: opacity 0.3s;
+  }
+  .together :is(.routes, li) {
+    opacity: 0;
+    transition-duration: 0.1s;
+  }
+  button {
+    display: block;
+    min-height: 48px;
+    margin: 8px 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 17px;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+  }
+  button[hidden] {
+    display: none;
+  }
+
+  /* Room beside the case for the words, and under the labels for the button */
+  @media (min-width: 700px) {
+    .plan {
+      --w: min(100%, 860px, 92vh); /* the whole drawing fits on the screen */
+      display: grid;
+      justify-content: center;
+      grid-template-columns: var(--w);
+    }
+    .plan > * {
+      grid-area: 1 / 1;
+    }
+    .plan-text {
+      z-index: 1;
+      justify-self: start;
+      align-self: start;
+      width: 24%;
+    }
+    .plan-text .links {
+      display: grid;
+    }
+    .plan-drawing {
+      margin-top: 0;
+    }
+    button {
+      align-self: end;
+      justify-self: end;
+      margin: 0;
+    }
+  }
+  /* What a part does, once the drawing is wide enough to keep the labels apart */
+  @container (min-width: 600px) {
+    li span {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    use {
+      transition: transform 1s cubic-bezier(0.3, 0.9, 0.25, 1) calc(var(--i) * 30ms);
+    }
+    .plan:not(.together) :is(.routes, li) {
+      transition-delay: 0.75s;
+    }
+  }
+</style>
+
+<script>
+  const plan = document.querySelector<HTMLElement>(".plan");
+  const button = plan?.querySelector("button");
+
+  if (plan && button) {
+    const drawing = plan.querySelector("svg")!;
+    const words = [button.textContent!, button.dataset.other!];
+    const set = (together: boolean) => {
+      plan.classList.toggle("together", together);
+      button.textContent = words[together ? 1 : 0];
+    };
+    const toggle = () => set(!plan.classList.contains("together"));
+    button.hidden = false;
+    button.addEventListener("click", toggle);
+    drawing.addEventListener("click", toggle);
+
+    // Below the fold, wait assembled and come apart once in view.
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm && plan.getBoundingClientRect().top > innerHeight) {
+      set(true);
+      const seen = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          seen.disconnect();
+          set(false);
+        },
+        { rootMargin: "0px 0px -45% 0px" },
+      );
+      seen.observe(drawing);
+    }
+  }
+</script>
