@@ -5,6 +5,7 @@ location: HPI, Potsdam
 kind: workshop
 summary: From an old laptop or a Raspberry Pi to your own server, with Docker, Home Assistant and a VPN.
 cover: home-server-workshop
+gallery: [home-server-workshop-1, home-server-workshop-2]
 colorway: P10
 links:
   - label: Read the workshop
