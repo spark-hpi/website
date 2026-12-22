@@ -49,7 +49,7 @@ const toc = integrateLinkedIntoToc(headingsToToc(headings), regular);
 ---
 
 <Docs title={`${subTitle} — ${workshopTitle} — Spark`}>
-  <section class="ws-page">
+  <section class="page">
     <BackLink href={root.url} label={workshopTitle} />
     <header class="sub-hero">
       <p class="crumb">{workshopTitle} / {subTitle}</p>
@@ -64,8 +64,6 @@ const toc = integrateLinkedIntoToc(headingsToToc(headings), regular);
 </Docs>
 
 <style>
-  .ws-page { max-width: 1400px; margin: 0 auto; padding: 16px; }
-  @media (min-width: 640px) { .ws-page { padding: 32px; } }
   .sub-hero { padding: 64px 0; border-bottom: 1px solid var(--rule); }
   .sub-hero .crumb {
     font-family: var(--display); font-size: 15px; color: var(--muted); margin: 0 0 12px;

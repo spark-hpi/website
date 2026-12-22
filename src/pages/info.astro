@@ -4,7 +4,7 @@ import BackLink from "../components/BackLink.astro";
 ---
 
 <Base title="Info — Spark">
-	<section class="info-page">
+	<section class="page">
 		<BackLink href="/" label="Home" />
 		<article class="prose">
 			<h1>Info</h1>
@@ -37,16 +37,6 @@ import BackLink from "../components/BackLink.astro";
 </Base>
 
 <style>
-	.info-page {
-		max-width: 1400px;
-		margin: 0 auto;
-		padding: 16px;
-	}
-	@media (min-width: 640px) {
-		.info-page {
-			padding: 32px;
-		}
-	}
 	.prose {
 		max-width: var(--content-w);
 		margin-top: 48px;

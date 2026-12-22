@@ -46,7 +46,7 @@ const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.
     <section class="write" aria-labelledby="write-title">
       <h2 id="write-title">Talk to the club speakers.</h2>
       <p>
-        Questions, ideas, or want to help organise? Write to all four at once,
+        Questions, ideas, or want to help organize? Write to all four at once,
         or say hi on a {CLUB.weekly.day} at {CLUB.weekly.time} in the
         {CLUB.weekly.place.replace(", HPI", "")}.
       </p>
@@ -125,8 +125,8 @@ const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.
 
   /* Write to the speakers: a band of board, like the homepage's Join band */
   .write {
-    margin: clamp(80px, 9vw, 144px) calc(50% - 50vw);
-    padding: clamp(48px, 6vw, 96px) max(16px, calc(50vw - 668px));
+    margin: clamp(80px, 9vw, 144px) calc(-1 * var(--gutter));
+    padding: clamp(48px, 6vw, 96px) var(--gutter);
     background-color: var(--grid);
     background-image:
       linear-gradient(var(--lines) 1px, transparent 1px),

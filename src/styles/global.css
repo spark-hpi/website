@@ -11,6 +11,12 @@
   --lines: #ffffff73;
   --trace: #fff;
   --pad: #e2ad48;
+  /* Line drawings on the board (public/blueprint/), and thin copper lines */
+  --plan-line: #1346f2;
+  --plan-body: #abcdff;
+  --route: #c27608;
+  /* The side margin the header, the footer and every page line up on */
+  --gutter: clamp(24px, 4vw, 100px);
   color-scheme: light;
   --muted: color-mix(in oklab, var(--fg) 50%, var(--bg));
   --muted-2: color-mix(in oklab, var(--fg) 25%, var(--bg));
@@ -31,8 +37,16 @@
   --grid: #0d3985;
   --lines: #ffffff24;
   --trace: #a8c6ff;
+  --plan-line: #a8c6ff;
+  --plan-body: #0b3073;
+  --route: #e2ad48;
   color-scheme: dark;
   --texture: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M0 .5H8M.5 0V8' stroke='%2385b3ff' stroke-opacity='.22'/></svg>");
+}
+@media (max-width: 760px) {
+  :root {
+    --gutter: 5vw;
+  }
 }
 
 * {
@@ -64,14 +78,7 @@ a:hover {
 
 /* ── Page furniture shared by the club pages ── */
 .page {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 16px;
-}
-@media (min-width: 640px) {
-  .page {
-    padding: 32px;
-  }
+  padding: clamp(16px, 2.2vw, 32px) var(--gutter);
 }
 /* Small label, the site's meta voice */
 .label {

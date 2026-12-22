@@ -76,7 +76,7 @@ const wordCount = [workshop, ...workshop.children].reduce(
 ---
 
 <Docs title={`${title} — Spark`}>
-  <section class="ws-page">
+  <section class="page">
     <BackLink href={WORKSHOPS_BASE} label="Workshops" />
     <WorkshopHero
       title={title}
@@ -108,16 +108,6 @@ const wordCount = [workshop, ...workshop.children].reduce(
 </Docs>
 
 <style>
-  .ws-page {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 16px;
-  }
-  @media (min-width: 640px) {
-    .ws-page {
-      padding: 32px;
-    }
-  }
   .ws-body {
     display: grid;
     grid-template-columns: 1fr;

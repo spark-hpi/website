@@ -3,7 +3,7 @@
  * SiteFooter.astro — the page footer bar.
  *
  * Responsibility: the footer strip (theme button, "Edit colors" trigger for
- *   the settings panel, a hairline, info links) and the theme-cycle logic itself
+ *   the settings panel, a hairline, links) and the theme-cycle logic itself
  *   (dark ⇄ light; dark is the default). It renders the SettingsPanel; all settings logic
  *   lives there.
  * Used by: every page (src/pages/*).
@@ -13,6 +13,7 @@
  *   reacts to.
  */
 import SettingsPanel from "./settings/SettingsPanel.astro";
+import { CLUB } from "../data/club";
 ---
 
 <footer>
@@ -33,6 +34,8 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
   </span>
   <div class="center"></div>
   <span class="links">
+    <a class="info-link" href="/#write">Write to us</a>
+    <a class="info-link" href={CLUB.github} rel="noopener">GitHub ↗</a>
     <a class="info-link" href="/info">Info</a>
     <a class="info-link" href="/impressum">Impressum</a>
   </span>
@@ -42,9 +45,8 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
 
 <style>
   footer {
-    max-width: 1400px;
-    margin: 96px auto 0;
-    padding: 28px 16px 32px;
+    margin-top: 96px;
+    padding: 28px var(--gutter) 32px;
     display: grid;
     grid-template-columns: auto 1fr auto;
     gap: 16px;
@@ -54,9 +56,15 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
     letter-spacing: -0.01em;
     color: var(--muted);
   }
-  @media (min-width: 640px) {
+  @media (max-width: 760px) {
     footer {
-      padding-inline: 32px;
+      grid-template-columns: 1fr;
+    }
+    footer .center {
+      display: none;
+    }
+    footer .links {
+      order: -1;
     }
   }
   /* A thin trace between the two ends, as on the homepage timeline */
@@ -85,7 +93,8 @@ import SettingsPanel from "./settings/SettingsPanel.astro";
   }
   footer .links {
     display: inline-flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 8px 20px;
   }
   footer .info-link {
     color: var(--muted);

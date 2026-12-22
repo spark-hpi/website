@@ -1,15 +1,16 @@
 ---
 /**
- * SiteHeader.astro — the top bar: brand mark and the main navigation.
+ * SiteHeader.astro — the top bar: brand mark, the sections, "Write to us".
  *
- * Responsibility: the site-wide nav (NAV comes from src/lib/nav.ts), drawn like
- *   the homepage poster's masthead (RevealHero.astro): the star and "Spark" in
- *   Clash Grotesk, then the sections and GitHub. The link for the section the
- *   current page belongs to gets aria-current="page".
- * Used by: src/layouts/Base.astro (every page but the homepage).
+ * Responsibility: the site-wide nav (NAV comes from src/lib/nav.ts). The link
+ *   for the section the current page belongs to gets aria-current="page". The
+ *   button leads to the homepage's closing band, where the address stands next
+ *   to who reads it. The homepage's poster has that button itself, and on
+ *   narrow screens the footer carries the link.
+ * Used by: src/layouts/Base.astro (every page) and, inside the poster, by
+ *   RevealHero.astro (the homepage).
  */
 import { NAV } from "../lib/nav";
-import { CLUB } from "../data/club";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
@@ -27,21 +28,14 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
         </a>
       ))
     }
-    <a class="source" href={CLUB.github} target="_blank" rel="noopener">
-      GitHub
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7"></path>
-      </svg>
-    </a>
+    {path !== "/" && <a class="write" href="/#write">Write to us</a>}
   </nav>
 </header>
 
 <style>
   .site-header {
-    max-width: 1400px;
     min-height: clamp(74px, 6vw, 110px);
-    margin: 0 auto;
-    padding: 0 16px;
+    padding: 0 var(--gutter);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -50,11 +44,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     letter-spacing: -0.025em;
     color: var(--fg);
   }
-  @media (min-width: 640px) {
-    .site-header {
-      padding: 0 32px;
-    }
-  }
   .site-header a {
     color: inherit;
     text-decoration: none;
@@ -62,9 +51,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
     align-items: center;
     min-height: 44px;
   }
-  .brand {
+  .site-header .brand {
     gap: 0.24em;
-    font-size: clamp(26px, 2.1vw, 40px);
+    font-size: clamp(26px, 2.25vw, 44px);
     font-weight: 650;
     letter-spacing: -0.045em;
   }
@@ -76,24 +65,29 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
   }
   nav {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: flex-end;
-    gap: 0 clamp(18px, 3vw, 56px);
+    gap: 0 clamp(18px, 2.6vw, 48px);
   }
-  nav a {
-    gap: 0.28em;
-  }
-  nav a:hover,
-  nav a[aria-current="page"] {
+  .site-header nav a:hover,
+  .site-header nav a[aria-current="page"] {
     color: var(--link);
   }
-  nav svg {
-    width: 0.82em;
-    height: 0.82em;
+  .site-header nav .write {
+    padding: 0 1.1em;
+    border: 1.5px solid currentColor;
+    border-radius: 100px;
   }
-  @media (max-width: 640px) {
-    .source {
-      display: none !important;
+  @media (max-width: 760px) {
+    .site-header {
+      min-height: 64px;
+      font-size: clamp(15px, 4vw, 17px);
+    }
+    .site-header .brand {
+      font-size: clamp(23px, 6.6vw, 28px);
+    }
+    .site-header nav .write {
+      display: none;
     }
   }
 </style>
