@@ -14,47 +14,49 @@ export const WORKSHOP_SUMMARIES: Record<string, string> = {
   "trmnl-hackathon": "Build an open-source plugin for a TRMNL e-ink display.",
 };
 
-/** Public repositories we show on the homepage, most interesting first. */
-export const PROJECTS = [
+export interface Build {
+  name: string;
+  text: string;
+  /** Slug of the workshop that explains it. */
+  guide?: string;
+  /** Repositories, as [label, address]. */
+  code?: [string, string][];
+}
+
+/**
+ * "Build it yourself" on the homepage, below the Spox (which has its own
+ * drawing there, SpoxPlan.astro). Workshops nobody lists here come after these
+ * by themselves, see listBuilds() in src/lib/club.ts.
+ */
+export const BUILDS: Build[] = [
+  {
+    name: "Home server",
+    text: "From an old laptop or a Raspberry Pi to your own server, with Docker, Home Assistant and a VPN.",
+    guide: "how-to-home-server",
+  },
+  {
+    name: "TRMNL e-ink display",
+    text: "Write a plugin for it, print a case with a stand, or run your own server behind it.",
+    guide: "trmnl-hackathon",
+    code: [
+      ["Plugins", "https://github.com/spark-hpi/trmnl-plugins"],
+      ["Case", "https://github.com/spark-hpi/trmnl-case"],
+      ["Server", "https://github.com/spark-hpi/larapaper"],
+    ],
+  },
   {
     name: "spark-sim",
-    href: "https://github.com/spark-hpi/spark-sim",
-    text: "A Zumo 2040 simulator in the browser: real MicroPython in WebAssembly and MuJoCo physics. Built for Maker Night.",
-    tags: ["MicroPython", "WASM", "MuJoCo"],
+    text: "Program a Zumo 2040 robot in the browser, with real MicroPython and MuJoCo physics. We built it for Maker Night.",
+    code: [["Code", "https://github.com/spark-hpi/spark-sim"]],
   },
   {
-    name: "spox",
-    href: "https://github.com/spark-hpi/spox",
-    text: "The Spark Sensor Box: firmware for our own sensor hardware.",
-    tags: ["C++", "Hardware"],
+    name: "Digital maker landscape",
+    text: "Where to find other makers, the right tools, and places that make parts for you.",
+    guide: "the-digital-maker-landscape",
   },
-  {
-    name: "trmnl-case",
-    href: "https://github.com/spark-hpi/trmnl-case",
-    text: "A 3D-printable case for the TRMNL board and display, with stand and wall mount.",
-    tags: ["FreeCAD", "CERN-OHL-S"],
-  },
-  {
-    name: "trmnl-plugins",
-    href: "https://github.com/spark-hpi/trmnl-plugins",
-    text: "The e-ink plugins from the Spark × TRMNL hackathon.",
-    tags: ["E-ink", "Liquid"],
-  },
-  {
-    name: "larapaper",
-    href: "https://github.com/spark-hpi/larapaper",
-    text: "Our fork of the self-hosted TRMNL server, plus a sandboxed serverless runner in Go.",
-    tags: ["Laravel", "Go"],
-  },
-  {
-    name: "docs",
-    href: "https://github.com/spark-hpi/docs",
-    text: "The written workshops on this site, as Markdown. Pull requests welcome.",
-    tags: ["Markdown"],
-  },
-] as const;
+];
 
-/** Organisations we have worked with. `note` is what the homepage lens reveals. */
+/** Organizations we have worked with, and what we did together. */
 export const PARTNERS = [
   { name: "HPI Engine", href: "https://engine.hpi.de", note: "Supported Maker Night 2026" },
   { name: "HPI Maker Universe", href: "https://maker.hpi.de", note: `Where we meet every ${CLUB.weekly.day}` },

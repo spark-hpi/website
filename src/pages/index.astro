@@ -1,254 +1,165 @@
 ---
 /**
- * The homepage: the reveal poster (RevealHero), then what's coming up, the
- * timeline, who we are, the workshops, the weekly meetup, open-source projects,
- * partners, and how to join. Everything after the poster speaks the poster's
- * language: Clash Grotesk on paper, the blueprint grid, white traces and
- * copper pads. Styles: src/styles/home.css.
+ * The homepage, for someone who has never been to Spark. In order of what they
+ * need: who we are and when to come by (RevealHero), what a Thursday is like,
+ * what we have done and what is next (Timeline), what they can build at home
+ * with our guides and code, and who to write to.
  *
- * PageLens carries the poster's X-ray lens over the whole page. It reveals
- * something only where there is something behind: event facts on timeline
- * photos, the chapters behind a workshop's summary, what each partner did
- * with us, and the circuit board inside the chrome star.
+ * One idea holds it together: hardware exists twice, as a plan and as a thing.
+ * What is built is a photo or chrome; what is planned, or inside, is a line
+ * drawing on the blueprint grid. Styles: src/styles/home.css.
  */
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import RevealHero from "../components/RevealHero.astro";
 import Timeline from "../components/Timeline.astro";
+import SpoxPlan from "../components/SpoxPlan.astro";
+import Drawing from "../components/Drawing.astro";
 import PageLens from "../components/PageLens.astro";
-import { splitByTime } from "../lib/club";
+import { listBuilds, splitByTime } from "../lib/club";
 import { loadContent } from "../lib/load-content";
-import { CLUB, PARTNERS, PROJECTS, WORKSHOP_SUMMARIES } from "../data/club";
+import { BUILDS, CLUB, PARTNERS, WORKSHOP_SUMMARIES } from "../data/club";
 import { WORKSHOPS_BASE } from "../lib/routes";
 import "../styles/home.css";
 
 const { upcoming, past } = splitByTime(await getCollection("events"));
 
-const WHAT = [
-  {
-    title: "Makerthons & hackathons",
-    text: "An idea in the evening, a working prototype by the morning.",
-  },
-  {
-    title: "Semester projects",
-    text: "Bigger builds we work on together for months, like Spox, our sensor box.",
-  },
-  {
-    title: "Workshops",
-    text: "We learn something new and write it down, so the next person can too.",
-    href: WORKSHOPS_BASE,
-  },
-  {
-    title: "Design thinking",
-    text: "Understand the real problem first, then build the solution.",
-  },
-  {
-    title: "Spark Archives",
-    text: "Our project archive keeps what we know for the students after us.",
-  },
-];
-
-// The docs have no descriptions yet; these stand in until they do.
 const { hierarchy } = loadContent();
-const workshops = hierarchy.workshops.map((w) => ({
-  url: w.url,
-  title: w.displayTitle,
-  summary: w.description || WORKSHOP_SUMMARIES[w.slug],
-  pages: 1 + w.children.length,
-  chapters: w.children
-    .map((c) => c.displayTitle)
-    .filter((t) => !/^glossary/i.test(t)),
-}));
+const builds = listBuilds(
+  BUILDS,
+  hierarchy.workshops.map((w) => ({
+    slug: w.slug,
+    url: w.url,
+    title: w.displayTitle,
+    text: w.description || WORKSHOP_SUMMARIES[w.slug],
+  })),
+);
 
-const WEEKLY_PHOTOS = [
-  { name: "home-weekly", alt: "Students building robots at a table" },
-  { name: "home-wiring", alt: "A student wiring a box full of cables" },
-  { name: "home-gadget", alt: "A 3D-printed gadget on a desk" },
-  { name: "home-makerspace", alt: "Two people at a workbench in the lab" },
-  { name: "home-eink", alt: "An e-ink weather station on a cutting mat" },
-  { name: "home-outdoor", alt: "Students at an outdoor table under a blue sky" },
+const speakers = (await getCollection("team"))
+  .filter((m) => m.data.role === "Club speaker")
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((m) => m.data.name);
+
+const mail = (subject: string) => `mailto:${CLUB.email}?subject=${encodeURIComponent(subject)}`;
+
+const PHOTOS = [
+  { name: "home-weekly", alt: "Two people bent over a big cutting mat, soldering small boards by hand" },
+  { name: "home-makerspace", alt: "Two people in the workshop, among workbenches and a wall of filament" },
+  { name: "home-outdoor", alt: "Students with laptops around a wooden table outdoors, under a clear sky" },
 ];
 ---
 
 <Base
   title="Spark — The Maker Club at HPI"
-  description="Spark is the student maker club at the Hasso Plattner Institute in Potsdam: hackathons, makerthons, workshops and open-source hardware and software."
+  description="Spark is the student maker club at the Hasso Plattner Institute in Potsdam. We build hardware together every Thursday, run hackathons and makerthons, and publish our guides and code."
   header={false}
 >
   <main class="start home">
     <RevealHero />
 
-    <section class="home-section" id="events" aria-labelledby="timeline">
-      <div class="home-head">
-        <h2 id="timeline">So far, and next</h2>
-        <a class="home-more" href="/events">
-          All events
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" />
-          </svg>
-        </a>
-      </div>
-      <Timeline past={past} upcoming={upcoming} />
-    </section>
-
-    <section class="home-section about" id="about" aria-labelledby="about-title">
-      <div class="about-grid">
-        <h2 id="about-title" class="about-lede">
-          Spark exists to push boundaries: of technology, creativity, and collaboration.
-        </h2>
-        <p class="about-body">
-          We are the student maker club at the Hasso Plattner Institute in
-          Potsdam. Software can be written alone, but hardware is made together:
-          we solder, print, program and break things until they work.
-        </p>
-      </div>
-      <ul class="what" role="list">
-        {
-          WHAT.map((w) => (
-            <li>
-              <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
-              <p>{w.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section class="home-section" id="workshops" aria-labelledby="workshops-title">
-      <div class="home-head">
-        <h2 id="workshops-title">Workshops</h2>
-        <a class="home-more" href={WORKSHOPS_BASE}>
-          All workshops
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" />
-          </svg>
-        </a>
-      </div>
-      <ul class="ws" role="list">
-        {
-          workshops.map((w) => {
-            const traced = w.chapters.length > 1;
-            return (
-              <li>
-                <a class="ws-row" href={w.url}>
-                  <h3 class="ws-title">{w.title}</h3>
-                  <span class="ws-side">
-                    {w.summary && <span class="ws-summary">{w.summary}</span>}
-                    {traced && (
-                      <span class="ws-alt xr" aria-hidden="true">
-                        {w.chapters.map((c) => <span>{c}</span>)}
-                      </span>
-                    )}
-                  </span>
-                  <span class="ws-pages">{w.pages} {w.pages === 1 ? "page" : "pages"}</span>
-                  <svg class="row-arrow" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <path d="M2 16h27M17 4l12 12-12 12" stroke="currentColor" stroke-width="2" />
-                  </svg>
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </section>
-
-    <section class="home-section weekly" id="weekly" aria-labelledby="weekly-title">
-      <div class="weekly-text">
-        <h2 id="weekly-title">{CLUB.weekly.day}s<br />{CLUB.weekly.time}</h2>
-        <p class="weekly-place">{CLUB.weekly.place}</p>
+    <section class="home-section thursdays" id="thursdays" aria-labelledby="thursdays-title">
+      <div>
+        <h2 id="thursdays-title">{CLUB.weekly.day}s,<br />{CLUB.weekly.time}</h2>
+        <p class="place">{CLUB.weekly.place}</p>
         <p>
-          Every week we meet in the Maker Universe at HPI: 3D printers,
-          soldering stations and a table full of half-finished projects. Bring
-          an idea, or come and find one. No experience needed.
+          Software can be written alone, but hardware is made together. Every
+          week we solder, print, program and break things until they work.
+        </p>
+        <p>
+          There are 3D printers, soldering stations and a table full of
+          half-finished projects. Bring an idea, or come and find one.
         </p>
       </div>
-      <div class="weekly-photos">
+      <div class="photos">
         {
-          WEEKLY_PHOTOS.map((p) => (
+          PHOTOS.map((p) => (
             <img src={`/media/lens/${p.name}.webp`} alt={p.alt} width="1200" height="900" loading="lazy" decoding="async" />
           ))
         }
       </div>
     </section>
 
-    <section class="home-section" aria-labelledby="open">
-      <div class="home-head">
-        <h2 id="open">Built in the open</h2>
-        <a class="home-more" href={CLUB.github} rel="noopener">
-          GitHub
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" />
-          </svg>
-        </a>
-      </div>
-      <ul class="rows" role="list">
-        {
-          PROJECTS.map((p) => (
-            <li>
-              <a class="row" href={p.href} rel="noopener">
-                <span class="row-name">{p.name}</span>
-                <span class="row-text">{p.text}</span>
-                <span class="row-meta">{p.tags.join(", ")}</span>
-                <svg class="row-arrow" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.5" />
-                </svg>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <section class="home-section" id="events" aria-labelledby="timeline">
+      <Timeline past={past} upcoming={upcoming} />
     </section>
 
-    <section class="home-section partners" aria-labelledby="partners">
-      <div class="home-head">
-        <h2 id="partners">Worked with</h2>
-      </div>
-      <ul class="partner-list" role="list">
-        {
-          PARTNERS.map((p) => (
-            <li>
-              <a href={p.href} rel="noopener">
-                {p.name}
-                <span class="partner-alt xr" aria-hidden="true">
-                  {p.name}
-                  <small>{p.note}</small>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="partners-note">
-        Want to run an event with us or support the club? Write to
-        <a href={`mailto:${CLUB.email}`}>{CLUB.email}</a>.
-      </p>
-    </section>
-
-    <section class="join" aria-labelledby="join">
-      <div class="join-text">
-        <h2 id="join">Come build with us.</h2>
+    <section class="home-section build" id="build" aria-labelledby="build-title">
+      <div class="build-head">
+        <h2 id="build-title">Build it yourself</h2>
         <p>
-          Spark is open to every student at HPI, whatever you study and whatever
-          you know already.
+          We write down what we learn, so the next person can follow along. The
+          guides and the code are open to everyone.
         </p>
-        <div class="join-actions">
-          <a class="pill" href={`mailto:${CLUB.email}`}>Write to us</a>
-          <a class="pill pill-line" href={CLUB.github} rel="noopener">
-            GitHub
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3 13 13 3M3 3h10v10" stroke="currentColor" stroke-width="1.7" />
-            </svg>
-          </a>
+      </div>
+      <SpoxPlan />
+      <div class="builds">
+        <ul role="list">
+          {
+            builds.map((b) => (
+              <li>
+                <h3>{b.name}</h3>
+                {b.text && <p>{b.text}</p>}
+                <p class="links">
+                  {b.links.map(([label, href]) => {
+                    const out = href.startsWith("http");
+                    return (
+                      <a href={href} rel={out ? "noopener" : undefined} aria-label={`${label}: ${b.name}`}>
+                        {label}{out && " ↗"}
+                      </a>
+                    );
+                  })}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="links more">
+          <a href={WORKSHOPS_BASE}>All workshops</a>
+          <a href={CLUB.github} rel="noopener">Everything on GitHub ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="join" id="write" aria-labelledby="join">
+      <h2 id="join">Come build with us.</h2>
+      <Drawing name="star" class="join-star" />
+      <div class="doors">
+        <div>
+          <h3>You study at HPI</h3>
+          <p>
+            Come by on a {CLUB.weekly.day}, whatever you study and whatever you
+            know already. If you have a question first, just ask.
+          </p>
+          <a class="pill" href={mail(`Coming by on a ${CLUB.weekly.day}`)}>Write to us</a>
+        </div>
+        <div>
+          <h3>You want to work with us</h3>
+          <p>
+            Run an event with us, or support the club. Tell us what you have in
+            mind.
+          </p>
+          <a class="pill pill-line" href={mail("Working with Spark")}>Get in touch</a>
         </div>
       </div>
-      <div class="join-art" aria-hidden="true">
-        <img src="/reveal/stars/mirror.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async" />
-        <span class="join-board xr">
-          <img src="/reveal/board.webp" alt="" width="1254" height="1254" decoding="async" />
-        </span>
+      <p class="who">
+        Both reach our club speakers, {new Intl.ListFormat("en").format(speakers)}, at
+        <a href={`mailto:${CLUB.email}`}>{CLUB.email}</a>.
+        <a href="/team">Meet the whole team</a>
+      </p>
+      <div class="partners">
+        <h3>We've worked with</h3>
+        <ul role="list">
+          {
+            PARTNERS.map((p) => (
+              <li>
+                <a href={p.href} rel="noopener">{p.name}</a>
+                {p.note}
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
     <PageLens />
   </main>
 </Base>
-
