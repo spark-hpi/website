@@ -11,6 +11,7 @@ npm run preview      # serve the built site
 npm run sync         # git pull (or clone) spark-hpi/docs into ./content
 npm test             # vitest run --passWithNoTests
 npm run messages     # the service behind the homepage's message form (:8080) and its admin (:8091); astro dev proxies to it
+npm run monitor      # the traffic dashboard (:8092), takes Caddy's access log on UDP :9000
 npm run test:watch   # vitest in watch mode
 npx vitest run path/to/file.test.ts                  # single test file
 npx vitest run -t "pattern"                          # filter by test name
@@ -60,7 +61,7 @@ The preview map is serialized into a `<script type="application/json" id="link-p
 - `src/pages/team.astro` — team from the `team` collection (`src/content/team.yaml`; names and roles only, no e-mails)
 - `src/pages/blog/index.astro` + `blog/[slug].astro` — the `blog` collection (`src/content/blog/`, `_template.md` documents the fields). The Blog nav link appears once a non-draft post exists.
 - `src/pages/impressum.astro` — legal notice (§ 5 DDG)
-- `src/pages/privacy.astro` — what happens to visitors' messages; keep it true when `messages/` changes
+- `src/pages/privacy.astro` — what happens to visitors' data; keep it true when `messages/` or `monitor/` changes
 - `src/pages/workshops/index.astro` — workshop list (`WorkshopList.astro`)
 - `src/pages/workshops/[workshop]/index.astro` — workshop page; `getStaticPaths` lists every depth-0 node
 - `src/pages/workshops/[workshop]/[subpage].astro` — depth-2 subpages
@@ -81,7 +82,11 @@ The animated star on the homepage is a Three.js voxel system, loaded only on cap
 
 ### Messages (`messages/`)
 
-The only server-side code: a Node service without dependencies, run as TypeScript directly (so only erasable syntax, and `.ts` in imports). `MessageForm.astro` on the homepage posts to `/api/messages`, which `deploy/spark.caddy` passes to its public port with the visitor's real address in `X-Real-IP`. The admin is a second container without a login. It runs on the host's network and `main.ts` opens it only on the `tailscale0` addresses (http://spark:8091). **Never route the admin in Caddy, publish it with `ports:` or listen on other addresses**, and never let the public server return messages. The rate limits (`limits.ts`) keep addresses in memory only. `deploy/deploy.sh` builds and starts the containers before it switches the site. See "Messages" in the README.
+A Node service without dependencies, run as TypeScript directly (so only erasable syntax, and `.ts` in imports). `MessageForm.astro` on the homepage posts to `/api/messages`, which `deploy/spark.caddy` passes to its public port with the visitor's real address in `X-Real-IP`. The admin is a second container without a login. It runs on the host's network and `tailnet.ts` opens it only on the `tailscale0` addresses (http://spark:8091). **Never route the admin in Caddy, publish it with `ports:` or listen on other addresses**, and never let the public server return messages. The rate limits (`limits.ts`) keep addresses in memory only. `deploy/deploy.sh` builds and starts the containers before it switches the site. See "Messages" in the README.
+
+### Traffic dashboard (`monitor/`)
+
+Built like `messages/`: Node without dependencies, two containers, one SQLite volume. `deploy/spark.caddy` sends the access logs of spark-hpi.de and Maker Night (same Caddy) over UDP to the `collector` (`entry.ts` parses, `classify.ts` spots attack attempts, `collector.ts` counts). The `dashboard` container runs on the host's network, serves http://spark:8092 through `messages/tailnet.ts`, samples `/proc` and opens the homepage once a minute (`machine.ts`); `report.ts` gathers the numbers and `assess.ts` turns them into the verdict. Rules: **nothing here may slow down or stop the site** (UDP, `soft_start`, a deploy goes on without it); **no addresses for Maker Night**, its privacy page promises that; text from the log is written by attackers, so `page/page.js` only ever sets `textContent`; bind SQL numbers used in integer division with `CAST`, since node:sqlite passes them as REAL. The Dockerfile copies the files it shares with `messages/` one by one.
 
 ### Theming
 

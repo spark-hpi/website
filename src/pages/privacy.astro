@@ -1,5 +1,8 @@
 ---
-/** /privacy — what happens to the messages visitors send us (MessageForm.astro). */
+/**
+ * /privacy — what happens to visitors' data: the requests the traffic dashboard counts
+ * (monitor/) and the messages they send us (MessageForm.astro).
+ */
 import Base from "../layouts/Base.astro";
 import { CLUB } from "../data/club";
 ---
@@ -9,6 +12,18 @@ import { CLUB } from "../data/club";
     <article class="legal">
       <p class="label">Privacy</p>
       <h1>Privacy</h1>
+      <h2>When you open this site</h2>
+      <p>
+        Your browser sends us your IP address, the page you ask for, and which
+        browser you use. Our server stores this with the time, to notice attacks
+        and faults and to stop them. Only the people who run this site can see
+        it. We delete it after 7 days. After that we keep only counts, such as
+        the number of requests per minute, which say nothing about you.
+      </p>
+      <p>
+        Legal basis: Article 6(1)(f) GDPR. Our interest is a site that is
+        reachable and secure.
+      </p>
       <h2>When you write us a message</h2>
       <p>
         We store your message, the time, and your name or e-mail address if you
@@ -18,8 +33,7 @@ import { CLUB } from "../data/club";
       <p>
         So that nobody can flood us, we limit how many messages one IP address
         may send. For that, our server keeps your IP address in its memory for
-        about a day after you send a message. It is not saved to disk or stored
-        with your message.
+        about a day after you send a message. It is not stored with your message.
       </p>
       <p>
         Legal basis: Article 6(1)(f) GDPR. Our interest is to hear from you and

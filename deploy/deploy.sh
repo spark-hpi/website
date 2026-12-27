@@ -27,6 +27,10 @@ SITE_NETWORK=$(docker inspect -f '{{range $name, $_ := .NetworkSettings.Networks
 export SITE_NETWORK
 docker compose -f "$(dirname "$0")/../messages/compose.yaml" up -d --build --wait
 
+# The traffic dashboard. The site doesn't need it, so it goes live even if this fails.
+docker compose -f "$(dirname "$0")/../monitor/compose.yaml" up -d --build --wait ||
+  echo "::warning::the traffic dashboard didn't start"
+
 name=$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_SHA:-manual}
 name=${name:0:24}
 mkdir -p "$sites/spark/releases"

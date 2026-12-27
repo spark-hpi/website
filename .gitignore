@@ -11,8 +11,9 @@ public/images/
 # workshop content: checkout of github.com/spark-hpi/docs (see .env.example)
 /content
 
-# visitors' messages in development
+# visitors' messages and the traffic dashboard in development
 *.sqlite3
+*.sqlite3-*
 
 # environment
 .env
