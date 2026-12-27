@@ -21,6 +21,12 @@ keep=5
 docker run --rm -v "$(realpath "$src/deploy/spark.caddy"):/etc/caddy/Caddyfile:ro" \
   caddy:2 caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile >/dev/null
 
+# Visitors' messages, before the site that sends them. Caddy reaches the service on the
+# network they share. If it doesn't start, the site stays as it is.
+SITE_NETWORK=$(docker inspect -f '{{range $name, $_ := .NetworkSettings.Networks}}{{println $name}}{{end}}' "$web" | sed -n 1p)
+export SITE_NETWORK
+docker compose -f "$(dirname "$0")/../messages/compose.yaml" up -d --build --wait
+
 name=$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_SHA:-manual}
 name=${name:0:24}
 mkdir -p "$sites/spark/releases"

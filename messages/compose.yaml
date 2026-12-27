@@ -1,0 +1,29 @@
+# Visitors' messages on the spark VM. deploy/deploy.sh starts it on every deploy.
+name: spark-messages
+
+services:
+  messages:
+    build: .
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - data:/data
+    networks:
+      # The Maker Night stack's Caddy finds the public port here (deploy/spark.caddy)
+      site:
+        aliases: [spark-messages]
+    ports:
+      # The admin, which has no login. Never without 127.0.0.1, which would open it to
+      # everyone. `tailscale serve` passes it on to the tailnet, see the README.
+      - 127.0.0.1:8091:8081
+    restart: unless-stopped
+
+volumes:
+  data:
+
+networks:
+  site:
+    name: ${SITE_NETWORK:-makernight-prod_default}
+    external: true

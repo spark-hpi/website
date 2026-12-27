@@ -1,0 +1,63 @@
+---
+/** /privacy — what happens to the messages visitors send us (MessageForm.astro). */
+import Base from "../layouts/Base.astro";
+import { CLUB } from "../data/club";
+---
+
+<Base title="Privacy — Spark">
+  <main class="page">
+    <article class="legal">
+      <p class="label">Privacy</p>
+      <h1>Privacy</h1>
+      <h2>When you write us a message</h2>
+      <p>
+        We store your message, the time, and your name or e-mail address if you
+        give one. Only the people who run this site can read it. We use it to
+        answer you and delete it when we no longer need it.
+      </p>
+      <p>
+        So that nobody can flood us, we limit how many messages one IP address
+        may send. For that, our server keeps your IP address in its memory for
+        about a day after you send a message. It is not saved to disk or stored
+        with your message.
+      </p>
+      <p>
+        Legal basis: Article 6(1)(f) GDPR. Our interest is to hear from you and
+        to keep the form usable.
+      </p>
+      <h2>Your rights</h2>
+      <p>
+        You can ask us what we have stored about you, and to correct or delete
+        it. You can also object to its use, or complain to a data protection
+        authority. Write to
+        <a href={`mailto:${CLUB.email}`}>{CLUB.email}</a>. Who is responsible for
+        this site is in the <a href="/impressum">Impressum</a>.
+      </p>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .legal {
+    max-width: var(--content-w);
+    margin-top: 32px;
+  }
+  h1 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    margin: 12px 0 32px;
+  }
+  h2 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 40px 0 8px;
+  }
+  p {
+    margin: 16px 0;
+  }
+</style>

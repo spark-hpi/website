@@ -58,7 +58,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: deploy
+          sparse-checkout: |
+            deploy
+            messages
 
       - uses: actions/download-artifact@v8
         with:

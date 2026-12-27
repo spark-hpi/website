@@ -1,10 +1,11 @@
 ---
 /**
- * The homepage: who Spark is, what we do, recent events, Tuesdays, open-source
+ * The homepage: a form to write to us, who Spark is, what we do, recent events, Tuesdays, open-source
  * projects, partners, and how to join.
  */
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import MessageForm from "../components/MessageForm.astro";
 import VoxelStar from "../components/VoxelStar.astro";
 import Wordmark from "../components/Wordmark.astro";
 import Lens from "../components/Lens.astro";
@@ -52,6 +53,8 @@ const TUESDAY = [
   description="Spark is the student maker club at the Hasso Plattner Institute in Potsdam: hackathons, makerthons, workshops and open-source hardware and software."
 >
   <main class="page home">
+    <MessageForm />
+
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-text">
         <p class="label">Home of</p>
