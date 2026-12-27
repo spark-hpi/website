@@ -2,10 +2,11 @@
  * server.ts — the two web servers for visitors' messages.
  *
  * publicServer takes messages and has no way to read them. adminServer shows
- * them and has no login: who can reach its port may read everything, so it must
- * only ever be reachable from the tailnet (see "Messages" in the README).
+ * them and has no login: everyone on the tailnet may read everything. main.ts
+ * opens it only on the Tailscale addresses, and it refuses all other visitors.
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { BlockList, isIPv6 } from "node:net";
 import { adminPage } from "./admin-page.ts";
 import { Limiter, sourceOf } from "./limits.ts";
 import { parseMessage } from "./message.ts";
@@ -66,6 +67,17 @@ export function publicServer(store: Store, limiter = new Limiter()) {
   });
 }
 
+// Tailscale's own address ranges, and this machine itself
+const tailnet = new BlockList();
+tailnet.addSubnet("100.64.0.0", 10, "ipv4");
+tailnet.addSubnet("fd7a:115c:a1e0::", 48, "ipv6");
+tailnet.addSubnet("127.0.0.0", 8, "ipv4");
+tailnet.addAddress("::1", "ipv6");
+
+/** Someone on the server's local network could still send packets to its Tailscale address. */
+export const isTailnet = (address = "") =>
+  tailnet.check(address, isIPv6(address) ? "ipv6" : "ipv4");
+
 /**
  * Names the admin answers to: localhost, a tailnet name, a bare name or address.
  * Any other domain would be a website pointing its own name at our address to
@@ -82,6 +94,7 @@ export function adminServer(store: Store) {
       res.writeHead(status, { "Content-Type": "text/plain", Connection: "close" });
       res.end(text);
     };
+    if (!isTailnet(req.socket.remoteAddress)) return refuse(403, "Only for the tailnet.");
     // Tailscale marks what comes in from the internet through `tailscale funnel`
     if (req.headers["tailscale-funnel-request"])
       return refuse(403, "Only for the tailnet. Turn off tailscale funnel.");

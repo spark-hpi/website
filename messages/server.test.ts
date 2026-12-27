@@ -2,7 +2,7 @@ import type { AddressInfo } from "node:net";
 import { request, type Server } from "node:http";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { SENDER_MAX, TEXT_MAX } from "./message";
-import { adminServer, isAdminHost, publicServer } from "./server";
+import { adminServer, isAdminHost, isTailnet, publicServer } from "./server";
 import { Store } from "./store";
 
 let store: Store;
@@ -141,13 +141,20 @@ describe("admin server", () => {
   });
 
   it("refuses the internet and foreign host names", async () => {
-    expect(await statusWith({ Host: "spark.example.ts.net:8444" })).toBe(200);
+    expect(await statusWith({ Host: "spark.example.ts.net:8091" })).toBe(200);
     expect(await statusWith({ "Tailscale-Funnel-Request": "?1" })).toBe(403);
     expect(await statusWith({ Host: "spark-hpi.de" })).toBe(403);
   });
 
+  it("knows the tailnet's addresses", () => {
+    for (const address of ["100.64.0.1", "100.127.255.254", "fd7a:115c:a1e0::1", "127.0.0.1"])
+      expect(isTailnet(address), address).toBe(true);
+    for (const address of [undefined, "", "192.168.1.5", "10.80.0.2", "100.128.0.1", "2001:db8::1", "::ffff:8.8.8.8"])
+      expect(isTailnet(address), address).toBe(false);
+  });
+
   it("knows its own names", () => {
-    for (const host of ["localhost:8081", "spark:8444", "100.64.0.1", "[::1]:8081", "a.b.ts.net"])
+    for (const host of ["localhost:8091", "spark:8091", "100.64.0.1", "[::1]:8091", "a.b.ts.net"])
       expect(isAdminHost(host), host).toBe(true);
     for (const host of [undefined, "", "evil.example", "ts.net.evil.example", "xts.net", "1.2.3.4.evil.example"])
       expect(isAdminHost(host), host).toBe(false);

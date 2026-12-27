@@ -80,7 +80,7 @@ npm run build     # static build into dist/
 npm run preview   # preview the built site locally
 npm run sync      # pull (or clone) the docs repo into ./content
 npm test          # vitest
-npm run messages  # takes the homepage form's messages, admin at http://localhost:8081
+npm run messages  # takes the homepage form's messages, admin at http://localhost:8091
 ```
 
 ## Deployment
@@ -97,20 +97,15 @@ Visitors can write to us at the top of the homepage. The service in `messages/`
 stores what they send. One IP address may send 3 messages in 10 minutes and 20
 a day, and all visitors together 100 an hour (`messages/limits.ts`).
 
-The service has two ports. The public site passes only `/api/messages` on to the
-first, which can't show messages. The second is the admin panel. It has **no
-login**: whoever reaches it can read and delete everything. It listens only on
-the server itself, at `127.0.0.1:8091`, and Tailscale passes it on to the tailnet.
+The service runs as two containers. The public site passes only `/api/messages`
+on to the first, which can't show messages. The second is the admin panel, at
+<http://spark:8091> or the server's Tailscale IP, port 8091. It listens only on
+the Tailscale addresses and refuses visitors from anywhere else. It has **no
+login**: everyone on the tailnet who can reach the server can read and delete
+everything.
 
-Every deploy starts the service. The admin panel needs this once on the server.
-Use `serve`, never `funnel`, which would open it to the internet:
-
-```sh
-sudo tailscale serve --bg --http=8444 http://127.0.0.1:8091
-```
-
-The messages are then at `http://spark.<tailnet>.ts.net:8444`. They are in the
-Docker volume `spark-messages_data`. To back them up:
+Every deploy starts both. The messages are in the Docker volume
+`spark-messages_data`. To back them up:
 
 ```sh
 docker cp spark-messages-messages-1:/data/messages.sqlite3 .
