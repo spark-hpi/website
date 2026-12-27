@@ -76,6 +76,8 @@ export default defineConfig({
   site: "https://spark-hpi.de",
   integrations: [sitemap()],
   redirects,
+  // In development, `npm run messages` answers the homepage's form
+  vite: { server: { proxy: { "/api/messages": "http://127.0.0.1:8080" } } },
   markdown: {
     syntaxHighlight: false,
     processor: unified({

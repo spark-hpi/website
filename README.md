@@ -8,7 +8,7 @@ Astro site.
 
 ## Prerequisites
 
-- Node.js ≥ 22.12
+- Node.js ≥ 22.18
 - Git LFS (the docs repo stores its images in LFS; without it the build fails
   with `NoImageMetadata`)
 - The workshop content. The canonical source is the separate repo
@@ -80,6 +80,7 @@ npm run build     # static build into dist/
 npm run preview   # preview the built site locally
 npm run sync      # pull (or clone) the docs repo into ./content
 npm test          # vitest
+npm run messages  # takes the homepage form's messages, admin at http://localhost:8081
 ```
 
 ## Deployment
@@ -90,6 +91,31 @@ LFS and builds with `CONTENT_PATH=content/res`. A push to the docs repo's
 `main` triggers a rebuild through a `repository_dispatch` event
 (`content-updated`), so new content goes live without touching this repo.
 
+## Messages
+
+Visitors can write to us at the top of the homepage. The service in `messages/`
+stores what they send. One IP address may send 3 messages in 10 minutes and 20
+a day, and all visitors together 100 an hour (`messages/limits.ts`).
+
+The service has two ports. The public site passes only `/api/messages` on to the
+first, which can't show messages. The second is the admin panel. It has **no
+login**: whoever reaches it can read and delete everything. It listens only on
+the server itself, at `127.0.0.1:8091`, and Tailscale passes it on to the tailnet.
+
+Every deploy starts the service. The admin panel needs this once on the server.
+Use `serve`, never `funnel`, which would open it to the internet:
+
+```sh
+sudo tailscale serve --bg --http=8444 http://127.0.0.1:8091
+```
+
+The messages are then at `http://spark.<tailnet>.ts.net:8444`. They are in the
+Docker volume `spark-messages_data`. To back them up:
+
+```sh
+docker cp spark-messages-messages-1:/data/messages.sqlite3 .
+```
+
 ## Where to look in the code
 
 ```
@@ -99,6 +125,7 @@ src/lib/routes.ts        the ONE place a page's title, slug, and URL are decided
 src/lib/rehype-markdown.ts  the remark/rehype plugins (markdown → HTML)
 astro.config.mjs         where those plugins are registered into Astro
 src/pages/               the routes (home, workshop, subpage, info, 404)
+messages/                the service that takes visitors' messages, and its admin
 ```
 
 Every module has a header comment explaining what it owns — start there.

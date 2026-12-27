@@ -3,13 +3,14 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "messages": "node messages/main.ts",
     "astro": "astro",
     "sync": "git -C content pull --ff-only || git clone --depth 1 https://github.com/spark-hpi/docs content",
     "generate-link-previews": "tsx scripts/generate-link-previews.ts",

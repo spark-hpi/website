@@ -10,6 +10,7 @@ npm run build        # static build into dist/
 npm run preview      # serve the built site
 npm run sync         # git pull (or clone) spark-hpi/docs into ./content
 npm test             # vitest run --passWithNoTests
+npm run messages     # the service behind the homepage's message form (:8080) and its admin (:8081); astro dev proxies to it
 npm run test:watch   # vitest in watch mode
 npx vitest run path/to/file.test.ts                  # single test file
 npx vitest run -t "pattern"                          # filter by test name
@@ -17,7 +18,7 @@ npm run generate-link-previews                        # fetch OG metadata for ne
 npm run refresh-link-previews                         # wipe src/data/link-previews.json, then regenerate it from scratch
 ```
 
-Requires Node ≥ 22.12, Git LFS, and a `.env` with `CONTENT_PATH` pointing at the workshop Markdown folder. The canonical content is the separate repo **github.com/spark-hpi/docs**; `npm run sync` clones/pulls it into `./content` (gitignored), and `.env` sets `CONTENT_PATH=./content/res` (see `.env.example`). Without `CONTENT_PATH`, `loadContent()` throws and the site cannot build. The docs repo stores images in LFS: without `git lfs pull` they are pointer files and the build fails with `NoImageMetadata`.
+Requires Node ≥ 22.18, Git LFS, and a `.env` with `CONTENT_PATH` pointing at the workshop Markdown folder. The canonical content is the separate repo **github.com/spark-hpi/docs**; `npm run sync` clones/pulls it into `./content` (gitignored), and `.env` sets `CONTENT_PATH=./content/res` (see `.env.example`). Without `CONTENT_PATH`, `loadContent()` throws and the site cannot build. The docs repo stores images in LFS: without `git lfs pull` they are pointer files and the build fails with `NoImageMetadata`.
 
 **Deploy:** `.github/workflows/deploy.yaml` builds and tests on GitHub's runners, then deploys to the spark VM through the self-hosted runner (label `spark-deploy`) with `deploy/deploy.sh`, on every push to `main`, so work on branches. A push to the docs repo's `main` triggers a rebuild via `repository_dispatch` (`content-updated`).
 
@@ -59,6 +60,7 @@ The preview map is serialized into a `<script type="application/json" id="link-p
 - `src/pages/team.astro` — team from the `team` collection (`src/content/team.yaml`; names and roles only, no e-mails)
 - `src/pages/blog/index.astro` + `blog/[slug].astro` — the `blog` collection (`src/content/blog/`, `_template.md` documents the fields). The Blog nav link appears once a non-draft post exists.
 - `src/pages/impressum.astro` — legal notice (§ 5 DDG)
+- `src/pages/privacy.astro` — what happens to visitors' messages; keep it true when `messages/` changes
 - `src/pages/workshops/index.astro` — workshop list (`WorkshopList.astro`)
 - `src/pages/workshops/[workshop]/index.astro` — workshop page; `getStaticPaths` lists every depth-0 node
 - `src/pages/workshops/[workshop]/[subpage].astro` — depth-2 subpages
@@ -76,6 +78,10 @@ The animated star on the homepage is a Three.js voxel system, loaded only on cap
 - **`settings.ts`** owns the `VoxelSettings` shape, `RANGES` (clamps), localStorage key `spark-voxel-settings`, and emits a `SETTINGS_EVENT` (`spark:voxel-settings`) custom event that `init()` subscribes to for live updates.
 - **`theme.ts`** watches `--fg` so the voxel re-colors with theme switches.
 - Disable via `?voxel=off` query param or by setting `enabled: false` in saved settings.
+
+### Messages (`messages/`)
+
+The only server-side code: a Node service without dependencies, run as TypeScript directly (so only erasable syntax, and `.ts` in imports). `MessageForm.astro` on the homepage posts to `/api/messages`, which `deploy/spark.caddy` passes to its public port with the visitor's real address in `X-Real-IP`. The admin is a second port without a login, reachable only through `tailscale serve`. **Never route the admin port in Caddy or publish it on anything but 127.0.0.1**, and never let the public server return messages. The rate limits (`limits.ts`) keep addresses in memory only. `deploy/deploy.sh` builds and starts the container before it switches the site. See "Messages" in the README.
 
 ### Theming
 

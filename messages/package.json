@@ -1,0 +1,5 @@
+{
+  "name": "spark-messages",
+  "private": true,
+  "type": "module"
+}
