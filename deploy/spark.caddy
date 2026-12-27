@@ -8,41 +8,6 @@
 # ~/sites/spark/current.
 
 http://spark-hpi.de {
-	# What the traffic dashboard in monitor/ sees. Over UDP and with soft_start, so the
-	# sites run the same without it. Nothing is written to a file here.
-	log spark {
-		hostnames spark-hpi.de www.spark-hpi.de
-		output net udp/spark-monitor:9000 {
-			dial_timeout 1s
-			soft_start
-		}
-		format filter {
-			wrap json
-			request>headers>Cookie delete
-			request>headers>Authorization delete
-			resp_headers delete
-		}
-	}
-	# Maker Night, which this Caddy serves too. Its privacy page says that the server
-	# stores no visitors' addresses, so they're left out.
-	log makernight {
-		hostnames makernight.spark-hpi.de
-		output net udp/spark-monitor:9000 {
-			dial_timeout 1s
-			soft_start
-		}
-		format filter {
-			wrap json
-			request>remote_ip delete
-			request>client_ip delete
-			request>headers>X-Forwarded-For delete
-			request>headers>X-Real-Ip delete
-			request>headers>Cookie delete
-			request>headers>Authorization delete
-			resp_headers delete
-		}
-	}
-
 	root * /srv/sites/spark/current
 	encode zstd gzip
 

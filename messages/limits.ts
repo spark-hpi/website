@@ -1,8 +1,8 @@
 /**
  * limits.ts — how many messages the site takes, so nobody can flood the inbox.
  *
- * Counts are kept in memory only: nothing about them is written to disk, and a
- * restart starts over.
+ * Counts are kept in memory only: no visitor's address is ever written to disk,
+ * and a restart starts over.
  */
 import { isIPv4 } from "node:net";
 

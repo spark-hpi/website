@@ -11,7 +11,6 @@
     "build": "astro build",
     "preview": "astro preview",
     "messages": "node messages/main.ts",
-    "monitor": "node monitor/main.ts",
     "astro": "astro",
     "sync": "git -C content pull --ff-only || git clone --depth 1 https://github.com/spark-hpi/docs content",
     "generate-link-previews": "tsx scripts/generate-link-previews.ts",

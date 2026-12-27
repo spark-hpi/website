@@ -2,9 +2,8 @@ import type { AddressInfo } from "node:net";
 import { request, type Server } from "node:http";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { SENDER_MAX, TEXT_MAX } from "./message";
-import { adminServer, publicServer } from "./server";
+import { adminServer, isAdminHost, isTailnet, publicServer } from "./server";
 import { Store } from "./store";
-import { isAdminHost, isTailnet } from "./tailnet";
 
 let store: Store;
 let servers: Server[];

@@ -81,7 +81,6 @@ npm run preview   # preview the built site locally
 npm run sync      # pull (or clone) the docs repo into ./content
 npm test          # vitest
 npm run messages  # takes the homepage form's messages, admin at http://localhost:8091
-npm run monitor   # the traffic dashboard at http://localhost:8092, takes Caddy's log on UDP port 9000
 ```
 
 ## Deployment
@@ -112,27 +111,6 @@ Every deploy starts both. The messages are in the Docker volume
 docker cp spark-messages-messages-1:/data/messages.sqlite3 .
 ```
 
-## Traffic dashboard
-
-<http://spark:8092>, or the server's Tailscale IP, port 8092, shows whether the
-site is under attack: how many requests come in compared to the same time on
-other days, who tries to break in and with what, whether the site answers, and
-how busy the server is. Like the messages, it is only on the tailnet and has
-**no login**.
-
-Caddy sends its access log to the service in `monitor/` (the `log` blocks in
-`deploy/spark.caddy`). If the service is down, the sites run on without it.
-
-- **What counts as an attack:** the numbers are at the top of
-  `monitor/assess.ts`, the patterns of attack attempts in `monitor/classify.ts`.
-- **What it can't see:** what the proxy in front of the server stops, or a flood
-  that already overloads the proxy. It then says that visitors can't reach the
-  site, because it also opens the public address once a minute.
-- **When there is an attack:** block the address on the proxy. The dashboard only
-  watches.
-- **Addresses** are deleted after 7 days, counts after 90. It stores none for Maker
-  Night, whose privacy page says so. Keep both privacy pages true when changing this.
-
 ## Where to look in the code
 
 ```
@@ -143,7 +121,6 @@ src/lib/rehype-markdown.ts  the remark/rehype plugins (markdown → HTML)
 astro.config.mjs         where those plugins are registered into Astro
 src/pages/               the routes (home, workshop, subpage, info, 404)
 messages/                the service that takes visitors' messages, and its admin
-monitor/                 the traffic dashboard
 ```
 
 Every module has a header comment explaining what it owns — start there.
