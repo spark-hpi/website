@@ -106,10 +106,10 @@ Every deploy starts the service. The admin panel needs this once on the server.
 Use `serve`, never `funnel`, which would open it to the internet:
 
 ```sh
-sudo tailscale serve --bg --https=8444 http://127.0.0.1:8091
+sudo tailscale serve --bg --http=8444 http://127.0.0.1:8091
 ```
 
-The messages are then at `https://spark.<tailnet>.ts.net:8444`. They are in the
+The messages are then at `http://spark.<tailnet>.ts.net:8444`. They are in the
 Docker volume `spark-messages_data`. To back them up:
 
 ```sh
