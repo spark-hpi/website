@@ -61,6 +61,7 @@ jobs:
           sparse-checkout: |
             deploy
             messages
+            monitor
 
       - uses: actions/download-artifact@v8
         with:
