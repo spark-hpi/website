@@ -26,7 +26,7 @@ export const minuteOf = (at: number) => Math.floor(at / MINUTE) * MINUTE;
 export type Count =
   "requests" | "bots" | "errors" | "attempts" | "ms" | "bytes" | "missed" | "unaddressed" | Kind;
 export type Gauge =
-  "cpu" | "memory" | "disk" | "received" | "sent" | "inside" | "outside" | "heard";
+  "cpu" | "memory" | "disk" | "received" | "sent" | "inside" | "proxy" | "heard";
 
 export interface Hit {
   at: number;
@@ -177,6 +177,11 @@ export class Store {
       "SELECT at, value FROM gauges WHERE name = ? ORDER BY at DESC LIMIT ?",
       name, limit,
     );
+  }
+
+  /** Whether a check of the homepage ever succeeded */
+  everWorked(name: "inside" | "proxy"): boolean {
+    return this.#all("SELECT 1 FROM gauges WHERE name = ? AND value >= 0 LIMIT 1", name).length > 0;
   }
 
   sources(from: number, order: "requests" | "attempts", limit: number): SourceRow[] {

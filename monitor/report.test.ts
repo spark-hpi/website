@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { assess, type Situation } from "./assess";
+import { isOutage } from "./machine";
 import { isRange, report } from "./report";
 import { DAY, HOUR, MINUTE, Store, type Count } from "./store";
 
@@ -11,7 +12,7 @@ const calm: Situation = {
   answered: [],
   machine: { cpu: 0.1, memory: 0.4, disk: 0.5 },
   inside: [3, 3],
-  outside: [60, 60],
+  proxy: [60, 60],
   hearing: true,
   unaddressed: 0,
 };
@@ -33,9 +34,11 @@ describe("assess", () => {
     ["watch", "Much more traffic than usual", { recent: recent({ requests: 9000 }), usual: 1000 }],
     ["watch", "One address sends a lot", { top: { source: "192.0.2.7", requests: 2000 } }],
     ["attack", "Visitors get errors", { recent: recent({ errors: 20 }) }],
-    ["attack", "The site is down", { inside: [-1, -1], outside: [-1, -1] }],
-    ["attack", "Visitors can't reach the site", { outside: [-1, -1] }],
-    ["ok", "All calm", { outside: [-1, 60] }],
+    ["attack", "The site is down", { inside: [-1, -1], proxy: [-1, -1] }],
+    ["attack", "Visitors can't reach the site", { proxy: [-1, -1] }],
+    // It never worked, or visitors still come in, so nothing was written down
+    ["ok", "All calm", { proxy: [] }],
+    ["ok", "All calm", { proxy: [-1, 60] }],
     ["watch", "An attack attempt got an answer", { answered: [{ uri: "/.env", source: "x" }] }],
     ["attack", "Someone is guessing the Maker Night login", { recent: recent({ login: 300 }) }],
     ["watch", "Someone is flooding the message form", { recent: recent({ spam: 12 }) }],
@@ -93,6 +96,24 @@ describe("report", () => {
     add(NOW - 2 * MINUTE, "requests", 1000);
     add(NOW - 2 * MINUTE, "missed", 20_000, "");
     expect(report(store, "1h", NOW).verdict).toMatchObject({ level: "attack", title: "The site is being flooded" });
+  });
+
+  it("believes a failed check through the proxy only if nobody gets through", () => {
+    expect(isOutage(store, NOW)).toBe(false);
+    store.gauge(NOW - 10 * MINUTE, "proxy", 60);
+    expect(isOutage(store, NOW)).toBe(true);
+    add(NOW - MINUTE, "requests", 1);
+    expect(isOutage(store, NOW)).toBe(false);
+  });
+
+  it("calls it an outage after two failed checks in a row", () => {
+    const title = () => report(store, "1h", NOW).verdict.title;
+    store.gauge(NOW - 2 * MINUTE, "proxy", -1);
+    store.gauge(NOW, "proxy", -1);
+    expect(title()).toBe("All calm");
+    store.gauge(NOW - MINUTE, "proxy", -1);
+    expect(title()).toBe("Visitors can't reach the site");
+    expect(report(store, "1h", NOW + 5 * MINUTE).verdict.title).toBe("All calm");
   });
 
   it("notices when the log stops", () => {

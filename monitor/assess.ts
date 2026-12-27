@@ -42,7 +42,7 @@ export interface Situation {
   machine: { cpu: number; memory: number; disk: number } | null;
   /** The last checks of the homepage, newest first: milliseconds, or -1 if it didn't come */
   inside: number[];
-  outside: number[];
+  proxy: number[];
   /** Whether the log still reaches us */
   hearing: boolean;
   /** The share of the last hour's requests without a visitor's address */
@@ -66,11 +66,11 @@ export function assess(s: Situation): { level: Level; title: string; detail: str
 
   if (down(s.inside))
     add("attack", "The site is down", "The server doesn't answer requests for the homepage.");
-  else if (down(s.outside))
+  else if (down(s.proxy))
     add(
       "attack",
       "Visitors can't reach the site",
-      "The server itself answers, so the problem is the proxy in front of it or the line between them. A flood that stops at the proxy looks like this too.",
+      "The server itself answers, but the proxy in front of it doesn't, and no requests come in. A flood that stops at the proxy looks like this too.",
     );
 
   if (above(LIMITS.flood))

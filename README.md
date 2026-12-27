@@ -127,7 +127,10 @@ Caddy sends its access log to the service in `monitor/` (the `log` blocks in
   `monitor/assess.ts`, the patterns of attack attempts in `monitor/classify.ts`.
 - **What it can't see:** what the proxy in front of the server stops, or a flood
   that already overloads the proxy. It then says that visitors can't reach the
-  site, because it also opens the public address once a minute.
+  site, because it also opens the homepage through the proxy once a minute. It
+  does so over Tailscale (`CHECK_PROXY` in `monitor/compose.yaml`), since the
+  server can't reach its own public address. So a fault of the public address
+  alone goes unnoticed.
 - **When there is an attack:** block the address on the proxy. The dashboard only
   watches.
 - **Addresses** are deleted after 7 days, counts after 90. It stores none for Maker

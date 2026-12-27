@@ -37,6 +37,10 @@ services:
   dashboard:
     <<: *half
     command: dashboard
+    environment:
+      # The netrunner proxy by its Tailscale address. Hetzner doesn't let this machine
+      # reach the site's public address, which leads back to itself.
+      CHECK_PROXY: https://100.90.226.37/
     network_mode: host
     depends_on:
       collector:

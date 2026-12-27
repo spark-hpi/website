@@ -5,6 +5,8 @@ import { SITES, SPARK } from "./sites.ts";
 import { DAY, HOUR, MINUTE, minuteOf, type Count, type Store } from "./store.ts";
 
 const WINDOW = 5 * MINUTE;
+/** The homepage is checked every minute. After this long without a check, we don't know. */
+const CHECKED = 3 * MINUTE;
 
 export const RANGES = {
   "1h": { length: HOUR, step: MINUTE },
@@ -95,9 +97,11 @@ export function report(store: Store, range: Range, now = Date.now(), usual = new
   const day = store.counts(now - DAY, now, DAY);
   const daySources = store.countSources(now - DAY);
   const top = store.sources(minute - 4 * MINUTE, "requests", 1)[0];
-  const values = (name: "inside" | "outside") => {
+  const values = (name: "inside" | "proxy") => {
     const rows = store.latest(name, 2);
-    return rows.length && rows[0].at > now - WINDOW ? rows.map((row) => row.value) : [];
+    // Two checks in a row, or only the last one
+    return rows.filter((row, i) => row.at > now - CHECKED && rows[0].at - row.at <= i * MINUTE)
+      .map((row) => row.value);
   };
   const machine = Object.fromEntries(
     store.gauges(now - WINDOW, now, 2 * now).map((g) => [g.name, g.average]),
@@ -110,6 +114,7 @@ export function report(store: Store, range: Range, now = Date.now(), usual = new
   // Our own checks go through the log once a minute, so silence means it's broken. Unless
   // the check itself didn't get through.
   const inside = values("inside");
+  const proxy = values("proxy");
   const hearing = (heard !== null && heard > now - WINDOW) || !inside.some((ms) => ms >= 0);
   const answered = store.answered(SPARK.host, now - DAY, 5);
 
@@ -133,7 +138,7 @@ export function report(store: Store, range: Range, now = Date.now(), usual = new
     answered,
     machine: "cpu" in machine ? { cpu: machine.cpu, memory: machine.memory, disk: machine.disk } : null,
     inside,
-    outside: values("outside"),
+    proxy,
     hearing,
     unaddressed: hourRequests >= 20 ? sum(hour, "unaddressed") / hourRequests : 0,
   });
@@ -164,11 +169,10 @@ export function report(store: Store, range: Range, now = Date.now(), usual = new
   for (const { at, name, average, lowest } of store.gauges(from, now, step)) {
     if (name === "cpu" || name === "memory" || name === "received" || name === "sent")
       bucket(at)[name] = average;
-    if ((name === "inside" || name === "outside") && lowest < 0) bucket(at).down = true;
+    if ((name === "inside" || name === "proxy") && lowest < 0) bucket(at).down = true;
   }
 
   const since = Math.max(from, now - 7 * DAY);
-  const latest = store.latest("outside")[0];
   return {
     now,
     range,
@@ -186,7 +190,8 @@ export function report(store: Store, range: Range, now = Date.now(), usual = new
       bots: sum(day, "bots"),
       errors: sum(day, "errors"),
       missed: sum(day, "missed"),
-      outside: latest && latest.at > now - WINDOW ? latest.value : null,
+      inside: inside[0] ?? null,
+      proxy: proxy[0] ?? null,
     },
     machine: { cpu: machine.cpu, memory: machine.memory, disk: machine.disk },
     buckets,
