@@ -10,7 +10,7 @@ npm run build        # static build into dist/
 npm run preview      # serve the built site
 npm run sync         # git pull (or clone) spark-hpi/docs into ./content
 npm test             # vitest run --passWithNoTests
-npm run messages     # the service behind the homepage's message form (:8080) and its admin (:8081); astro dev proxies to it
+npm run messages     # the service behind the homepage's message form (:8080) and its admin (:8091); astro dev proxies to it
 npm run test:watch   # vitest in watch mode
 npx vitest run path/to/file.test.ts                  # single test file
 npx vitest run -t "pattern"                          # filter by test name
@@ -81,7 +81,7 @@ The animated star on the homepage is a Three.js voxel system, loaded only on cap
 
 ### Messages (`messages/`)
 
-The only server-side code: a Node service without dependencies, run as TypeScript directly (so only erasable syntax, and `.ts` in imports). `MessageForm.astro` on the homepage posts to `/api/messages`, which `deploy/spark.caddy` passes to its public port with the visitor's real address in `X-Real-IP`. The admin is a second port without a login, reachable only through `tailscale serve`. **Never route the admin port in Caddy or publish it on anything but 127.0.0.1**, and never let the public server return messages. The rate limits (`limits.ts`) keep addresses in memory only. `deploy/deploy.sh` builds and starts the container before it switches the site. See "Messages" in the README.
+The only server-side code: a Node service without dependencies, run as TypeScript directly (so only erasable syntax, and `.ts` in imports). `MessageForm.astro` on the homepage posts to `/api/messages`, which `deploy/spark.caddy` passes to its public port with the visitor's real address in `X-Real-IP`. The admin is a second container without a login. It runs on the host's network and `main.ts` opens it only on the `tailscale0` addresses (http://spark:8091). **Never route the admin in Caddy, publish it with `ports:` or listen on other addresses**, and never let the public server return messages. The rate limits (`limits.ts`) keep addresses in memory only. `deploy/deploy.sh` builds and starts the containers before it switches the site. See "Messages" in the README.
 
 ### Theming
 

@@ -13,6 +13,8 @@ export class Store {
 
   constructor(path: string) {
     this.#db = new DatabaseSync(path);
+    // The public server and the admin each have the file open: wait for the other's write
+    this.#db.exec("PRAGMA busy_timeout = 5000");
     this.#db.exec(`CREATE TABLE IF NOT EXISTS messages (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       text TEXT NOT NULL,
