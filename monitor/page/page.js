@@ -60,13 +60,16 @@ function drawVerdict({ verdict }) {
 
 function drawTiles({ today }) {
   const tile = (name, value, note) => el("div", {}, el("dt", {}, name), el("dd", {}, value), el("dd", { class: "muted" }, note));
-  const answer = today.outside === null ? "–" : today.outside < 0 ? "Down" : `${number(today.outside)} ms`;
+  // Through the proxy, as visitors get it. If that can't be checked, on the server itself.
+  const answer = today.proxy ?? today.inside;
+  const errors = today.errors ? `${plural(today.errors, "server error", "server errors")} in 24 hours` : "No server errors in 24 hours";
   $("#tiles").replaceChildren(
     tile("Requests a minute, now", small(today.perMinute), compared(today.perMinute, today.usualPerMinute, "")),
     tile("Requests in 24 hours", number(today.requests), compared(today.requests, today.usualRequests, "")),
     tile("Attack attempts in 24 hours", number(today.attempts),
-      today.attemptSources ? `From ${plural(today.attemptSources, "address", "addresses")}` : "From nobody we could tell apart"),
-    tile("Homepage answers in", answer, today.errors ? `${plural(today.errors, "server error", "server errors")} in 24 hours` : "No server errors in 24 hours"),
+      !today.attempts ? "None so far" : today.attemptSources ? `From ${plural(today.attemptSources, "address", "addresses")}` : "From nobody we could tell apart"),
+    tile("Homepage answers in", answer === null ? "–" : answer < 0 ? "Down" : `${number(answer)} ms`,
+      today.proxy === null && today.inside !== null ? `Without the proxy, which can't be checked. ${errors}` : errors),
   );
 }
 

@@ -59,7 +59,7 @@ function collect(host: string) {
 function watch() {
   watchMachine(store, path, {
     inside: process.env.CHECK_INSIDE ?? "http://127.0.0.1/",
-    outside: process.env.CHECK_OUTSIDE ?? "https://spark-hpi.de/",
+    proxy: process.env.CHECK_PROXY ?? "https://spark-hpi.de/",
   });
 }
 

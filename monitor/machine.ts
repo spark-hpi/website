@@ -6,7 +6,7 @@ import { readFileSync, statfsSync } from "node:fs";
 import { request as http } from "node:http";
 import { request as https } from "node:https";
 import { SPARK } from "./sites.ts";
-import type { Store } from "./store.ts";
+import { MINUTE, minuteOf, type Store } from "./store.ts";
 
 /** Busy and total time of all processors since the start, from /proc/stat */
 export function cpuTimes(stat: string): { busy: number; total: number } {
@@ -49,6 +49,8 @@ function check(url: string, token: string): Promise<number> {
     const request = (url.startsWith("https") ? https : http)(
       url,
       {
+        // The proxy is asked by its address, but must have the site's certificate
+        servername: SPARK.host,
         headers: { Host: SPARK.host, "User-Agent": `spark-monitor/${token}` },
         signal: AbortSignal.timeout(10_000),
         agent: false,
@@ -64,8 +66,19 @@ function check(url: string, token: string): Promise<number> {
   });
 }
 
+/**
+ * Whether a failed check through the proxy means that visitors can't get through either.
+ * Not if it never worked, because then this machine just can't reach the proxy, and not
+ * if visitors' requests keep coming in.
+ */
+export function isOutage(store: Store, now: number): boolean {
+  if (!store.everWorked("proxy")) return false;
+  const visits = store.counts(minuteOf(now) - MINUTE, now + MINUTE, MINUTE);
+  return !visits.some(({ name }) => name === "requests");
+}
+
 /** Once a minute, writes down the machine's load and whether the site answers. */
-export function watchMachine(store: Store, disk: string, urls: { inside: string; outside: string }) {
+export function watchMachine(store: Store, disk: string, urls: { inside: string; proxy: string }) {
   let before = sample();
   const look = async () => {
     const after = sample();
@@ -77,12 +90,12 @@ export function watchMachine(store: Store, disk: string, urls: { inside: string;
     store.gauge(after.at, "received", Math.max(0, after.received - before.received) / seconds);
     store.gauge(after.at, "sent", Math.max(0, after.sent - before.sent) / seconds);
     before = after;
-    const [inside, outside] = await Promise.all([
+    const [inside, proxy] = await Promise.all([
       check(urls.inside, store.token),
-      check(urls.outside, store.token),
+      check(urls.proxy, store.token),
     ]);
     store.gauge(after.at, "inside", inside);
-    store.gauge(after.at, "outside", outside);
+    if (proxy >= 0 || isOutage(store, Date.now())) store.gauge(after.at, "proxy", proxy);
   };
   const run = () => look().catch(console.error);
   setTimeout(run, 2_000);
