@@ -46,12 +46,9 @@ http://spark-hpi.de {
 	root * /srv/sites/spark/current
 	encode zstd gzip
 
-	# Astro's bundles carry a content hash in their name, so they never change
-	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
-	# Everything else (pages, /media, fonts) keeps its name across deploys:
-	# browsers must revalidate (cheap 304 via ETag), or they show the old site
-	@mutable not path /_astro/*
-	header @mutable Cache-Control "no-cache"
+	# Files keep their names across deploys: browsers must revalidate (cheap 304 via ETag), or they
+	# show the old site
+	header Cache-Control "no-cache"
 
 	# Visitors' messages go to the service in messages/. Its admin is on another port,
 	# which nothing here may ever pass on.

@@ -5,12 +5,6 @@ node_modules/
 dist/
 .astro/
 
-# copied from CONTENT_PATH by src/lib/copy-images.ts at build time
-public/images/
-
-# workshop content: checkout of github.com/spark-hpi/docs (see .env.example)
-/content
-
 # visitors' messages and the traffic dashboard in development
 *.sqlite3
 *.sqlite3-*

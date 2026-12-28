@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1327">
+<title>Proxmox, How To Home Server by Spark</title>
+<meta name="description" content="Install Proxmox, create a container for Docker and take the server home.">
+<link rel="icon" href="../../../../assets/spark_filled.svg">
+<link rel="stylesheet" href="../../../../style.css">
+<link rel="stylesheet" href="../../../../pages/pages.css">
+<link rel="stylesheet" href="../../../../pages/server.css">
+<link rel="stylesheet" href="../../../../mobile.css">
+</head>
+<body class="page chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="mark" href="../../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a>
+ <nav aria-label="Main"><a href="../../../../projects/" aria-current="page">Projects</a><a href="../../../../about/">About</a><a href="../../../../join/">Join</a></nav>
+ <a class="btn line" href="../../../../partners/">Partner with us</a>
+ <button class="menu" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog class="sheet" tabindex="-1" autofocus aria-label="Menu">
+ <div class="bar"><a class="mark" href="../../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a><a class="btn line" href="../../../../partners/">Partner with us</a><button class="menu" type="button">Close</button></div>
+ <nav aria-label="Main"><a data-sub="sub-projects" href="../../../../projects/" aria-current="page">Projects</a><a href="../../../../about/">About</a><a href="../../../../join/">Join</a></nav>
+ <nav class="deeper" id="sub-projects" aria-label="Projects" hidden><button class="back" type="button">Back</button><a href="../../../../projects/maker-night-2026/">Maker Night</a><a href="../../../../projects/trmnl/">Spark × TRMNL Hackathon</a><a href="../../../../projects/spox/">Spox</a><a href="../../../../projects/home-server/">How To Home Server</a><a href="../../../../projects/" aria-current="page">All projects</a></nav>
+</dialog>
+<main id="main">
+<section class="top" aria-labelledby="h">
+ <div><a class="back" href="../../../../projects/home-server/#path">Home server, step 2 of 7</a><h1 id="h" class="long">Proxmox</h1></div>
+ <div class="say"><p>Install Proxmox, create a container for Docker and take the server home.</p></div>
+</section>
+<section class="guide" id="guide" aria-label="Proxmox">
+<aside class="toc" aria-label="On this page"><details><summary><strong style="display:inline">On this page</strong></summary><ol><li class="d2"><a href="#installing-proxmox">Installing Proxmox</a></li><li class="d2"><a href="#setting-up-proxmox">Setting up Proxmox</a></li><li class="d2"><a href="#post-installation-maintenance">Post-installation maintenance</a></li><li class="d2"><a href="#getting-the-debian-template">Getting the Debian template</a></li><li class="d2"><a href="#create-the-container">Create the container</a></li><li class="d2"><a href="#unfuck-the-container">Unfuck the container</a></li><li class="d2"><a href="#starting-it">Starting it</a></li><li class="d2"><a href="#taking-it-home-do-this-at-the-end-of-the-workshop">Taking it home (do this at the end of the workshop)</a></li><li class="d2"><a href="#notes">Notes</a></li></ol></details></aside>
+<article class="prose">
+<p>Proxmox is a Debian-based Linux distribution designed for running virtual machines. It is suited well for home labs because of it's friendly web interface and big community. We are going to set up a single node (which is what Proxmox calls a physical server).</p>
+<h2 id="installing-proxmox">Installing Proxmox</h2>
+<p>Grab a USB stick labelled Proxmox or <a href="https://proxmox.com/en/downloads/proxmox-virtual-environment" rel="noopener">download an image</a> and flash your own. Plug in the USB stick into your device and boot from it. If you don't know how to do this, search for &quot;<code>&lt;YOUR-DEVICE&gt;</code> bios&quot; or &quot;<code>&lt;YOUR-DEVICE&gt;</code> change boot order&quot;, or ask us. If you did everything correctly, you should see the installer:</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-00-27.webp" width="1474" height="1098" loading="lazy" alt="PVE installer"><figcaption>PVE installer</figcaption></figure>
+<p>Select &quot;Install Proxmox VE (Graphical)&quot; and hit Enter. Accept the EULA. Proxmox is free and open-source software under the AGPLv3, but there is an enterprise subscription.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-01-35.webp" width="1520" height="955" loading="lazy" alt="Proxmox EULA screen"><figcaption>Proxmox EULA screen</figcaption></figure>
+<p>Now, select your drive. Ensure to select the drive you want to use as a boot drive, you can set up additional drives later. The USB thumb drive you're booting off should not show up here.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-01-58.webp" width="1520" height="955" loading="lazy" alt="Proxmox drive selection screen"><figcaption>Proxmox drive selection screen</figcaption></figure>
+<p>The next step is probably self-explanatory.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-02-16.webp" width="1520" height="955" loading="lazy" alt="Proxmox timezone and keyboard layout screen"><figcaption>Proxmox timezone and keyboard layout screen</figcaption></figure>
+<p>This step is important. Set up a secure password for the root user (you can change this later) and a valid email (you will receive automated messages from your server like backup failures there).</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-02-26.webp" width="1520" height="955" loading="lazy" alt="Proxmox root password and email screen"><figcaption>Proxmox root password and email screen</figcaption></figure>
+<p>Then, set up networking. You will have to change this when you take the server home, but for now, it should look like this. Change the hostname from whatever it currently is to a unique one, like <code>&lt;YOURNAME&gt;-server</code>. Also ensure to set the DNS server<sup><a id="ref-1" href="#note-1" aria-label="Note 1">1</a></sup> to a public one, either <code>1.1.1.1</code> (Cloudflare) or <code>9.9.9.9</code> (quad9, European DNS server)</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-03-14.webp" width="1520" height="955" loading="lazy" alt="Proxmox network configuration screen"><figcaption>Proxmox network configuration screen</figcaption></figure>
+<p>Now, a summary will show. Ensure the settings are correct (not as in this screenshot though), then click Install.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-03-57.webp" width="1520" height="955" loading="lazy" alt="Proxmox installation summary screen"><figcaption>Proxmox installation summary screen</figcaption></figure>
+<p>Your device will now reboot. When it does, unplug the USB stick and wait for the device to fully boot. You should see a screen like this:</p>
+<p class="empty">Picture left out: Proxmox boot screen after installation</p>
+<p>Enter the URL in your browser and ignore an invalid certificate prompt if shown.</p>
+<h2 id="setting-up-proxmox">Setting up Proxmox</h2>
+<p>Since we want to run Docker on our Proxmox machine, we recommend installing a Debian LXC on Proxmox and running Docker on that instance.</p>
+<blockquote class="note"><strong>About this setup</strong><p>Running Docker inside an LXC is not fully recommended. Officially, it is preferred to run Docker inside a full VM. However, this is unnecessary in our case, as the overhead is much higher for no reason.</p>
+</blockquote>
+<p>Begin by logging in into Proxmox with the username <code>root</code> and the password you set up. For realm, ensure PAM is selected. <sup><a id="ref-2" href="#note-2" aria-label="Note 2">2</a></sup></p>
+<h2 id="post-installation-maintenance">Post-installation maintenance</h2>
+<p>Before we can continue, we are going to run a postinstall script for some sensible defaults. For that, click on your host in the left tree and on the top bar on the right, click shell. This should open a terminal.</p>
+<p>We are going to run the &quot;PVE Post Install&quot; script from <a href="https://community-scripts.org/" rel="noopener">https://community-scripts.org/</a>, a reputable repository of scripts to simplify installation and maintenance of services on Proxmox. You can find the script on <a href="https://community-scripts.org/scripts/post-pve-install" rel="noopener">https://community-scripts.org/scripts/post-pve-install</a>. Run the following command:</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>bash -c <span class="s">&quot;</span><span class="k">$(</span>curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/post-pve-install.sh<span class="k">)</span><span class="s">&quot;</span></code></pre></div><p>You will now be asked a few questions. Press y or n to answer, and enter to continue. Answer the questions like this:</p>
+<ul>
+<li>Yes to starting</li>
+<li>If asked about &quot;deb822 sources&quot;, click OK</li>
+<li>Disable the pve-enterprise repository (that's only for paying customers)</li>
+<li>Disable ceph-enterprise (that's if you have multiple servers)</li>
+<li>Enable pve-no-subscription (for Proxmox updates if you are not a paying customer)</li>
+<li>Disable ceph (as before)</li>
+<li>Don't add pvetest (that's for beta testing)</li>
+<li>Disable the subscription nag if you want to
+<ul>
+<li>If you selected Yes, click Ok on the next screen</li>
+</ul>
+</li>
+<li>Disable high availability and Corosync (unless you plan to use multiple servers running Proxmox in your home network)</li>
+<li>Update Proxmox now (takes some time)</li>
+</ul>
+<p>The output should look like this:</p>
+<div class="code"><header>Text<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>    ____ _    ________   ____             __     ____           __        ____
+   / __ \ |  / / ____/  / __ \____  _____/ /_   /  _/___  _____/ /_____ _/ / /
+  / /_/ / | / / __/    / /_/ / __ \/ ___/ __/   / // __ \/ ___/ __/ __ `/ / /
+ / ____/| |/ / /___   / ____/ /_/ (__  ) /_   _/ // / / (__  ) /_/ /_/ / / /
+/_/     |___/_____/  /_/    \____/____/\__/  /___/_/ /_/____/\__/\__,_/_/_/
+
+ ✓ Disabled &#x27;pve-enterprise&#x27; repository
+ ✓ Disabled &#x27;ceph enterprise&#x27; repository
+ ✓ Added &#x27;pve-no-subscription&#x27; repository
+ ✓ &#x27;ceph&#x27; package repository (no-subscription) already exists (skipped)
+ ✗ Selected no to Adding &#x27;pvetest&#x27; repository
+ ✓ Disabled subscription nag (Delete browser cache)
+ ✓ Disabled high availability
+ ✓ Disabled Corosync
+ - Updating Proxmox VE (Patience)...</code></pre></div><p>After the update, you are asked to reboot now, you should probably do so.</p>
+<h2 id="getting-the-debian-template">Getting the Debian template</h2>
+<ol>
+<li>In the left tree, select your node -&gt; <code>local</code> storage.</li>
+<li>Click the <strong>CT Templates</strong> tab</li>
+<li>Click the <strong>Templates</strong> button (top)</li>
+<li>In the search box, type &quot;debian&quot;</li>
+<li>Select <strong>debian-13-standard</strong> and click <strong>Download</strong></li>
+</ol>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-1.webp" width="1520" height="1119" loading="lazy" alt="Proxmox templates listing"><figcaption>Proxmox templates listing</figcaption></figure>
+<p>Wait for the task to finish (last line is &quot;TASK OK&quot;), then close the window:</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-2.webp" width="1520" height="1125" loading="lazy" alt="Proxmox task log showing TASK OK"><figcaption>Proxmox task log showing TASK OK</figcaption></figure>
+<h2 id="create-the-container">Create the container</h2>
+<p>From the Proxmox web GUI, click the blue Create CT button in the top-right corner. Tab by tab:
+Set the hostname to <code>docker</code>, ensure the CT ID is set to 100 and that &quot;Unprivileged container&quot; and &quot;Nesting&quot;.</p>
+<p>Then, paste your public key, located in <code>&lt;YOUR-USER-PATH&gt;/.ssh/id_ed25515.pub</code> or <code>&lt;YOUR-USER-PATH&gt;/.ssh/id_rsa.pub</code> and click Next. The public key is the whole line, including the <code>ssh-ed25519</code> or <code>ssh-rsa</code> prefix and the <code>user@host</code> at the end of the line, not just the random string inbetween.</p>
+<p class="empty">Picture left out: Create CT public key screen</p>
+<p>Now, select the Debian 13 template you just downloaded and click Next.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-create-ct-04-46.webp" width="1520" height="1136" loading="lazy" alt="Create CT template selection screen"><figcaption>Create CT template selection screen</figcaption></figure>
+<p>For the disk, enter a capacity of at least 32 GiB:</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-create-ct-04-55.webp" width="1520" height="1136" loading="lazy" alt="Create CT disk size screen"><figcaption>Create CT disk size screen</figcaption></figure>
+<p>For cores, enter 2 or 4 (depending on if you have more than 4 cores):</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-create-ct-05-23.webp" width="1520" height="1136" loading="lazy" alt="Create CT CPU cores screen"><figcaption>Create CT CPU cores screen</figcaption></figure>
+<p>In the Network tab, check DHCP for IPv4 and IPv6.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-create-ct-06-44.webp" width="1520" height="1136" loading="lazy" alt="Create CT network screen"><figcaption>Create CT network screen</figcaption></figure>
+<p>For DNS, click next.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-create-ct-07-34.webp" width="1520" height="1136" loading="lazy" alt="Create CT DNS screen"><figcaption>Create CT DNS screen</figcaption></figure>
+<p>Then, ensure &quot;Start after created&quot; is unchecked and click Finish.</p>
+<p class="empty">Picture left out: Create CT confirmation screen</p>
+<h2 id="unfuck-the-container">Unfuck the container</h2>
+<p>Now, since Docker is very peculiar with permissions, we need to edit the container privileges. For that, click on your host in the left tree and on the top bar on the right, click shell. This should enter a Terminal on the <em>host</em>. Open the container's configuration in a text editor:</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>nano /etc/pve/lxc/100.conf</code></pre></div><p>(if you need help with <code>nano</code>, see <span>How to nano</span>)</p>
+<p>Append the line:</p>
+<div class="code"><header>conf<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>lxc.apparmor.profile: unconfined</code></pre></div><p>This decreases security checks in the LXC, which can clash with Docker trying to create its own containers.</p>
+<h2 id="starting-it">Starting it</h2>
+<p>In the right tree, select the newly created LXC and click start.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-install-31-58.webp" width="1520" height="1136" loading="lazy" alt="Starting the LXC container"><figcaption>Starting the LXC container</figcaption></figure>
+<p>Now, you can continue with <a href="../../../../projects/home-server/guide/connecting-via-ssh/">02 Connecting via SSH</a>.</p>
+<h2 id="taking-it-home-do-this-at-the-end-of-the-workshop">Taking it home (do this at the end of the workshop)</h2>
+<p>Before you can take your device home, you should change the network configuration so you can just plug it in. In the Proxmox UI. Go to your node on the left, then click Network, select <code>vmbr0</code> and click Edit.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-proxmox-take-home.webp" width="1520" height="1136" loading="lazy" alt="Network configuration for taking the device home"><figcaption>Network configuration for taking the device home</figcaption></figure>
+<p>If your home router is for example 10.0.0.1 with a subnet mask of 255.255.0.0, the router's IP 10.0.0.1 for the gateway and for example 10.0.0.5/16 for the IPv4 (you can select any IP, but the CIDR is based on the subnet mask).</p>
+<p>After editing, do not click Apply Configuration, and instead shut down the machine later. We still need to edit one file. Open a shell on the host as before, then edit <code>/etc/hosts</code>:</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>nano /etc/hosts</code></pre></div><p>Edit the line containing your old IP address. In this example, change</p>
+<div class="code"><header>Text<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>192.168.1.5 &lt;NODE&gt;.hpi.uni-potsdam.de &lt;NODE&gt;</code></pre></div><p>to</p>
+<div class="code"><header>Text<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>10.0.0.5 &lt;NODE&gt;.local &lt;NODE&gt;</code></pre></div><p>Save and exit. You are now ready to shut down the device and plug it in at home. There, it should be reachable on the IP you just set.</p>
+<h2 id="notes">Notes</h2>
+<ol><li id="note-1">A DNS server is a service which translates names into IP addresses, for example hpi.de -&gt; 141.89.225.126. This means that even though the DNS server cannot read you do on a specific website or app, it can read that you are using/visiting it. However, we want to use a public DNS resolver (instead of the one provided by the local network). This is because that way you can ensure which one is used instead of relying on whatever the network administrator has configured, which is usually 8.8.8.8, Google's DNS server. <a href="#ref-1" aria-label="Back to the text">Back</a></li><li id="note-2">The realm is where the user is stored. PAM is the default user manager under most Linux systems. This means that there exists a Linux user account for every PAM account. The other realm you can select is Proxmox VE, which means that the user is only valid for Proxmox. However, the default <code>root</code> user is always a member of the PAM realm, not of Proxmox VE. <a href="#ref-2" aria-label="Back to the text">Back</a></li></ol>
+</article>
+<nav class="turn" aria-label="Chapters"><div><a class="link" href="../../../../projects/home-server/guide/choosing-an-os/">Back to Choosing an OS</a></div><div><span>Next chapter</span><div class="many"><a class="btn line" href="../../../../projects/home-server/guide/connecting-via-ssh/">Connecting via SSH</a></div></div></nav>
+</section>
+</main>
+<footer>
+ <nav aria-label="Footer"><a href="../../../../partners/">Partner with us</a><a href="../../../../join/">Join</a><a href="../../../../projects/">Guides</a><a href="https://github.com/spark-hpi">GitHub</a><a href="https://www.instagram.com/hpi.spark/">Instagram</a><a href="mailto:klub-spark-sprecher@hpi.de">E-mail</a><a href="../../../../impressum/">Impressum</a><a href="../../../../privacy/">Privacy</a></nav>
+ <div class="last"><svg class="line2" role="img" aria-label="The maker club" xmlns="http://www.w3.org/2000/svg" viewBox="13.8 -680.0 9383.3 690.0"><path d="M413.4 0H263.3V-670H413.4ZM662.1 -534.8H13.8V-670H662.1Z M1406.4 0H1256.3V-670H1406.4ZM905.7 0H755.6V-670H905.7ZM1332.7 -269.3H797.6V-404.4H1332.7Z M1675.7 0H1525.6V-670H1675.7ZM2092.8 0H1568V-135.2H2092.8ZM2077.8 -269.8H1568V-404.2H2077.8ZM2092.8 -534.8H1568V-670H2092.8Z M2544.7 0H2394.6V-670H2598.5L2754.6 -340.4L2818.2 -183.2H2828.8L2890.1 -340.4L3041.9 -670H3245.8V0H3095.7V-340.1L3101 -445.2H3090.4L3051 -340.1L2911.2 -40H2729.2L2589.4 -340.1L2550 -445.2H2539.4L2544.7 -340.1Z M3487.8 0H3319.8L3613.4 -670H3827.4L4121.7 0H3949.9L3766.4 -428.5L3724.6 -533.1H3714L3673.1 -428.5ZM3951.7 -147.5H3480V-282.7H3951.7Z M4868.5 0H4689.1L4515.6 -257.9H4303.7V-403.7H4513.6L4692.2 -670H4871.6L4638.9 -340.3ZM4346.7 0H4196.6V-670H4346.7Z M5099.7 0H4949.6V-670H5099.7ZM5516.8 0H4992V-135.2H5516.8ZM5501.8 -269.8H4992V-404.2H5501.8ZM5516.8 -534.8H4992V-670H5516.8Z M5774.7 0H5624.6V-670H5995.2Q6078.2 -670 6135.9 -646.4Q6193.6 -622.7 6223.8 -577.9Q6253.9 -533.2 6253.9 -468.6Q6253.9 -414.4 6233 -375.1Q6212.1 -335.7 6170.1 -312.5Q6128 -289.2 6064.5 -283.1V-274.8Q6110.3 -263.2 6132.3 -239.2Q6154.3 -215.1 6172.8 -180L6269.5 0H6096.4L6003.7 -173.8Q5990.3 -199.8 5975.1 -214.9Q5960 -230 5936.6 -236.4Q5913.2 -242.9 5873.5 -242.9H5774.7ZM5774.7 -534.8V-356H5993.7Q6046.9 -356 6071.8 -374.7Q6096.8 -393.4 6096.8 -445.8Q6096.8 -495.9 6071.8 -515.4Q6046.9 -534.8 5993.7 -534.8Z M6894.3 10Q6784 10 6703.4 -32.5Q6622.8 -75 6579.3 -152.5Q6535.8 -230 6535.8 -335Q6535.8 -440 6579.3 -517.5Q6622.8 -595 6703.4 -637.5Q6784 -680 6894.3 -680Q6998.9 -680 7075.5 -647.2Q7152.2 -614.4 7194.1 -553Q7236 -491.7 7236 -406V-390.7H7069V-406Q7069 -472.4 7028.6 -504.2Q6988.2 -536 6896.6 -536Q6823.5 -536 6779.3 -516.7Q6735.1 -497.5 6715.2 -453.7Q6695.2 -409.9 6695.2 -335Q6695.2 -261.1 6715.2 -216.8Q6735.1 -172.5 6779.3 -153.3Q6823.5 -134 6896.6 -134Q6988.2 -134 7028.6 -165.8Q7069 -197.6 7069 -264V-279.3H7236V-264Q7236 -179.3 7194.1 -117.5Q7152.2 -55.6 7075.5 -22.8Q6998.9 10 6894.3 10Z M7490.7 0H7340.6V-670H7490.7ZM7890.2 0H7383V-135.2H7890.2Z M8314.4 10Q8205.3 10 8132.3 -24.8Q8059.4 -59.6 8022.4 -124.6Q7985.4 -189.6 7985.4 -279.6V-670H8135.4V-291Q8135.4 -233.6 8151.8 -199.5Q8168.1 -165.4 8207.3 -150.5Q8246.6 -135.5 8314.4 -135.5Q8383 -135.5 8421.8 -150.5Q8460.7 -165.4 8477 -199.5Q8493.4 -233.6 8493.4 -291V-670H8643.4V-279.6Q8643.4 -189.6 8606.4 -124.6Q8569.4 -59.6 8496.6 -24.8Q8423.7 10 8314.4 10Z M9176.9 0H8756.2V-670H9158.2Q9227.1 -670 9274 -651.3Q9321 -632.5 9345.2 -596.2Q9369.4 -559.8 9369.4 -506.8Q9369.4 -445 9333.4 -403.4Q9297.3 -361.9 9212.5 -355.5V-347Q9306.1 -340.1 9351.6 -297Q9397.1 -253.8 9397.1 -185.5Q9397.1 -129 9373.1 -87.2Q9349.2 -45.3 9300.5 -22.6Q9251.8 0 9176.9 0ZM8905.5 -279.8V-135.2H9158.6Q9204.9 -135.2 9225.2 -151.6Q9245.5 -168.1 9245.5 -208.3Q9245.5 -248.1 9225.3 -263.9Q9205.2 -279.8 9158.6 -279.8ZM8905.5 -534.8V-403.5H9140.6Q9182.6 -403.5 9201 -419Q9219.4 -434.5 9219.4 -468.8Q9219.4 -503.3 9200.1 -519.1Q9180.9 -534.8 9139.2 -534.8Z"/></svg></div>
+</footer>
+<script src="../../../../params.js"></script>
+<script src="../../../../mobile.js"></script>
+<script src="../../../../dither.js"></script>
+<script src="../../../../button.js"></script>
+<script src="../../../../ground.js"></script>
+<script src="../../../../foot.js"></script>
+<script src="../../../../menu.js"></script>
+<script src="../../../../nav.js"></script>
+<script src="../../../../pages/pages.js"></script>
+</body>
+</html>
