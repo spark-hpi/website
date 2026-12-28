@@ -5,9 +5,11 @@
    Motion has one source (Vadim, 28.12., #193): where the robot is (pos) and how far its belts have run (pos + slip). Wheels and links are
    drawn from that one belt distance. slip only grows while they stand head to head and the hand is on the card: driving in, backing off
    and being shoved, the links on the floor stand still.
+   In a list of projects (a link instead of an article) they only drive together and push a little: no smoke, no rubber, no bang (Vadim, comment 265).
    The smoke comes from a seeded dice and B.burn steps in 1/60 s, so a second t looks the same every time (B.burn, tools/film.py). */
 (() => {
- const B = builds.find(b => b.svg.dataset.draw === 'arena'), svg = B.svg, card = svg.closest('article'), all = [...svg.querySelectorAll('g')], ring = all.slice(0, 1), robots = all.slice(1),
+ const B = (window.builds || []).find(b => b.svg.dataset.draw === 'arena'); if (!B) return;
+ const svg = B.svg, gentle = !svg.closest('article'), card = svg.closest('article, a'), all = [...svg.querySelectorAll('g')], ring = all.slice(0, 1), robots = all.slice(1),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('t');
  // mm of the ring (scenes_model.py): Z0 floor under the tracks, S robot scale, FACE = +1 for robot a (looks along +Y), -1 for b
  const C = .866, Z0 = 134, S = 2.3, FACE = [1, -1], MEET = 92, FLASH = .05, OUT = 2.4, clamp = v => Math.max(0, Math.min(1, v)), soft = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); };
@@ -20,7 +22,7 @@
  // half a pitch per frame seems to run backwards (281 mm/s here), so the motors stay well below: full burnout is .3 pitch per frame, shoving included .37
  const DRIVE = 220, BACK = 220, SPIN0 = 170, SPIN1 = .3 * PITCH * S * 60;
  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
- const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); cv.className = 'smoke'; cv.setAttribute('aria-hidden', 'true'); svg.after(cv);
+ const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); cv.className = 'smoke'; cv.setAttribute('aria-hidden', 'true'); if (!gentle) svg.after(cv);
  const ns = (tag, cls) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); e.setAttribute('class', cls); return e; };
  const marks = ns('path', 'rubber'), wheels = robots.map(g => [g.appendChild(ns('path', 'o wheel')), g.appendChild(ns('path', 'l wheel'))]), belts = robots.map(g => g.appendChild(ns('path', 'belt'))); svg.insertBefore(marks, robots[0]);
  let st, seed, base, ringAt, shards = null, fdt = 1 / 60;
@@ -45,7 +47,7 @@
    for (let n = 0; n < 150; n++) { const a = rnd() * 6.283, v = 500 + 2300 * rnd(); st.bits.push({x: (rnd() - .5) * 90, y: y + (rnd() - .5) * 120, z: Z0 + 50, vx: Math.cos(a) * v * .8, vy: Math.sin(a) * v * .8, vz: 200 + 1100 * rnd(), age: 0, life: .5 + .9 * rnd(), size: 1 + (rnd() < .4) + (rnd() < .12), tone: n % 3}); } }); };
  const step = dt => { const q = st, boom = q.boom >= 0, on = q.hold && !boom && !q.spent, to = (v, goal, up, down) => v + (goal - v) * (1 - Math.exp(-dt / (goal > v ? up : down)));
   q.t += dt;
-  if (on) q.h = Math.min(1, q.h + dt / V.boom); else q.h = Math.max(0, q.h - (q.h / .8 + .03) * dt);        // short attack, soft release
+  if (gentle) q.h = 0; else if (on) q.h = Math.min(1, q.h + dt / V.boom); else q.h = Math.max(0, q.h - (q.h / .8 + .03) * dt);        // short attack, soft release
   q.e = to(q.e, on ? .4 + .6 * q.h : 0, .07, .3);
   if (!boom && !q.gone) { const k = Math.min(1, 1 / (60 * fdt));                                             // a slow screen gets slower belts
    if (q.s < MEET) {                                                                                        // room in front: they roll, no slip
@@ -57,7 +59,7 @@
    // the shove: whoever grips more just now moves the other back. They shake visibly from the moment they touch, a little more towards the end (Vadim, comment 243)
    q.c = q.s < MEET ? 0 : clamp(q.w / SPIN0) * (1.6 + .6 * q.h) * (.6 * Math.sin(q.k * 38) + .4 * Math.sin(q.k * 57)); q.k += dt; }
   q.m = boom || q.gone ? 1 : on ? Math.min(1, q.m + q.w / SPIN0 * dt * 1.5) : Math.max(0, q.m - dt / 3.5);
-  if (q.gone) ; else if (q.boom < 0) { emit(dt); if (q.h >= 1) explode(); } else if ((q.boom += dt) >= OUT && (q.out || q.boom > 12)) { q.boom = -1; q.spent = q.gone = true; }
+  if (gentle) q.m = 0; else if (q.gone) ; else if (q.boom < 0) { emit(dt); if (q.h >= 1) explode(); } else if ((q.boom += dt) >= OUT && (q.out || q.boom > 12)) { q.boom = -1; q.spent = q.gone = true; }
   q.puffs = q.puffs.filter(p => (p.age += dt * p.fast) < p.life); q.bits = q.bits.filter(p => (p.age += dt) < p.life); };
  // ---- where the canvas lies over the drawing; cells of the smoke = its pixels
  let G = null;
@@ -69,10 +71,12 @@
   G = {k, W, H, px, u, L, T, x: vb.x - L * px * u, y: vb.y - T * px * u, c: px * u, img: ctx.createImageData(W, H)};
   // silhouettes of the robots in cells, so that they hide the smoke behind them
   const m = document.createElement('canvas'); m.width = W; m.height = H; const k2 = m.getContext('2d', {willReadFrequently: true});
-  G.mask = robots.map(g => { k2.setTransform(1, 0, 0, 1, 0, 0); k2.clearRect(0, 0, W, H); k2.setTransform(1 / G.c, 0, 0, 1 / G.c, -G.x / G.c, -G.y / G.c); k2.fill(new Path2D(g.querySelector('.o').getAttribute('d')), 'evenodd');
+  G.mask = robots.map(g => { if (!DITHER.reads) { const p = new Path2D(g.querySelector('.o').getAttribute('d')); return Uint8Array.from({length: W * H}, (_, i) => k2.isPointInPath(p, G.x + (i % W + .5) * G.c, G.y + ((i / W | 0) + .5) * G.c, 'evenodd')); }   // scrambled pixels: the shape itself is asked
+   k2.setTransform(1, 0, 0, 1, 0, 0); k2.clearRect(0, 0, W, H); k2.setTransform(1 / G.c, 0, 0, 1 / G.c, -G.x / G.c, -G.y / G.c); k2.fill(new Path2D(g.querySelector('.o').getAttribute('d')), 'evenodd');
    const a = k2.getImageData(0, 0, W, H).data, out = new Uint8Array(W * H); for (let i = 0; i < out.length; i++) out[i] = a[i * 4 + 3] > 110; return out; }); };
  // is the point behind robot i? the way to the eye runs along (1,1,1): does it go through the robot's box
- const behind = (i, x, y, z) => { const c = FACE[i] * (-202 + pos(i)), lo = [-113, c - 100, Z0], hi = [113, c + 100, Z0 + 90], p = [x, y, z]; let a = 0, b = 1e9; for (let k = 0; k < 3; k++) { a = Math.max(a, lo[k] - p[k]); b = Math.min(b, hi[k] - p[k]); } return a > 0 && a < b; };
+ const behind = (i, x, y, z) => { const c = FACE[i] * (-202 + pos(i)); if (y < c) return true;      // a whole cloud beyond the robot's middle stays behind it, also where its rim reaches past the box (Vadim, comment 248)
+  const lo = [-113, c - 100, Z0], hi = [113, c + 100, Z0 + 90], p = [x, y, z]; let a = 0, b = 1e9; for (let k = 0; k < 3; k++) { a = Math.max(a, lo[k] - p[k]); b = Math.min(b, hi[k] - p[k]); } return a > 0 && a < b; };
  const ink = () => [['#ffffff', V.sMid, V.bg]].map(l => l.map(h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16))))[0];
  const smoke = off => { const {W, H, img, c} = G, d = img.data, tone = ink(); d.fill(0);
   const set = (j, t) => { const o = j * 4, col = tone[t]; d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = 255; };
@@ -146,6 +150,7 @@
  // ---- one picture
  const rest = () => { ring.forEach((g, i) => g.setAttribute('transform', ringAt[i])); card.style.zIndex = ''; if (st.gone) { measure(); fly(); rubber(); return ctx.clearRect(0, 0, G.W, G.H); } robots.forEach((g, i) => { g.setAttribute('transform', base[i]); g.style.display = ''; turned(i); }); shards && (shards.g.style.display = 'none'); marks.setAttribute('d', ''); said = ''; G && ctx.clearRect(0, 0, G.W, G.H); };
  const draw = () => { if (!(st.puffs.length || st.bits.length || st.boom >= 0 || !st.gone && (st.e > .002 || st.m || st.s || st.w))) return rest();
+  if (gentle) return robots.forEach((g, i) => { const [x, y] = scr(0, FACE[i] * (-80 + pos(i)), 0); g.setAttribute('transform', `translate(${x} ${y})`); turned(i); });
   measure(); card.style.zIndex = st.boom >= 0 || st.gone ? 2 : '';
   const jolt = st.boom >= 0 ? 17 * G.u * Math.exp(-st.boom / .13) : 0; ring.forEach((g, i) => g.setAttribute('transform', jolt > G.u * .2 ? `translate(${jolt * .5 * Math.sin(st.boom * 71)} ${jolt * Math.cos(st.boom * 58)}) ${ringAt[i]}` : ringAt[i]));
   // shake and squat come from the slipping tracks: none while they only roll
@@ -154,7 +159,7 @@
   const off = robots.map((g, i) => { const f = FACE[i], [x, y] = scr(0, f * (-80 + pos(i)), 0), n = (Math.sin(t * 131 + i * 2) + Math.sin(t * 83 + i)) / 2, m = (Math.sin(t * 109 + i * 4) + Math.sin(t * 167)) / 2;
    const dy = y + Math.abs(m) * a, sq = .05 * spin * st.h * (.8 + .2 * n), floor = scr(0, f * -122, Z0)[1];                                              // squats as it pushes
    g.setAttribute('transform', `translate(${x} ${dy + floor * sq}) scale(1 ${1 - sq})`); turned(i);
-   const [bx, by] = scr(0, f * -80, 0); return [Math.round((x - bx) / G.c), Math.round(dy / G.c - by / G.c)]; });
+   return [Math.round(x / G.c), Math.round(dy / G.c)]; });                                    // the mask is drawn without the robot's own place in the ring, so all of it counts
   fly(); rubber(); smoke(off); };
  // ---- hover, focus, tap
  let raf = 0, last = 0, seen = false;
@@ -170,8 +175,8 @@
  card.addEventListener('pointerdown', e => e.pointerType !== 'mouse' && hold()); for (const t of ['pointerup', 'pointercancel']) card.addEventListener(t, e => e.pointerType !== 'mouse' && release());
  // the title shows that the card leads on: the dither runs through its letters under the cursor, at the touch and when it comes into view on a phone
  const go = card.querySelector('.go'), again = () => { if (!go.classList.contains('again')) go.classList.add('again'); };
- go.addEventListener('animationend', () => go.classList.remove('again')); go.addEventListener('pointerenter', again); go.addEventListener('pointerdown', again); go.addEventListener('focus', again);
- if (matchMedia('(hover: none)').matches) new IntersectionObserver(es => es.some(e => e.isIntersecting) && setTimeout(again, 350), {rootMargin: '-15% 0px -30%'}).observe(go);
+ if (go) { go.addEventListener('animationend', () => go.classList.remove('again')); go.addEventListener('pointerenter', again); go.addEventListener('pointerdown', again); go.addEventListener('focus', again);
+ if (matchMedia('(hover: none)').matches) new IntersectionObserver(es => es.some(e => e.isIntersecting) && setTimeout(again, 350), {rootMargin: '-15% 0px -30%'}).observe(go); }
  card.addEventListener('focusin', e => e.target.matches(':focus-visible') && hold()); card.addEventListener('focusout', release);
  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (!seen && (raf || st.gone)) { cancelAnimationFrame(raf); raf = last = 0; reset(); rest(); } }).observe(svg);
  reset(); base = robots.map(g => g.getAttribute('transform')); ringAt = ring.map(g => g.getAttribute('transform') || '');

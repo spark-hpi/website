@@ -8,7 +8,7 @@
  // ground.js draws it: the light runs through the letters as you scroll to the end of the page, where it looks as it always did
  ground.add({el: cv, watch: svg, size() {
    const width = svg.clientWidth, cell = width < 420 ? 1 : width < 900 ? 2 : CELL, W = Math.floor(width / cell), k = W / vw, H = Math.round(vh * k), S = 3; if (!W) return;
-   const big = document.createElement('canvas'); big.width = W * S; big.height = H * S; const c = big.getContext('2d', {willReadFrequently: true}); c.scale(k * S, k * S); c.translate(-x, -y); c.fill(glyphs); const d = c.getImageData(0, 0, W * S, H * S).data;
+   const d = DITHER.covers(W * S, H * S, [k * S, 0, 0, k * S, -x * k * S, -y * k * S], glyphs);
    cov = new Uint8Array(W * H); top = -670 * k - y * k; base = -y * k; g.fit(W, H, cell); path.style.opacity = 0;
    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let a = 0; for (let q = 0; q < S; q++) for (let p = 0; p < S; p++) a += d[((j * S + q) * W * S + i * S + p) * 4 + 3]; cov[j * W + i] = a >= (paper ? 60 : 127) * S * S; }
   },

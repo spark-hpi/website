@@ -1,4 +1,4 @@
-/* Projects: what comes on the left, everything so far on the right (Vadim, #206), each with the drawing it has on Home */
+
 .both{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,6vw,120px);align-items:start}.both>div{display:grid;gap:clamp(20px,2vw,36px)}
 .made{list-style:none;padding:0}.made li{border-top:1px solid var(--line)}.made li:last-child{border-bottom:1px solid var(--line)}
 .made a{display:grid;grid-template-columns:clamp(150px,13.5vw,250px) minmax(0,1fr);gap:clamp(20px,2.2vw,44px);align-items:center;padding:clamp(14px,1.3vw,24px) 0}
@@ -8,5 +8,5 @@
 @media(hover:hover){.made a:hover :is(h3,.way){color:var(--blue);border-color:var(--blue)}}
 @media(max-width:1000px){.both{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.made a{grid-template-columns:clamp(104px,30vw,200px) minmax(0,1fr);gap:18px}}
-/* the picture on the tube of spark-sim (crt.js), device pixel on device pixel */
-.made a:has([data-draw=crt]){position:relative}.crt{position:absolute;pointer-events:none;image-rendering:pixelated;opacity:0;transition:opacity .4s}.crt.in{opacity:1}
+
+.made a{position:relative}.crt{position:absolute;pointer-events:none;image-rendering:pixelated;opacity:0;transition:opacity .4s}.crt.in{opacity:1}

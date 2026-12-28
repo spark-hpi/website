@@ -1,0 +1,4 @@
+Entry "server" in drawings.js, projects/server-flat.webp: drawing made from "Framework Desktop" CAD, (c) 2025 Framework Computer Inc,
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://github.com/FrameworkComputer/Framework-Desktop
+Changed: turned into an exploded line drawing with flat colours; side panels, front tiles and fan grille simplified; small parts left out.
+The credit stands in the Impressum. No endorsement by Framework.

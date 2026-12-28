@@ -53,5 +53,23 @@ window.DITHER = (() => {
    target.save(); target.setTransform(1, 0, 0, 1, 0, 0); target.drawImage(ink, 0, 0); target.restore();
   }
  }
- return {cells, layer, sprite, on, glide, way, patterns: Object.keys(TILES), eases: Object.keys(EASE)};
+ // ---- only what changed: the cells where `want` differs from `have` (what the canvas shows), equal neighbours as one rectangle
+ function patch(want, have, cols, [x0, y0, x1, y1], emit) {
+  let open = new Map();
+  for (let j = y0; j <= y1; j++) {
+   const next = new Map();
+   if (j < y1) for (let i = x0; i < x1;) { const row = j * cols, v = want[row + i]; if (v === have[row + i]) { i++; continue; } const s = i; do have[row + i++] = v; while (i < x1 && want[row + i] === v && have[row + i] !== v); const key = (s * (cols + 1) + i - s) * 8 + v; next.set(key, open.get(key) ?? j); open.delete(key); }
+   open.forEach((from, key) => { const v = key % 8, r = (key - v) / 8; emit(v, Math.floor(r / (cols + 1)), from, r % (cols + 1), j - from); }); open = next;
+  }
+ }
+ // ---- reading a shape. Firefox with resistFingerprinting (LibreWolf, Mullvad) hands out noise instead of the pixels of a canvas: then the shape itself is asked, point by point
+ const reads = (() => { const c = mk(); c.width = c.height = 8; const g = c.getContext('2d', {willReadFrequently: true}); g.fillStyle = '#285078'; g.fillRect(0, 0, 8, 8); return g.getImageData(0, 0, 8, 8).data.every((v, i) => v === [40, 80, 120, 255][i % 4]); })();
+ // the pixels of a w x h canvas with `path` filled (and stroked, line wide) under the transform t; box: where it lies, all the point by point way needs
+ function covers(w, h, t, path, line = 0, [x0, y0, bw, bh] = [0, 0, w, h]) {
+  const s = mk(); s.width = w; s.height = h; const g = s.getContext('2d', {willReadFrequently: true}); g.setTransform(...t); if (line) g.lineWidth = line;
+  if (reads) { g.fill(path); if (line) g.stroke(path); return g.getImageData(0, 0, w, h).data; }
+  const d = new Uint8ClampedArray(w * h * 4); for (let y = Math.max(0, y0); y < Math.min(h, y0 + bh); y++) for (let x = Math.max(0, x0); x < Math.min(w, x0 + bw); x++) if (g.isPointInPath(path, x + .5, y + .5) || (line && g.isPointInStroke(path, x + .5, y + .5))) d[(y * w + x) * 4 + 3] = 255;
+  return d;
+ }
+ return {cells, layer, sprite, patch, reads, covers, on, glide, way, patterns: Object.keys(TILES), eases: Object.keys(EASE)};
 })();

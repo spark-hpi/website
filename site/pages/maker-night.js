@@ -30,6 +30,7 @@
   s.cv.style.width = D.cols * c + 'px'; s.cv.style.height = D.rows * c + 'px'; if (s.kind === 'hero') { night.style.setProperty('--rows', D.rows); root.style.setProperty('--c', c + 'px'); const left = Math.floor((night.clientWidth - D.cols * c) / 2 / c / 4) * c * 4; s.cv.style.left = left + 'px'; wall(Math.ceil(night.clientWidth / c / 4) * 4, D.rows, c); }
   if (name === s.name) return; s.name = name; s.cv.width = D.cols; s.cv.height = D.rows; s.D = null;
   const [top, under, time, zumos] = await Promise.all(['', '_under', '_time', '_zumos'].map(k => load(base + name + k + '.png'))); if (s.name !== name) return;
+  if (!ground.sees) { s.cv.getContext('2d').drawImage(top, 0, 0); return; }          // scrambled pixels: no way to tell when a pixel shows, so the finished drawing stands there
   const read = i => { const o = document.createElement('canvas'); o.width = D.cols; o.height = D.rows; const x = o.getContext('2d', {willReadFrequently: true}); x.drawImage(i, 0, 0); return x.getImageData(0, 0, D.cols, D.rows).data; };
   const codes = read(time), n = D.cols * D.rows, x = s.cv.getContext('2d'); Object.assign(s, {x, top: new Uint32Array(read(top).buffer), under: new Uint32Array(read(under).buffer), a: Uint8Array.from({length: n}, (_, i) => codes[i * 4]), b: Uint8Array.from({length: n}, (_, i) => codes[i * 4 + 1]), zumos, im: x.createImageData(D.cols, D.rows), D});
   s.out = new Uint32Array(s.im.data.buffer); frame(s); if (s.want) go(s);
@@ -37,7 +38,7 @@
  function frame(s) { const {D, x, top, under, a, b, out} = s, f = Math.min(D.end, s.f); for (let i = 0; i < out.length; i++) out[i] = f >= a[i] ? top[i] : f >= b[i] && b[i] ? under[i] : 0; x.putImageData(s.im, 0, 0);
   if (f >= 1) D.zumos.filter(z => f < z.arrive).map(z => z.frames[f - 1]).sort((p, q) => p[2] - q[2]).forEach(([n, X, Y]) => { const [sx, sy, w, h] = D.atlas[n]; x.drawImage(s.zumos, sx, sy, w, h, X, Y, w, h); }); }
  function go(s) { s.want = true; if (!s.D || s.run || s.f >= s.D.end) return; let t0 = 0; const step = t => { t0 ||= t; s.f = Math.max(1, 1 + Math.floor((t - t0) / 1000 * s.D.fps)); frame(s); s.run = s.f < s.D.end ? requestAnimationFrame(step) : 0; }; s.run = requestAnimationFrame(step); }
- const all = () => stages.forEach(lay); all(); let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; all(); } });
+ const all = () => stages.forEach(s => lay(s).catch(() => {})); all(); let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; all(); } });
  if (!still) for (const s of stages) new IntersectionObserver((es, ob) => es.some(e => e.isIntersecting) && (ob.disconnect(), go(s)), {threshold: s.kind === 'row' ? .45 : 0}).observe(s.cv);
 
  if (!still) document.querySelectorAll('.shot, .dots').forEach(el => {

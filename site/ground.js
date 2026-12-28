@@ -53,5 +53,7 @@ window.ground = (() => {
     });
    }});
  }
- return {add, grid, ink, past, way, at, paint() { for (const p of all) { p.size(); p.draw(p.el.getBoundingClientRect()); } }};
+ // do the pixels of a canvas come back about right? Some browsers scramble them against tracking; a difference nobody sees does no harm here (exactly right: DITHER.reads)
+ const sees = (() => { const c = document.createElement('canvas'); c.width = c.height = 8; const x = c.getContext('2d', {willReadFrequently: true}); x.fillStyle = '#285078'; x.fillRect(0, 0, 8, 8); return x.getImageData(0, 0, 8, 8).data.every((v, i) => Math.abs(v - [40, 80, 120, 255][i % 4]) < 5); })();
+ return {add, sees, grid, ink, past, way, at, paint() { for (const p of all) { p.size(); p.draw(p.el.getBoundingClientRect()); } }};
 })();

@@ -1,9 +1,8 @@
-/* Maker Night 2026, in the design of the event (photo wall, screens, shirts): paper white on top, eight team colours only in Zumos and trails,
-   night below. One cell = --c px, set by maker-night.js; every drawn thing is scaled in whole numbers. Blue of the Spark pages does not appear here. */
+
 @font-face{font-family:"Departure Mono";src:url(../assets/mn/DepartureMono.woff2) format("woff2");font-display:block}
-html:has(.mn26){--bg:#000;--blue:#fff;--pale:#fff;--text:#b4b4b4;--rule:#3a3a3a;--line:#3a3a3a;--c:2px;background:#000}
-@media(min-width:1080px){html:has(.mn26){--c:3px}}@media(min-width:1440px){html:has(.mn26){--c:4px}}
-.mn26 main{padding-top:0;overflow:clip}
+html.is-mn26{color-scheme:only light;--bg:#000;--blue:#fff;--pale:#fff;--text:#b4b4b4;--rule:#3a3a3a;--line:#3a3a3a;--c:2px;background:#000}
+@media(min-width:1080px){html.is-mn26{--c:3px}}@media(min-width:1440px){html.is-mn26{--c:4px}}
+.mn26 main{padding-top:0;overflow:hidden;overflow:clip}
 .mn26 .mark svg{fill:#000}.mn26 .sheet .mark svg{fill:#fff}.mn26 .site :focus-visible{outline-color:#000}
 .mn26 .site nav a,.mn26 .site .menu{border-color:#000}.mn26 .site nav a[aria-current]{background:#fff;color:#000}@media(hover:hover){.mn26 .site:not(.waves) :is(nav a,.menu,.btn):hover{background:#fff;border-color:#000;color:#000}.mn26 .site:not(.waves) .btn:hover{background:#000;color:#fff}}
 .mn26 footer canvas{filter:grayscale(1)}
@@ -13,14 +12,14 @@ html:has(.mn26){--bg:#000;--blue:#fff;--pale:#fff;--text:#b4b4b4;--rule:#3a3a3a;
 .night{position:relative;height:calc(var(--rows,548)*var(--c));isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:start;background:#fff}
 .night canvas{position:absolute;z-index:-1;left:0;top:0}
 .night h1{padding-top:calc(44*var(--c));line-height:0}.night h1 img{width:calc(178*var(--c));height:auto}
-/* the words stand where the drawing leaves room: beside the red trail on a phone, between the orange and the cyan one on wide pages */
+
 .plate{justify-self:start;margin:calc(10*var(--c)) 0 0 calc(50vw - 40*var(--c));color:#000;display:grid;gap:16px;justify-items:start;width:min(260px,calc(50vw + 40*var(--c) - var(--gut)))}.plate p{font-size:19px;line-height:1.36}
 .mn26 .plate .btn{background:#000;border-color:#000;color:#fff}@media(hover:hover){.mn26 .plate .btn:hover{background:#fff;color:#000}}.night :focus-visible{outline-color:#000}
 @media(min-width:700px){.night h1 img{width:calc(322*var(--c))}}
 @media(min-width:1080px){.night h1{padding-top:calc(25*var(--c))}.plate{justify-self:center;width:calc(80*var(--c));min-width:232px;margin:calc(8*var(--c)) 0 0 calc(-7*var(--c));justify-items:center;text-align:center;gap:calc(4*var(--c))}.plate p{font-size:clamp(17px,calc(4.8*var(--c)),24px);line-height:1.3;text-wrap:balance}}
 
 .eight{position:relative;display:grid;justify-items:center;padding-bottom:clamp(56px,6vw,120px)}.eight canvas{display:block;margin-top:calc(-34*var(--c))}
-.eight ul{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:36px 24px;width:var(--wide);margin-top:clamp(36px,4vw,72px)}
+.eight ul{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:36px 24px;width:calc(100% - 2*var(--gut));margin-top:clamp(36px,4vw,72px)}
 .eight li{display:grid;gap:14px;justify-items:start;align-content:start}.eight li img{width:auto;height:calc(20*var(--c))}
 .eight li span{font:22px/1.1 "Departure Mono",monospace;text-transform:uppercase;color:#fff;max-width:11ch}
 
@@ -33,9 +32,9 @@ html:has(.mn26){--bg:#000;--blue:#fff;--pale:#fff;--text:#b4b4b4;--rule:#3a3a3a;
 .wall.a .shot:first-child{grid-column:1/9;grid-row:1/3;aspect-ratio:auto}.wall.a .shot:nth-child(4){grid-column:1/5;aspect-ratio:auto}.wall.a .shot:nth-child(5){grid-column:5/13;aspect-ratio:2}
 .wall.a .shot img,.bout .shot img{position:absolute;inset:0}
 
-/* the three challenges: one screen high, titles, sentences and photos in line across the columns; the middle one is as wide as its title */
-.bouts{display:grid;grid-template-columns:minmax(0,1fr) minmax(436px,1.06fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:16px clamp(16px,1.6vw,28px);height:clamp(640px,100svh,1100px);padding:clamp(40px,8svh,96px) var(--gut) clamp(16px,3svh,40px)}
-.bout{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-height:0}.bout p{font-size:clamp(17px,1.15vw,20px);max-width:none}.bout .dots{scroll-margin-top:clamp(40px,8svh,96px)}
+
+.bouts{display:grid;grid-template-columns:minmax(0,1fr) minmax(436px,1.06fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:16px clamp(16px,1.6vw,28px);height:clamp(640px,calc(100*var(--svh)),1100px);padding:clamp(40px,calc(8*var(--svh)),96px) var(--gut) clamp(16px,calc(3*var(--svh)),40px)}
+.bout{display:grid;grid-row:span 3;row-gap:inherit;grid-template-rows:auto auto minmax(0,1fr);grid-template-rows:subgrid;min-height:0}.bout p{font-size:clamp(17px,1.15vw,20px);max-width:none}.bout .dots{scroll-margin-top:clamp(40px,calc(8*var(--svh)),96px)}
 .bout .dots img{height:44px}.bout .wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);min-height:0}.bout .wall .shot{grid-column:auto;aspect-ratio:auto;min-height:0}.bout .wall .shot:first-child,.bout .wall .shot:nth-child(2):last-child{grid-column:1/-1}.bout[aria-labelledby=push] .wall{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 
 .thanks{padding:clamp(88px,9vw,180px) var(--gut) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,56px);justify-items:start}.thanks .shot{width:100%;aspect-ratio:2.1}
@@ -43,12 +42,12 @@ html:has(.mn26){--bg:#000;--blue:#fff;--pale:#fff;--text:#b4b4b4;--rule:#3a3a3a;
 .thanks li img{display:block;filter:brightness(0) invert(1);width:auto;height:calc(var(--h)*clamp(.8px,.076vw,1.4px))}.thanks li span{font-size:clamp(24px,2.1vw,38px);font-weight:600}
 
 @media(max-width:1079px){.leg .words{grid-template-columns:minmax(0,1fr)}.dots img{height:calc(33*var(--c)/1)}.eight ul{grid-template-columns:repeat(3,auto)}}
-/* narrow: the three stand in a row one swipes, the next one peeks in; never higher than the screen */
+
 @media(max-width:1079px){
- .bouts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,400px);grid-template-rows:auto auto auto;height:auto;padding:min(88px,9svh) var(--gut) 0;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
- .bout{scroll-snap-align:start}.bout .wall{height:clamp(200px,calc(100svh - 230px),440px)}.bout .dots img{height:33px;zoom:1;max-width:100%;width:auto;object-fit:contain;object-position:0 50%}
+ .bouts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,400px);grid-template-rows:auto auto auto;height:auto;padding:min(88px,calc(9*var(--svh))) var(--gut) 0;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+ .bout{scroll-snap-align:start}.bout .wall{height:clamp(200px,calc(calc(100*var(--svh)) - 230px),440px)}.bout .dots img{height:33px;zoom:1;max-width:100%;width:auto;object-fit:contain;object-position:0 50%}
 }
-@media(max-width:1079px) and (max-height:500px){.bout .wall{height:calc(100svh - 160px)}}
+@media(max-width:1079px) and (max-height:500px){.bout .wall{height:calc(calc(100*var(--svh)) - 160px)}}
 @media(max-width:700px){
  .film26 .shot{aspect-ratio:1.4}.eight ul{grid-template-columns:repeat(2,minmax(0,1fr))}.eight{grid-template-columns:minmax(0,1fr)}.eight canvas{margin-top:-20px}
  .dots img{height:auto;max-width:100%;zoom:1.5}.wall{gap:10px}.wall.a .shot.shot.shot{grid-column:span 6;grid-row:auto;aspect-ratio:1}.wall.a .shot.shot.shot:first-child{grid-column:1/-1;aspect-ratio:1.4}

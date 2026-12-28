@@ -12,9 +12,12 @@
    At most two flashes fall into one second; with prefers-reduced-motion nothing flashes at all. */
 (() => {
  const root = document.currentScript.src.replace(/pages\/[^/]*$/, ''), still = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('t'), all = (s, e = document) => [...e.querySelectorAll(s)];
+ const sees = window.ground?.sees;                                        // can the pixels of a canvas be read (ground.js)
  const PAPER = [222, 220, 210], BLACK = [30, 30, 33], GREY = [0, .36, .7, 1], B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16 - .5);
  const PAL = new Uint32Array(256).map((_, i) => { const m = [0, 1, 2].map(k => Math.round(BLACK[k] + (PAPER[k] - BLACK[k]) * i / 255)); return (255 << 24 | m[2] << 16 | m[1] << 8 | m[0]) >>> 0; });
  const canvas = (w, h) => Object.assign(document.createElement('canvas'), {width: w, height: h}), sleep = ms => new Promise(f => setTimeout(f, ms));
+
+ CanvasRenderingContext2D.prototype.roundRect ||= function (x, y, w, h, r) { this.moveTo(x + r, y); for (const [a, b, c, d] of [[x + w, y, x + w, y + h], [x + w, y + h, x, y + h], [x, y + h, x, y], [x, y, x + w, y]]) this.arcTo(a, b, c, d, r); this.closePath(); };      // Safari 15, Firefox 111
 
  // ---- the panel. A phase says for each pair old grey, new grey where the pixel is pulled (null: it rests)
  const neg = n => 1 - GREY[n], own = n => GREY[n], HZ = 50;
@@ -29,6 +32,7 @@
   show() { const {s, px} = this; for (let i = 0; i < s.length; i++) px[i] = PAL[s[i] * 255 + .5 | 0]; this.x.putImageData(this.im, 0, 0); }
   // the next picture (greys 0..3). mode 'auto': the firmware's rule, 'now': it stands there at once, for opening a page (Vadim, 28.12.: refreshing then distracts)
   set(next, mode = 'auto') {
+   if (next instanceof Sheet) { next.plain(this.x); this.done?.(); return mode; }
    if (mode === 'auto') mode = this.count % 8 ? 'partial' : 'full'; if (mode !== 'live') this.count = mode === 'full' ? 1 : this.count + 1;
    if (still || mode === 'now') { this.count = 1; this.now.set(next); this.old.set(next); for (let i = 0; i < next.length; i++) this.s[i] = GREY[next[i]]; this.show(); this.plan = null; this.done?.(); return mode; }
    const was = this.mode; if (mode !== 'live' || was !== 'live' || !this.plan) this.old.set(this.now); this.now.set(next); this.mode = mode; if (mode !== 'live' || was !== 'live') this.cap.fill(1);
@@ -36,19 +40,22 @@
   tick(t) {
    this.last ||= t - 20; let n = Math.min(6, Math.floor((t - this.last) * HZ / 1000)); if (n) { this.last += n * 1000 / HZ; if (t - this.last > 60) this.last = t; }
    const {s, cap, old, now} = this, drawn = n > 0;
-   while (n-- > 0 && this.plan) { let f = this.frame, p = 0; while (p < this.plan.length && f >= this.plan[p][0]) f -= this.plan[p++][0]; if (p === this.plan.length) { this.old.set(this.now); this.plan = null; this.done?.(); break; }
-    const tab = this.plan[p][1], ghost = this.mode !== 'full' && !this.clean, live = this.mode === 'live'; for (let i = 0; i < s.length; i++) { let g = tab[old[i] << 2 | now[i]]; if (g < 0) continue; if (ghost) { if (cap[i] === 1 && (live ? s[i] < .4 : old[i] < 2)) cap[i] = live || this.mode === 'fast' ? .965 : .93; if (g > cap[i]) g = cap[i]; } s[i] += (g - s[i]) * .36; } this.frame++; }
+   // steps that fall into one phase are taken in one pass over the pixels: a slow frame would otherwise go through them up to six times and get slower still
+   while (n > 0 && this.plan) { let f = this.frame, p = 0; while (p < this.plan.length && f >= this.plan[p][0]) f -= this.plan[p++][0]; if (p === this.plan.length) { this.old.set(this.now); this.plan = null; this.done?.(); break; }
+    const k = Math.min(n, this.plan[p][0] - f), pull = 1 - .64 ** k, tab = this.plan[p][1]; n -= k; const ghost = this.mode !== 'full' && !this.clean, live = this.mode === 'live'; for (let i = 0; i < s.length; i++) { let g = tab[old[i] << 2 | now[i]]; if (g < 0) continue; if (ghost) { if (cap[i] === 1 && (live ? s[i] < .4 : old[i] < 2)) cap[i] = live || this.mode === 'fast' ? .965 : .93; if (g > cap[i]) g = cap[i]; } s[i] += (g - s[i]) * pull; } this.frame += k; }
    if (drawn) this.show(); this.raf = this.plan ? requestAnimationFrame(t => this.tick(t)) : 0; }
  }
  // ---- a picture for the panel: tones are dithered to the four greys, whatever lies in the ink layer (text, lines) is a clean pixel
  class Sheet {
   constructor(w, h) { this.w = w; this.h = h; this.tone = canvas(w, h).getContext('2d', {willReadFrequently: true}); this.ink = canvas(w, h).getContext('2d', {willReadFrequently: true}); }
   clear() { for (const c of [this.tone, this.ink]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, this.w, this.h); } this.tone.fillStyle = '#fff'; this.tone.fillRect(0, 0, this.w, this.h); return this; }
-  levels(cut = 110) { const {w, h} = this, a = this.tone.getImageData(0, 0, w, h).data, b = this.ink.getImageData(0, 0, w, h).data, out = new Uint8Array(w * h);
+  // a browser that scrambles the pixels of a canvas gets the picture smooth instead of dithered, in the same paper and ink, and it changes at once
+  plain(x) { const fill = (how, c) => { x.globalCompositeOperation = how; x.fillStyle = c; x.fillRect(0, 0, this.w, this.h); }, d = PAPER.map((v, k) => v - BLACK[k]); x.globalCompositeOperation = 'copy'; x.drawImage(this.tone.canvas, 0, 0); x.globalCompositeOperation = 'source-over'; x.drawImage(this.ink.canvas, 0, 0); fill('saturation', '#808080'); fill('multiply', `rgb(${d})`); fill('lighter', `rgb(${BLACK})`); x.globalCompositeOperation = 'source-over'; }
+  levels(cut = 110) { if (!sees) return this; const {w, h} = this, a = this.tone.getImageData(0, 0, w, h).data, b = this.ink.getImageData(0, 0, w, h).data, out = new Uint8Array(w * h);
    for (let i = 0, k = 0; i < out.length; i++, k += 4) { if (b[k + 3] > cut) out[i] = Math.round(b[k] / 85); else { const l = (a[k] * .3 + a[k + 1] * .59 + a[k + 2] * .11) / 85, d = B4[(i / w & 3) * 4 + (i % w & 3)]; out[i] = Math.max(0, Math.min(3, Math.round(l + (l < .02 || l > 2.98 ? 0 : d * .98)))); } } return out; }
  }
  const picture = src => { const im = new Image(); im.src = src; return im.decode().then(() => im); }, cover = (c, im, w, h) => { const f = Math.max(w / im.naturalWidth, h / im.naturalHeight), W = im.naturalWidth * f, H = im.naturalHeight * f; c.imageSmoothingQuality = 'high'; c.drawImage(im, (w - W) / 2, (h - H) / 2, W, H); };
- const fonts = Promise.all(['bold 21px TRMNL21', '21px TRMNL21', 'bold 16px TRMNL16', '16px TRMNL16'].map(f => document.fonts.load(f)));
+ const fonts = soon(Promise.all(['bold 21px TRMNL21', '21px TRMNL21', 'bold 16px TRMNL16', '16px TRMNL16'].map(f => document.fonts.load(f))));
 
  // ---- screens for the panel, 800 x 480
  const say = (c, t, x, y, font, k = 1, align = 'left', col = '#000') => { c.font = font.replace(/(\d+)px/, (_, n) => n * k + 'px'); c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillStyle = col; c.fillText(t, Math.round(x), Math.round(y)); return c.measureText(t).width; };
@@ -96,8 +103,8 @@
   const view = st.querySelector('.view'), svg = view.querySelector('[data-draw]'), B = builds.find(b => b.svg === svg), cv = canvas(2, 2); cv.className = 'epd'; cv.setAttribute('aria-hidden', 'true'); view.prepend(cv);
   const ink = new Ink(cv, 2, 2), to = B.to, paths = new Map(), P2 = d => paths.get(d) || (paths.set(d, new Path2D(d)), paths.get(d)); let sheet, atlas = null, inner = null, px = 2, seen = false, began = false, was = {}, later = null;
   B.to = y => { if (began) to(y); else later = y; };                      // it opens only when the first picture stands
-  picture(root + DRAWINGS[svg.dataset.draw].src.replace('.webp', '-flat.webp')).then(im => { atlas = im; });
-  picture(root + 'assets/trmnl/hpi-small.png').then(im => { inner = im; });
+  picture(root + DRAWINGS[svg.dataset.draw].src.replace('.webp', '-flat.webp')).then(im => { atlas = im; }, () => {});
+  picture(root + 'assets/trmnl/hpi-small.png').then(im => { inner = im; }, () => {});
   const chosen = () => all('.parts li[data-part]', st).find(li => li.classList.contains('on'))?.dataset.part || '';
   const draw = () => {
    const x = B.x, on = chosen(), {tone, ink: pen} = sheet.clear(), tint = Math.max(0, Math.min(1, (x - .12) / .7)), w = sheet.w, h = sheet.h;
@@ -111,10 +118,10 @@
      if (p.k === 'epd' && inner) { const [a, b, c] = [[-89.66, -48.67], [91.99, -69.49], [-89.66, 70.52]]; tone.save(); tone.globalAlpha = tint; tone.imageSmoothingEnabled = false; tone.transform((b[0] - a[0]) / 32, (b[1] - a[1]) / 32, (c[0] - a[0]) / 19.2, (c[1] - a[1]) / 19.2, a[0] * 10, a[1] * 10); tone.drawImage(inner, 0, 0, 320, 192); tone.restore(); tone.imageSmoothingEnabled = true; } }
     pen.lineJoin = pen.lineCap = 'round'; pen.strokeStyle = !on || me ? '#000' : '#555'; pen.lineWidth = .95 * 10 / S; pen.stroke(l); pen.lineWidth = (me ? 2.6 : 1.5) * 10 / S; pen.stroke(o);
    }); return sheet.levels(120); };
-  const fit = () => { const w = view.clientWidth, h = view.clientHeight; px = w > 1000 ? 2 : 1; const W = Math.ceil(w / px), H = Math.ceil(h / px); if (sheet && W === sheet.w && H === sheet.h) return; sheet = new Sheet(W, H); ink.size(W, H); cv.style.width = W * px + 'px'; cv.style.height = H * px + 'px'; if (began) ink.set(draw(), 'live'); };
+  const fit = () => { const w = view.clientWidth, h = view.clientHeight; px = w > 1000 ? 2 : 1; const W = Math.max(1, Math.ceil(w / px)), H = Math.max(1, Math.ceil(h / px)); if (sheet && W === sheet.w && H === sheet.h) return; sheet = new Sheet(W, H); ink.size(W, H); cv.style.width = W * px + 'px'; cv.style.height = H * px + 'px'; if (began) ink.set(draw(), 'live'); };
   fit(); new ResizeObserver(fit).observe(view);
-  const look = () => { if (!seen) return; requestAnimationFrame(look); if (!began || !sheet) return; const x = Math.round(B.x * 500), on = chosen(), im = !!atlas + !!inner; if (x === was.x && on === was.on && im === was.im) return;
-   if (x !== was.x || im !== was.im) { ink.set(draw(), 'live'); } else ink.set(draw()); was = {x, on, im}; };
+  let drawn = 0; const look = t => { if (!seen) return; requestAnimationFrame(look); if (!began || !sheet || t - drawn < 30) return; const x = Math.round(B.x * 500), on = chosen(), im = !!atlas + !!inner; if (x === was.x && on === was.on && im === was.im) return;
+   drawn = t; if (x !== was.x || im !== was.im) { ink.set(draw(), 'live'); } else ink.set(draw()); was = {x, on, im}; };
   new IntersectionObserver(([e]) => { const s = e.isIntersecting; if (s && !seen) { seen = true; requestAnimationFrame(look); } seen = s; }).observe(view);
   new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect(); ink.done = () => { ink.done = null; began = true; was = {x: Math.round(B.x * 500), on: chosen(), im: !!atlas + !!inner}; if (later !== null) to(later); }; ink.set(draw(), 'now'); }, {threshold: .35}).observe(view);
  }
@@ -122,7 +129,8 @@
  const GREYS = new Set(['campus']);
  for (const p of all('[data-panel]')) {
   const cv = p.querySelector('canvas'), ink = new Ink(cv, 800, 480), sheet = new Sheet(800, 480), pick = all('[data-screen]', p); ink.clean = true; let turn = 0;
-  const show = async (b, mode) => { const me = ++turn; pick.forEach(e => e.setAttribute('aria-pressed', e === b)); await fonts; sheet.clear(); const text = await SCREENS[b.dataset.screen](sheet); if (me !== turn) return; const next = sheet.levels();
+  const show = async (b, mode) => { const me = ++turn; pick.forEach(e => e.setAttribute('aria-pressed', e === b)); await fonts; sheet.clear(); let text; try { text = await SCREENS[b.dataset.screen](sheet); } catch { text = b.querySelector('strong').textContent; say(sheet.clear().ink, text, 400, 250, T21, 2, 'center'); }      // its data did not come: at least the name
+   if (me !== turn) return; const next = sheet.levels();
    // four greys need the long waveform, black and white gets by with the fast one
    mode ||= GREYS.has(b.dataset.screen) ? 'full' : 'fast'; ink.set(next, mode); cv.setAttribute('aria-label', text); };
   pick.forEach(b => b.addEventListener('click', () => { show(b);
@@ -134,7 +142,7 @@
  // ---- photos of the event: ink builds them up on paper in four greys, row after row, then the ink gives way to the photo itself, 0.65 s in all. It starts when a
  // good part of the photo is in view, so that one sees it (Vadim, 28.12.: "i dont see the dithering"); a smaller part starts too once the page stands still, so
  // no empty paper stays. Time comes from the frames only, never from performance.now(): the two need not agree (comment mode of the review), and the ink stayed
- if (!still) { const soon = new IntersectionObserver(es => es.forEach(({isIntersecting, target}) => { if (isIntersecting) { soon.unobserve(target); target.querySelector('img').loading = 'eager'; } }), {rootMargin: '130% 0px'});   // the files come a screen ahead
+ if (!still && sees) { const soon = new IntersectionObserver(es => es.forEach(({isIntersecting, target}) => { if (isIntersecting) { soon.unobserve(target); target.querySelector('img').loading = 'eager'; } }), {rootMargin: '130% 0px'});   // the files come a screen ahead
   const waiting = new Map(), clamp = v => Math.max(0, Math.min(1, v)); let idle = 0;
   const rest = () => { clearTimeout(idle); idle = setTimeout(() => waiting.forEach((start, el) => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) start(); }), 600); };
   addEventListener('scroll', rest, {passive: true});

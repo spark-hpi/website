@@ -1,37 +1,36 @@
-/* Paper and ink: the TRMNL project page and the hackathon. Same layout as the other pages, but only what the panel can show: paper, two greys, ink, dither.
-   Pixel type of the TRMNL framework (OFL, assets/trmnl/OFL.txt) for everything short, always in whole multiples of its grid; long text stays in Google Sans Flex. */
+
 @font-face{font-family:TRMNL21;src:url(../assets/trmnl/TRMNL21-Bold.woff2);font-weight:700}@font-face{font-family:TRMNL21;src:url(../assets/trmnl/TRMNL21-Regular.woff2);font-weight:400}
 @font-face{font-family:TRMNL16;src:url(../assets/trmnl/TRMNL16-Bold.woff2);font-weight:700}@font-face{font-family:TRMNL16;src:url(../assets/trmnl/TRMNL16-Regular.woff2);font-weight:400}
-:root:has(.eink){--bg:#dedcd2;--ink:#1e1e21;--blue:var(--ink);--pale:var(--ink);--white:var(--ink);--text:#403f40;--rule:#a5a49d;--line:#8d8c86;--warm:#a83200;--soft:#cfcdc3;color-scheme:light;
- /* Bayer tiles, 2 px a cell: a quarter and a half of the pixels set */
+:root.is-eink{--bg:#dedcd2;--ink:#1e1e21;--blue:var(--ink);--pale:var(--ink);--white:var(--ink);--text:#403f40;--rule:#a5a49d;--line:#8d8c86;--warm:#a83200;--soft:#cfcdc3;color-scheme:only light;
+ 
  --d25:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges' fill='%231e1e21'%3E%3Cpath d='M0 0h2v2H0zM4 0h2v2H4zM0 4h2v2H0zM4 4h2v2H4z'/%3E%3C/svg%3E");
  --d50:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges' fill='%231e1e21'%3E%3Cpath d='M0 0h2v2H0zM2 2h2v2H2z'/%3E%3C/svg%3E")}
 .eink{accent-color:var(--ink)}.eink ::selection{background:var(--ink);color:var(--bg)}
 
-/* type */
-/* the title keeps the font of the site (Vadim), everything else is set in the pixel font of the panel */
+
+
 .eink :is(h2,h3,.site nav a,.btn,.menu,.tags button,.toc strong,.toc strong,footer nav a,.link,.back){font-family:TRMNL21,monospace;font-weight:700;letter-spacing:0;-webkit-font-smoothing:none;font-smooth:never}
 .eink :is(.sec,.guide,.panel) h2{font-size:42px;line-height:1.1}.eink h3{font-size:21px;line-height:1.25}
 .eink .prose h2{font-size:42px;line-height:1.1}.eink .prose h3{font-size:21px}
 .eink :is(.site nav a,.site .btn,.site .menu,.btn,.tags button,.link,.back,footer nav a,.toc strong){font-size:21px}.eink .sheet nav a{font-size:42px}
 .eink .btn.line,.eink .btn{border-color:var(--ink)}
 
-/* the main button keeps its circuit (button.js), in ink */
+
 .eink .btn.fill{color:var(--bg);background:var(--ink)}.eink .btn.fill canvas{filter:grayscale(1) invert(1) contrast(1.5)}
 .eink .last canvas{filter:invert(1) grayscale(1)}
 
-/* exploded view on the panel (trmnl.js draws .epd, the SVG underneath still answers to the hand) */
-.eink .stage{border:0}.eink .grid,.eink .view{background:none}.eink .light{display:none}.epd{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}.eink .view [data-draw]{opacity:0}
+
+.eink .stage{border:0}.eink .grid,.eink .view{background:none}.eink .light{display:none}.epd{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}.eink .epd~[data-draw]{opacity:0}
 .eink .tags button,.eink .leads{opacity:clamp(0,(var(--t,0) - .9)*100,1)}.eink .tags button{border-width:2px}.eink .leads{stroke:var(--ink);stroke-width:2}.eink .leads rect{fill:var(--ink)}@media(hover:hover){.eink .tags button:is(:hover,.near){background:var(--ink);color:var(--bg)}}.eink .leads .on{stroke:var(--ink)}
 
 .eink .tags .quiet{color:#5f5e5a;font:400 16px/1 TRMNL16,monospace;-webkit-font-smoothing:none}.eink .leads .quiet{stroke:#6b6a66}
 .eink .parts p{font-size:clamp(16px,1.1vw,19px)}.eink .parts .from{font-size:14px}
 
-/* two links under the title stay on one line of a phone, and the title leaves the cards their room on a phone lying down */
+
 @media(max-width:400px){.eink .stage>.name .link{font:700 16px/1 TRMNL16,monospace}.eink .stage>.name .row{gap:10px 20px}}
 @media(max-width:1000px) and (max-height:500px) and (orientation:landscape){.eink .stage h1.clash{font-size:34px}.eink .stage>.name .link{font:700 16px/1 TRMNL16,monospace}.eink .stage>.name{gap:4px}}
 
-/* the panel in its case, with the playlist beside it */
+
 .panel{grid-template-columns:auto minmax(300px,1fr);align-items:center;gap:36px clamp(32px,5vw,96px)}
 .case{position:relative;padding:22px 22px 60px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);max-width:100%;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px var(--rule)}
 .case canvas{display:block;width:800px;max-width:100%;height:auto;aspect-ratio:5/3;image-rendering:pixelated;outline:2px solid var(--ink)}
@@ -42,7 +41,7 @@
 @media(hover:hover){.playlist button:hover{background:var(--d25) var(--soft)}.playlist button:hover>*{background:var(--bg);justify-self:start;padding:0 4px;margin-left:-4px}}.playlist button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.playlist button[aria-pressed=true]>*{background:none;padding:0;margin:0}
 .credit{font-size:15.5px}.credit a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 
-/* guide on paper */
+
 .eink .toc ol{border-left:2px solid var(--rule)}.eink .toc a[aria-current]{background:var(--ink);color:var(--bg);margin-left:0}
 .eink .prose{color:#29292c}.eink .prose code{background:var(--soft);color:var(--ink)}.eink .code{background:#e8e6dd;border:2px solid var(--ink)}.eink .code pre code{color:var(--ink);background:none}.eink .code header{border-bottom:2px solid var(--ink);color:var(--ink)}.eink .code header button{color:var(--ink)}@media(hover:hover){.eink .code header button:hover{background:var(--ink);color:var(--bg)}}
 .eink .code :is(.k,.n){color:var(--ink);font-weight:700}.eink .code :is(.s,.t){color:#4a4a48}.eink .code .c{color:#5f5e5a;font-style:italic}
@@ -50,7 +49,7 @@
 .eink .prose figure img{outline:2px solid var(--ink)}.eink .prose :is(th,td){border-color:var(--rule)}
 .eink .guide+.guide{margin-top:clamp(48px,5vw,96px);border-top:2px solid var(--ink);padding-top:clamp(48px,5vw,96px)}
 
-/* photos of the event */
+
 .eph{position:relative;display:block;overflow:hidden;background:var(--bg)}.eph img{display:block;width:100%;height:100%;object-fit:cover}.eph canvas{position:absolute;left:0;top:0;image-rendering:pixelated}.eph .cover{width:100%;height:100%;background:var(--bg)}
 .pics.small>*{grid-column:span 3;aspect-ratio:4/3}.pics.small>.third{grid-column:span 4;aspect-ratio:3/2}
 

@@ -4,12 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1327">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <title>Spox, the sensor box by Spark</title>
 <meta name="description" content="A sensor box that reads the climate of a room, notices up to three people and shows it all in Home Assistant. Take it apart, then build it yourself.">
+<link rel="canonical" href="https://spark-hpi.de/projects/spox/">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Spox, the sensor box by Spark">
+<meta property="og:description" content="A sensor box that reads the climate of a room, notices up to three people and shows it all in Home Assistant. Take it apart, then build it yourself.">
+<meta property="og:url" content="https://spark-hpi.de/projects/spox/">
+<meta property="og:image" content="https://spark-hpi.de/assets/share/spox.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A finished Spox sensor box in an orange printed case">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spark-hpi.de/#spark","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club"],"url":"https://spark-hpi.de/","description":"Spark is the student maker club at Hasso Plattner Institute (HPI) in Potsdam, registered as a student club at the University of Potsdam.","logo":"https://spark-hpi.de/assets/icons/icon-512.png","email":"klub-spark-sprecher@hpi.de","address":{"@type":"PostalAddress","streetAddress":"Prof.-Dr.-Helmert-Str. 2–3","postalCode":"14482","addressLocality":"Potsdam","addressCountry":"DE"},"sameAs":["https://github.com/spark-hpi","https://www.instagram.com/hpi.spark/"]},{"@type":"WebSite","@id":"https://spark-hpi.de/#website","url":"https://spark-hpi.de/","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club","spark-hpi.de"],"inLanguage":"en","publisher":{"@id":"https://spark-hpi.de/#spark"}},{"@type":"WebPage","@id":"https://spark-hpi.de/projects/spox/#page","url":"https://spark-hpi.de/projects/spox/","name":"Spox, the sensor box by Spark","description":"A sensor box that reads the climate of a room, notices up to three people and shows it all in Home Assistant. Take it apart, then build it yourself.","inLanguage":"en","isPartOf":{"@id":"https://spark-hpi.de/#website"},"about":{"@id":"https://spark-hpi.de/#spark"},"primaryImageOfPage":"https://spark-hpi.de/assets/share/spox.jpg","breadcrumb":{"@id":"https://spark-hpi.de/projects/spox/#trail"},"mainEntity":{"@id":"https://spark-hpi.de/projects/spox/#main"}},{"@type":"BreadcrumbList","@id":"https://spark-hpi.de/projects/spox/#trail","itemListElement":[{"@type":"ListItem","position":1,"name":"Spark","item":"https://spark-hpi.de/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://spark-hpi.de/projects/"},{"@type":"ListItem","position":3,"name":"Spox","item":"https://spark-hpi.de/projects/spox/"}]},{"@type":"SoftwareSourceCode","name":"Spox","description":"A sensor box that reads the climate of a room, notices up to three people and shows it all in Home Assistant. Take it apart, then build it yourself.","codeRepository":"https://github.com/spark-hpi/spox","author":{"@id":"https://spark-hpi.de/#spark"},"@id":"https://spark-hpi.de/projects/spox/#main","url":"https://spark-hpi.de/projects/spox/","mainEntityOfPage":{"@id":"https://spark-hpi.de/projects/spox/#page"}}]}</script>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
 <link rel="icon" href="../../assets/spark_filled.svg">
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../../pages/pages.css">
 <link rel="stylesheet" href="../../mobile.css">
+<noscript><link rel="stylesheet" href="../../nojs.css"></noscript>
 </head>
 <body class="page ">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +45,7 @@
 </dialog>
 <main id="main">
 <section class="stage" aria-labelledby="h">
- <div class="name"><h1 id="h" class="clash" data-clash="Spox" style="--w:2615" aria-label="Spox"><svg viewBox="0 -710 2615 888" aria-hidden="true"><path d="M337 10Q232 10 158 -17Q83 -45 45 -100Q6 -155 6 -236V-243H163V-223Q163 -191 177 -172Q191 -152 228 -142Q266 -133 337 -133Q400 -133 434 -140Q467 -146 480 -161Q492 -175 492 -199Q492 -231 471 -245Q449 -260 396 -269L199 -298Q137 -308 92 -332Q47 -356 24 -396Q0 -437 0 -494Q0 -533 17 -572Q34 -611 72 -642Q110 -673 171 -692Q232 -710 321 -710Q429 -710 498 -680Q567 -649 602 -593Q636 -537 636 -464V-457H479V-472Q479 -505 464 -526Q450 -548 412 -558Q374 -568 305 -568Q249 -568 217 -560Q184 -553 171 -538Q157 -524 157 -500Q157 -481 165 -468Q174 -455 192 -447Q210 -440 239 -434L435 -403Q514 -391 560 -363Q607 -334 628 -294Q649 -254 649 -206Q649 -149 617 -100Q585 -51 517 -20Q448 10 337 10ZM1069 10Q979 10 928 -31Q877 -72 864 -141H836V-254H856Q856 -210 874 -183Q892 -156 926 -144Q960 -132 1009 -132Q1060 -132 1092 -145Q1125 -157 1141 -186Q1157 -214 1157 -262Q1157 -310 1141 -338Q1125 -366 1092 -378Q1060 -390 1010 -390Q934 -390 895 -361Q856 -332 856 -262H836L825 -380H855Q869 -456 921 -495Q973 -534 1064 -534Q1145 -534 1201 -500Q1257 -467 1286 -406Q1315 -345 1315 -262Q1315 -178 1286 -117Q1258 -56 1203 -23Q1148 10 1069 10ZM856 178H699V-523H845V-368L856 -354ZM1646 10Q1558 10 1490 -23Q1423 -56 1385 -118Q1348 -179 1348 -262Q1348 -345 1385 -406Q1423 -467 1490 -500Q1558 -534 1646 -534Q1736 -534 1803 -500Q1870 -467 1907 -406Q1945 -345 1945 -262Q1945 -179 1907 -118Q1870 -56 1803 -23Q1736 10 1646 10ZM1646 -128Q1726 -128 1758 -160Q1790 -192 1790 -262Q1790 -331 1758 -363Q1726 -395 1646 -395Q1566 -395 1535 -363Q1503 -331 1503 -262Q1503 -192 1535 -160Q1566 -128 1646 -128ZM2140 0H1950L2160 -256V-264L1950 -523H2142L2280 -346H2289L2424 -523H2613L2404 -267V-258L2613 0H2421L2283 -175H2274Z"/></svg></h1><div class="row"><a class="link" href="../../projects/spox/guide/">Start the guide</a><a class="link" href="https://github.com/spark-hpi/spox">Code on GitHub</a></div></div>
+ <div class="name"><h1 id="h" class="clash" data-clash="Spox" style="--w:2615"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Spox</span><svg viewBox="0 -710 2615 888" aria-hidden="true"><path d="M337 10Q232 10 158 -17Q83 -45 45 -100Q6 -155 6 -236V-243H163V-223Q163 -191 177 -172Q191 -152 228 -142Q266 -133 337 -133Q400 -133 434 -140Q467 -146 480 -161Q492 -175 492 -199Q492 -231 471 -245Q449 -260 396 -269L199 -298Q137 -308 92 -332Q47 -356 24 -396Q0 -437 0 -494Q0 -533 17 -572Q34 -611 72 -642Q110 -673 171 -692Q232 -710 321 -710Q429 -710 498 -680Q567 -649 602 -593Q636 -537 636 -464V-457H479V-472Q479 -505 464 -526Q450 -548 412 -558Q374 -568 305 -568Q249 -568 217 -560Q184 -553 171 -538Q157 -524 157 -500Q157 -481 165 -468Q174 -455 192 -447Q210 -440 239 -434L435 -403Q514 -391 560 -363Q607 -334 628 -294Q649 -254 649 -206Q649 -149 617 -100Q585 -51 517 -20Q448 10 337 10ZM1069 10Q979 10 928 -31Q877 -72 864 -141H836V-254H856Q856 -210 874 -183Q892 -156 926 -144Q960 -132 1009 -132Q1060 -132 1092 -145Q1125 -157 1141 -186Q1157 -214 1157 -262Q1157 -310 1141 -338Q1125 -366 1092 -378Q1060 -390 1010 -390Q934 -390 895 -361Q856 -332 856 -262H836L825 -380H855Q869 -456 921 -495Q973 -534 1064 -534Q1145 -534 1201 -500Q1257 -467 1286 -406Q1315 -345 1315 -262Q1315 -178 1286 -117Q1258 -56 1203 -23Q1148 10 1069 10ZM856 178H699V-523H845V-368L856 -354ZM1646 10Q1558 10 1490 -23Q1423 -56 1385 -118Q1348 -179 1348 -262Q1348 -345 1385 -406Q1423 -467 1490 -500Q1558 -534 1646 -534Q1736 -534 1803 -500Q1870 -467 1907 -406Q1945 -345 1945 -262Q1945 -179 1907 -118Q1870 -56 1803 -23Q1736 10 1646 10ZM1646 -128Q1726 -128 1758 -160Q1790 -192 1790 -262Q1790 -331 1758 -363Q1726 -395 1646 -395Q1566 -395 1535 -363Q1503 -331 1503 -262Q1503 -192 1535 -160Q1566 -128 1646 -128ZM2140 0H1950L2160 -256V-264L1950 -523H2142L2280 -346H2289L2424 -523H2613L2404 -267V-258L2613 0H2421L2283 -175H2274Z"/></svg></h1><div class="row"><a class="link" href="../../projects/spox/guide/">Start the guide</a><a class="link" href="https://github.com/spark-hpi/spox">Code on GitHub</a></div></div>
  <div class="view"><svg data-draw="spox" data-stage aria-hidden="true"></svg></div>
  <ol class="parts">
   <li data-part="base" data-quiet><h3>Base</h3></li>
@@ -66,6 +85,7 @@
 <script src="../../foot.js"></script>
 <script src="../../menu.js"></script>
 <script src="../../nav.js"></script>
+<script src="../../steps.js"></script>
 <script src="../../pages/pages.js"></script>
 <script src="../../pages/explode.js"></script>
 </body>

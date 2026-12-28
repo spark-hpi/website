@@ -1,59 +1,53 @@
-/* Phones and tablets, for every page. Loaded after all other styles; everything stands in media queries, nothing here reaches a desktop window.
-   Order: bar and menu, Home, tablets, a phone held sideways, then the pages below Home. Behaviour: mobile.js, which also sets the classes on <html>:
-   bar-off (scrolling down, the bar is away), bar-solid (below the top), past (the big button has left the screen upwards).
-   Held upright or a tablet is min-height 501px, held sideways is max-height 500px and landscape. */
-@property --lift{syntax:"<length>";inherits:false;initial-value:0px}
+
 @media(max-width:1000px){
  :root{--gut:max(clamp(20px,3.6vw,72px),env(safe-area-inset-left),env(safe-area-inset-right));--bar:64px;--glide:.3s cubic-bezier(.2,0,0,1);--hair:rgb(133 179 255/.28)}
  .bar-off{--bar:0px}
  [id]{scroll-margin-top:84px}
  #tune{display:none!important}
- /* pressed, at the moment of the touch */
+ 
  a,button,summary,label{-webkit-tap-highlight-color:rgb(133 179 255/.22)}
  .btn:not(.fill):active{background:var(--blue);border-color:var(--blue);color:var(--bg)}.ways .btn.btn:active{background:var(--bg);color:var(--blue)}
  .link:active,footer a:active,.done li a:active h3{color:var(--blue)}
 
- /* the bar goes with scrolling down and comes back with scrolling up, so the menu and "Partner with us" are never far */
- .site{position:fixed;transition:translate var(--glide),background-color .2s}.bar-off .site:not(:focus-within){translate:0 -100%}
+ 
+ .site{position:fixed;transition:translate var(--glide),background-color .2s}.bar-off .site:not(:focus-within){translate:0 -100%}@supports not (translate:0 0){.bar-off .site:not(:focus-within){transform:translateY(-100%)}}
  .bar-solid .site{background:var(--bg);box-shadow:0 1px 0 var(--hair)}.mark{min-width:44px;justify-items:start}
  .site .btn{border-color:transparent;background-clip:padding-box}
- /* while the big button is on the screen the bar does not say the same again */
+ 
  .site .twin{transition:opacity .2s,visibility .2s}html:not(.past) .site .twin{opacity:0;visibility:hidden}
 
- /* menu: Close stands where Menu stood, the items hang near the thumb */
+ 
  .sheet[open]{display:grid;grid-template-rows:auto 1fr;padding-bottom:max(28px,env(safe-area-inset-bottom));animation:sheet .22s cubic-bezier(.2,0,0,1)}@keyframes sheet{from{opacity:0;translate:0 12px}}
  .sheet:focus{outline:0}.sheet .bar{gap:6px}.sheet .bar :is(.btn,.menu){min-height:44px;padding:0 14px;font-size:17px;font-weight:600}
  .sheet .bar .btn{border-color:transparent;background:var(--white) padding-box;color:var(--bg)}.sheet .bar .menu{border:1.5px solid var(--blue)}
- .sheet nav{align-self:end;margin-top:16px}.sheet nav[hidden]{display:none}.sheet nav a{border-top:1px solid var(--hair);min-height:clamp(56px,11svh,88px)}
- /* an item with a list of its own points on; in the list the names are longer, so smaller, and the way back stands above them */
+ .sheet nav{align-self:end;margin-top:16px}.sheet nav[hidden]{display:none}.sheet nav a{border-top:1px solid var(--hair);min-height:clamp(56px,calc(11*var(--svh)),88px)}
+ 
  .sheet nav a[data-sub]::after,.sheet .back::before{content:"";width:12px;height:12px;border:solid var(--blue);border-width:2px 2px 0 0;rotate:45deg}.sheet nav a[data-sub]::after{margin-left:auto;margin-right:6px}
- .sheet nav.deeper{outline:0}.sheet nav.deeper a{min-height:clamp(56px,9svh,76px);padding-block:6px;font-size:clamp(26px,8vw,40px);line-height:1.1}
+ .sheet nav.deeper{outline:0}.sheet nav.deeper a{min-height:clamp(56px,calc(9*var(--svh)),76px);padding-block:6px;font-size:clamp(26px,8vw,40px);line-height:1.1}
  .sheet .back{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 4px;border:0;border-top:1px solid var(--hair);background:none;color:var(--blue);font:600 20px/1 "Google Sans Flex",sans-serif;text-align:left;cursor:pointer}.sheet .back::before{rotate:-135deg}
 
- /* Home. The Spark is as large as if the first screen filled the window minus a strip of the photos (--full). The button and the photos stand higher than that,
-    by --lift: right below the left spike, so the photos cover the lowest spike (Vadim, #196). hero.js reads --lift; 30px, 94 and 12 are its numbers for the Spark */
- .hero{--full:min(calc(100svh - 92px),190vw);--lift:max(0px,min((94vw - 12px)*.5771,(var(--full) + 30px - 30vw)*.5) - 112px);--top:72px;--sub:var(--wide);--gap:14px;--air:24px;display:flex;align-items:flex-end;min-height:calc(var(--full) - var(--lift));padding:calc(var(--top) + var(--w) + var(--gap) + var(--sub)*.0736 + var(--air)) var(--gut) 0}
- .mn{gap:28px;padding-top:28px}
+ 
+ .hero{--top:72px;--sub:var(--wide);--gap:14px;--air:24px;display:flex;align-items:flex-end;min-height:calc(100*var(--svh));padding:calc(var(--top) + var(--w) + var(--gap) + var(--sub)*.0736 + var(--air)) var(--gut) max(44px,calc(env(safe-area-inset-bottom) + 20px))}
+ .mn{gap:28px;padding-top:72px}
  .film{padding:40px 0}
- /* photos keep to the margins of the page everywhere (Vadim, 28.12.); only the strip that scrolls sideways runs off the edge */
+ 
  .page main>.wide:not(.top){padding:0 var(--gut)}
- /* the photos of the year come before the invitation to join (Vadim, 28.12.) */
+ 
  .weekly:has(.text){padding-top:0}.weekly .text{order:1;padding-block:24px 72px}
- /* a jump to the projects lands below the dithered border, right above the heading; the bar goes away for it (mobile.js) */
+ 
  .done{scroll-margin-top:calc(20px - var(--pad))}
  footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 }
 @media(max-width:1000px) and (min-height:501px){
- /* the Maker Night logo is the first tile of the collage: its cell stays free in the grid of photos, the logo lies over it. The collage keeps to the
-    margins of the page, with air between the tiles (Vadim, 28.12.) */
+ 
  .mn{--air:10px;--half:calc((100vw - 2*var(--gut) - var(--air))/2);--tile:calc(var(--half)*.76);grid-template-columns:minmax(0,1fr)}
- .shot:has(span){grid-template:var(--tile) auto auto/repeat(6,minmax(0,1fr));gap:var(--air);aspect-ratio:auto}
+ .shot.tiles{grid-template:var(--tile) auto auto/repeat(6,minmax(0,1fr));gap:var(--air);aspect-ratio:auto}
  .shot span:first-child{grid-area:2/1/3/7;aspect-ratio:1.5}.shot span:nth-child(4){grid-area:1/4/2/7}
  .shot span:nth-child(2){grid-area:3/1/4/3;aspect-ratio:1}.shot span:nth-child(3){grid-area:3/3/4/5;aspect-ratio:1}.shot span:nth-child(5){grid-area:3/5/4/7;aspect-ratio:1}
- .mn h2{position:absolute;left:var(--gut);top:28px;width:var(--half);height:var(--tile);pointer-events:none}.mn .logo{width:100%;height:100%;object-fit:contain}
- .strip.wall{height:min(112vw,66svh,640px)}
+ .mn h2{position:absolute;left:var(--gut);top:72px;width:var(--half);height:var(--tile);pointer-events:none}.mn .logo{width:100%;height:100%;object-fit:contain}
+ .strip.wall{height:min(112vw,calc(66*var(--svh)),640px)}
 }
-/* Our doings: one below the other, on a tablet with the words beside the drawing */
+
 @media(max-width:900px) and (min-height:501px){
  .three{grid-template:none/minmax(0,1fr);gap:64px}article{grid-row:auto;grid-template-rows:none}article svg{max-width:520px}article p{max-width:34em}
 }
@@ -62,51 +56,51 @@
  .three article>svg{grid-area:1/1/5/2;margin:0;max-width:none}.three article>:is(h3,p,.btn){grid-column:2}.three article>h3{align-self:end}.three article>.btn{align-self:start}
 }
 @media(max-width:700px){.done{padding-bottom:72px}}
-/* a phone held sideways: the first screen is one screen, the rest stands side by side as on a desktop */
+
 @media(max-width:1000px) and (max-height:500px) and (orientation:landscape){
  :root{--bar:56px}.bar-off{--bar:0px}.site,.sheet .bar{height:56px}.sheet nav{grid-template-columns:1fr 1fr;column-gap:32px}.sheet nav a{font-size:34px}.sheet .deeper{align-content:end}.sheet .back{grid-column:1/-1}.sheet nav.deeper a{min-height:56px;font-size:24px}
- .hero{--lift:0px;--wide:min(calc(100vw - 2*var(--gut)),calc((100svh - 160px)/.27));--top:58px;--gap:10px;--air:16px;min-height:calc(100svh - 12px);padding-bottom:14px}
- .mn{align-items:center;padding-top:16px}.shot:has(span){gap:10px}
+ .hero{--wide:min(calc(100vw - 2*var(--gut)),calc((calc(100*var(--svh)) - 160px)/.27));--top:58px;--gap:10px;--air:16px;min-height:calc(calc(100*var(--svh)) - 12px);padding-bottom:14px}
+ .mn{align-items:center;padding-top:16px}.shot.tiles{gap:10px}
  .three{column-gap:24px}.three svg{margin-bottom:12px}.europe{grid-row:auto}.three .btn{padding:0 12px;font-size:16px}
- .strip img{height:min(280px,72svh)}
+ .strip img{height:min(280px,calc(72*var(--svh)))}
 }
 
-/* ---- pages below Home */
+
 @media(max-width:1000px){
  .page :is(figcaption,.code header,.code header button,.credit){font-size:16px}
  .code header{gap:12px;overflow-wrap:anywhere}.code header button{flex:none}
- /* the way through a guide stays at the upper edge: where one is, and one tap to everything else */
+ 
  .guide{display:block}.toc{position:sticky;z-index:2;top:var(--bar);max-height:none;overflow:visible;margin:0 calc(-1*var(--gut)) 32px;padding:0;border-block:1px solid var(--line);background:var(--bg);transition:top var(--glide)}
  .toc summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 var(--gut);list-style:none}.toc summary::-webkit-details-marker{display:none}.toc strong{flex:none;margin:0}
  .toc summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--blue);border-width:0 2px 2px 0;rotate:45deg;translate:0 -3px;transition:rotate .2s}.toc [open] summary::before{rotate:225deg;translate:0 2px}
  .toc summary::after{content:attr(data-now);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--blue)}.toc [open] summary::after{content:none}
- .toc details ol{position:absolute;left:0;right:0;top:100%;max-height:calc(100svh - 120px);overflow:auto;overscroll-behavior:contain;padding:4px var(--gut) 20px;border:0;border-bottom:1px solid var(--line);background:var(--bg)}
+ .toc details ol{position:absolute;left:0;right:0;top:100%;max-height:calc(calc(100*var(--svh)) - 120px);overflow:auto;overscroll-behavior:contain;padding:4px var(--gut) 20px;border:0;border-bottom:1px solid var(--line);background:var(--bg)}
  .toc a{min-height:46px;font-size:17px}.prose :is(h2,h3,h4){scroll-margin-top:136px}
  .pair{gap:28px 36px}
 }
 @media(max-width:619px){.pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
- /* a table becomes one block per row: the first cell is its title, the others carry the name of their column (mobile.js) */
+ 
  .prose .table{overflow:visible}.prose :is(table,tbody,tr,td){display:block}.prose thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .prose table{font-size:17px;border-top:1px solid var(--line)}.prose tr{padding:14px 0;border-bottom:1px solid var(--line)}.prose td{padding:0;border:0}.prose td:empty{display:none}
  .prose td[data-label]{position:relative;padding:6px 0 0 7.2em}.prose td[data-label]::before{content:attr(data-label);position:absolute;left:0;width:6.8em;color:var(--blue)}.prose td:first-child{color:var(--white);font-weight:600}
- #glossary+.table td[data-label]::before{content:none}   /* long definitions keep the whole width (server.css) */
+ #glossary+.table td[data-label]::before{content:none}   
  .write .send{width:100%}
 }
-/* exploded view: the parts are cards to swipe through right under the drawing, the drawing follows (mobile.js). Drawing and card fit on one screen */
+
 @media(max-width:800px),(max-height:500px) and (orientation:landscape){
- .view{height:clamp(250px,calc(100svh - 332px),112vw)}
+ .view{height:clamp(250px,calc(calc(100*var(--svh)) - 332px),112vw)}
  .parts{display:flex;gap:10px;padding:6px var(--gut) 4px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none}.parts::-webkit-scrollbar{display:none}
  .js .parts li:is(li,.on){flex:0 0 min(84%,380px);display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 16px 14px;border:1.5px solid var(--line);scroll-snap-align:start;transition:border-color .2s}.js .parts li.on{border-color:var(--white)}
  .parts p{font-size:17px;line-height:1.42}.parts .link{margin:auto 0 -8px;padding-top:4px}.parts h3{font-size:22px}
  .js .parts li[data-quiet]{display:none}.tags .quiet{display:none}
- .tags button[aria-pressed=true]{opacity:0}   /* the chosen part stands free, its number is on the card */
+ .tags button[aria-pressed=true]{opacity:0}   
 }
 @media(max-height:500px) and (orientation:landscape){
- .stage{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.1fr);column-gap:0}.stage>.name{grid-area:1/1;padding:8px 0 0 var(--gut)}.stage h1,.stage h1.long{font-size:44px}.stage>.view{grid-area:1/2/3/3;height:calc(100svh - 64px)}.stage>.parts{grid-area:2/1;min-width:0;padding-right:0}
+ .stage{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.1fr);column-gap:0}.stage>.name{grid-area:1/1;padding:8px 0 0 var(--gut)}.stage h1,.stage h1.long{font-size:44px}.stage>.view{grid-area:1/2/3/3;height:calc(calc(100*var(--svh)) - 64px)}.stage>.parts{grid-area:2/1;min-width:0;padding-right:0}
  .parts h3{font-size:19px}.parts p{font-size:16px}.js .parts li:is(li,.on){flex-basis:92%}
 }
-/* e-ink: panel, what it shows and all eight names fit on one screen, a tap changes the picture. Nothing sticks and scrolling changes nothing (Vadim, comment 236) */
+
 @media(max-width:800px) and (min-height:501px){.eink .panel{display:block}.eink .case{padding-bottom:40px}.eink .case .marks{height:38px}.eink .playlist{gap:0;margin-top:14px}.eink .playlist h2{margin-bottom:6px;font-size:32px}
  .eink .playlist ol{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;padding-top:56px;border:0}.eink .playlist li{border:solid var(--ink);border-width:2px 0 0 2px}.eink .playlist li:nth-child(even){border-right-width:2px}.eink .playlist li:nth-last-child(-n+2){border-bottom-width:2px}
  .eink .playlist button{height:100%;min-height:46px;padding:6px 10px}.eink .playlist button strong{font:700 16px/1.2 TRMNL16,monospace}
@@ -117,11 +111,11 @@
 }
 @media(max-width:1000px){
  .bar-solid .eink .site{box-shadow:0 2px 0 var(--ink)}.eink .sheet .bar .btn{background-color:var(--ink)}.eink .sheet nav a{border-color:var(--rule)}
- /* the event page is white at its top, so is its bar */
+ 
  .mn26 .site .btn{border-color:#000}.bar-solid .mn26 .site{background:#fff;box-shadow:none}
 }
 @media(max-width:340px){.eight ul{column-gap:12px}.eight li span{font-size:18px}}
-/* the pixel type runs wide: one size smaller on narrow phones, so the bar fits */
+
 @media(max-width:400px){.eink .site :is(.btn,.menu){font:700 16px/1 TRMNL16,monospace;padding:0 12px}}
 @media(max-width:700px){.eink footer nav{grid-template-columns:max-content 1fr;column-gap:28px}}
 @media(max-width:1000px) and (prefers-reduced-motion:reduce){.site,.toc,.eink .case,.eink .playlist button{transition:none}.sheet[open]{animation:none}}

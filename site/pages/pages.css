@@ -1,4 +1,4 @@
-/* Shared by every page below Home, on top of style.css. Order: shell, page head, stage (explode.js), text sections, photos, guide (docs), form, open marks. */
+
 :root{--warm:#ffb067;--line:rgb(133 179 255/.28)}
 .page .site nav a[aria-current]{background:var(--blue);border-color:var(--bg);color:var(--bg)}.page .sheet nav a[aria-current]{color:var(--blue)}
 .page .btn.fill{margin-top:0}.page main{padding-top:76px}.page main>section{position:relative}
@@ -6,16 +6,18 @@
 .page main>:last-child{padding-bottom:clamp(40px,5vw,96px)}
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:500}@media(hover:hover){.back:hover{color:var(--white)}}
 
-/* head: the name of the page large on the left, what it is and what to do on the right, on one foot line */
+
 .top{padding:clamp(40px,4.4vw,88px) var(--gut) clamp(28px,2.6vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29em);gap:24px clamp(32px,5vw,104px);align-items:end}
 .top h1{font-size:clamp(54px,8.6vw,168px);line-height:.94;letter-spacing:-.05em;margin-left:-.045em}.top h1.long{font-size:clamp(46px,6.4vw,124px)}
 .top .say{display:grid;gap:22px;justify-items:start;padding-bottom:.6vw}.top .say p{font-size:clamp(18px,1.25vw,23px);color:var(--pale)}
 .top.wide{grid-template-columns:minmax(0,1fr)}
 
-/* stage: the name on the left, the object on the right, every part labelled, the chosen part explained under the name */
+.top:has(.say>p:only-child){align-items:last baseline}.top:has(.say>p:only-child) .say{padding-bottom:0}
+
+
 .stage{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,8fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(16px,2vw,40px)}
 .stage>.name{grid-area:1/1;padding:clamp(28px,3vw,60px) 0 0 var(--gut);display:grid;gap:clamp(10px,1vw,18px);justify-items:start}.stage h1{font-size:clamp(54px,8.6vw,168px);line-height:.94;letter-spacing:-.05em;margin-left:-.045em}.stage h1.long{font-size:clamp(46px,5.4vw,104px)}
-.view{grid-area:1/2/3/3;position:relative;height:clamp(520px,calc(100svh - 84px),1000px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.view{grid-area:1/2/3/3;position:relative;height:clamp(520px,calc(calc(100*var(--svh)) - 84px),1000px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .view{overflow:hidden}.light{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}
 .view>svg{position:absolute;inset:0;width:100%;height:100%}.view [data-draw]{overflow:hidden}
 .view .pickable{cursor:pointer}.view .l{pointer-events:none}.view .s,.view .o,.view .l{transition:opacity .22s}
@@ -24,30 +26,30 @@
 .leads{pointer-events:none;fill:none;stroke:var(--blue);stroke-width:1;shape-rendering:crispEdges;opacity:var(--t,0)}.leads rect{fill:var(--blue);stroke:none}.leads .on{stroke:var(--white)}.leads .on rect{fill:var(--white)}
 .tags button{position:absolute;left:0;top:0;min-height:44px;padding:0 14px;border:1.5px solid var(--blue);background:var(--bg);color:var(--white);font:600 17px/1.15 "Google Sans Flex",sans-serif;white-space:nowrap;cursor:pointer;opacity:var(--t,0)}
 .tags button.near{border-color:var(--white)}@media(hover:hover){.tags button:hover{border-color:var(--white)}}.tags button[aria-pressed=true]{background:var(--white);border-color:var(--white);color:var(--bg)}.tags .no{display:none}
-/* a part that needs no words: its name alone, small and quiet, on a dotted line. No box, nothing to press */
+
 .tags .quiet{position:absolute;left:0;top:0;display:flex;align-items:center;min-height:44px;padding:0 4px;color:var(--blue);font:400 15px/1.15 "Google Sans Flex",sans-serif;white-space:nowrap;pointer-events:none;opacity:calc(var(--t,0)*.8)}.leads .quiet{stroke-dasharray:1 3;opacity:.8}.leads .quiet rect{display:none}
 .shut .tags,.shut .leads{visibility:hidden}
-/* the big titles are drawn in Clash Display (tools/titles.py), like THE MAKER CLUB on Home. --w, --h: size of the drawing in its own units, 700 = cap height */
+
 h1.clash{line-height:0}h1.clash svg{display:block;width:calc(var(--w)*.00105em);max-width:100%;height:auto;fill:currentColor}.stage h1.clash,.stage h1.clash svg{margin-left:0}
 .parts{grid-area:2/1;align-self:end;list-style:none;padding:0 0 clamp(28px,3.4vw,64px) var(--gut);max-width:calc(30em + var(--gut))}.parts h3{font-size:clamp(26px,2.4vw,44px)}.parts p{color:var(--pale);font-size:clamp(18px,1.25vw,23px)}.parts li{display:grid;gap:10px;justify-items:start}
 .js .parts li{display:none}.js .parts li.on{display:grid}
 .parts h3 button{all:unset}.parts .no{display:none}.js .parts li[data-quiet]{display:none}
 .parts .from{font-size:14px;margin:-2px 0 8px}.parts .from a{text-decoration:underline;text-underline-offset:3px;color:inherit}
-/* a stage without parts (Home server): the name stands level with the middle of the drawing, nothing is left empty below it */
+
 @media(min-width:801px) and (min-height:501px){.stage:not(:has(.parts))>.name{grid-row:1/3;align-self:center;padding-top:0;padding-bottom:6vh}}
 
-/* text beside something */
+
 .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,5vw,104px);align-items:center}.pair>.words{display:grid;gap:20px;justify-items:start}
 .sec h2{font-size:clamp(32px,3.4vw,64px)}
 .top .row{gap:10px 26px}
 
-/* photos: they dither in once (pages.js), then stand still */
+
 .pic{position:relative;display:block;overflow:hidden}.pic img{display:block;width:100%;height:100%;object-fit:cover}.pic canvas{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}
 .pics{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}.pics>*{grid-column:span 4;aspect-ratio:4/3;margin:0}.pics>.big{grid-column:span 8}.pics>.half{grid-column:span 6;aspect-ratio:3/2}.pics>.full{grid-column:1/-1;aspect-ratio:2.1}.pics>.tall{aspect-ratio:3/4}
 .pics.small>*,.pics>.slim{grid-column:span 3;aspect-ratio:3/4}
 .empty{display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;padding:20px;border:1.5px dashed var(--warm);color:var(--warm);min-height:200px}
 
-/* guide */
+
 .guide{padding:clamp(72px,7.6vw,150px) var(--gut) 0;display:grid;grid-template-columns:minmax(200px,17em) minmax(0,46em);gap:0 clamp(40px,6vw,128px);align-items:start}
 .guide>h2,.guide>.intro2{grid-column:2}.guide>h2{font-size:clamp(32px,3.4vw,64px);margin-bottom:.5em}
 .toc{position:sticky;top:76px;grid-row:1/99;max-height:calc(100vh - 76px);overflow:auto;padding:14px 0 28px;scrollbar-width:thin;font-size:16px;line-height:1.3}.toc strong{display:block;color:var(--white);font-weight:600;margin-bottom:8px}
@@ -71,19 +73,20 @@ h1.clash{line-height:0}h1.clash svg{display:block;width:calc(var(--w)*.00105em);
 .steps{list-style:none;padding:0;border-top:1px solid var(--line)}.steps a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}.steps h3{color:var(--white)}@media(hover:hover){.steps a:hover h3{color:var(--blue)}}.steps p{grid-column:1}
 .turn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:28px;border-top:1px solid var(--line);grid-column:2;margin-top:48px}
 
-/* list of dates */
+
 .dates{list-style:none;padding:0;border-top:1px solid var(--line)}.dates li{display:grid;grid-template-columns:minmax(9em,15%) minmax(0,1fr) auto;gap:6px clamp(24px,3vw,64px);align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.dates time,.dates .when{grid-column:1;grid-row:auto;color:var(--blue)}.dates p{margin-top:3px}
 
-/* form, on the light blue ground */
+
 .write{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,5vw,104px)}.write .left,.write .right{display:grid;gap:22px;align-content:start;justify-items:start}.write .right>*{width:100%}
 .write fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;width:100%}.write legend,.write label b{font-weight:600;margin-bottom:8px;display:block}
 .write .pick{display:flex;gap:12px;align-items:center;min-height:50px;padding:0 18px 0 16px;border:1.5px solid var(--bg);cursor:pointer;font-weight:500}.write .pick:has(:checked){background:var(--bg);color:var(--white)}.write .pick:has(:focus-visible){outline:3px solid var(--bg);outline-offset:3px}
-.write .pick input{appearance:none;-webkit-appearance:none;flex:none;width:14px;height:14px;margin:0;border:1.5px solid currentColor}.write .pick input:checked{background:var(--blue);border-color:var(--blue)}.write .pick input:focus{outline:0}
+.write .pick input{appearance:none;-webkit-appearance:none;flex:none;width:14px;height:14px;margin:0;border:1.5px solid currentColor}.write .pick input:checked{background:var(--blue);border-color:var(--blue)}@supports selector(:has(a)){.write .pick input:focus{outline:0}}@supports not selector(:has(a)){.write .pick input:checked{background:var(--bg);border-color:var(--bg);box-shadow:inset 0 0 0 3px var(--blue)}}
+.write{color-scheme:light}   
 .write textarea,.write input[type=email],.write input[type=text]{display:block;width:100%;border:1.5px solid var(--bg);border-radius:0;background:rgb(255 255 255/.55);color:var(--bg);font:inherit;padding:13px 15px}.write textarea{min-height:9.5em;resize:vertical}
 .write .send{border:1.5px solid var(--bg);background:var(--bg);color:var(--white);font:600 18px "Google Sans Flex",sans-serif;min-height:56px;padding:0 28px;cursor:pointer;width:auto}@media(hover:hover){.write .send:not(:disabled):hover{background:var(--white);color:var(--bg)}}
 .write .send:disabled{opacity:.6;cursor:default}.write .row>*{width:auto}.write .link{color:inherit}.write [role=status]{min-height:1.5em;font-weight:500}
 
-/* not decided or missing: stays visible until somebody fills it in */
+
 [data-open]:not(.empty){text-decoration:underline dotted var(--warm);text-decoration-thickness:3px;text-underline-offset:6px;cursor:help}.ways [data-open]:not(.empty),.with [data-open]:not(.empty){text-decoration-color:#a83200}
 .btn[data-open]:not(.empty){border-style:dashed;border-color:var(--warm);text-decoration:none}
 
@@ -92,7 +95,7 @@ h1.clash{line-height:0}h1.clash svg{display:block;width:calc(var(--w)*.00105em);
  .write{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:800px),(max-height:500px) and (orientation:landscape){
- /* names do not fit around the object on a phone: numbers on the parts, the names as a list right under it */
+ 
  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.stage .name,.view,.parts{grid-area:auto}.stage>.name{padding-right:var(--gut)}.parts{max-width:none}.tags button{min-width:32px;min-height:32px;width:32px;padding:0;font-size:16px;text-align:center}.tags button::after{content:"";position:absolute;inset:-7px}.tags .no{display:inline}.tags .name{display:none}.leads{display:none}
  .parts h3{width:100%}.parts h3 button{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;cursor:pointer}.parts h3 button:focus-visible{outline:3px solid var(--white)}.parts .no{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--blue);font-size:16px}.parts .on .no{background:var(--white);color:var(--bg);border-color:var(--white)}
  .pics{gap:4px}.pics>*,.pics>.half{grid-column:span 6;aspect-ratio:4/3}.pics>.big,.pics>.full{grid-column:1/-1;aspect-ratio:3/2}.pics.small>*,.pics>.slim{grid-column:span 6;aspect-ratio:3/4}
@@ -100,16 +103,16 @@ h1.clash{line-height:0}h1.clash svg{display:block;width:calc(var(--w)*.00105em);
  .code pre{padding:16px}.code header{padding-left:16px}
 }
 
-/* pieces of Partners, About, Projects, Events, Join */
+
 .page main>.wide:not(.top){padding:0}.page main>.wide .pic{aspect-ratio:2.1;max-height:92vh;width:100%}.page main>.tight{padding-top:clamp(20px,2vw,40px)}
 .pair.head{padding:0;display:grid;align-items:start}.pic.three2{aspect-ratio:3/2}.pic.pano{aspect-ratio:1700/702}
-/* Partners: the three ways beside each other, each with its button, all of it on the first screen (Vadim, 28.12.) */
-.three{padding-top:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,56px)}.three article{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;justify-items:start}.three .pic,.three .map{width:100%;aspect-ratio:auto;height:clamp(180px,calc(100svh - 590px),420px)}.three svg.map{overflow:hidden;margin:0}.three .btn[data-topic=mn]{background:var(--blue);color:var(--bg)}@media(hover:hover){.three .btn[data-topic=mn]:hover{background:var(--white);border-color:var(--white)}}
+
+.three{padding-top:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,56px)}.three article{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;justify-items:start}.three .pic,.three .map{width:100%;aspect-ratio:auto;height:clamp(180px,calc(calc(100*var(--svh)) - 590px),420px)}.three svg.map{overflow:hidden;margin:0}.three .btn[data-topic=mn]{background:var(--blue);color:var(--bg)}@media(hover:hover){.three .btn[data-topic=mn]:hover{background:var(--white);border-color:var(--white)}}
 .three h2{font-size:clamp(24px,1.95vw,36px);margin-top:8px}.three p{max-width:30em;margin:0}.three .row{gap:8px 22px;margin-top:4px}
-/* the dither under the last section runs on into the footer */
+
 .page main{overflow:visible;overflow-x:clip}
 .words dl{display:grid;gap:2px}.words dt{color:var(--blue);font-weight:500}.words dd{margin:0 0 14px;color:var(--white);width:fit-content}
-/* the map of Home on the dark ground: outline and rivers light, the city plate turned round */
+
 .europe{display:block}.europe .map{--pen:var(--blue)}.europe .px{fill:var(--blue)}.europe .px.new{fill:var(--white)}.europe .city .dot{stroke:var(--bg)}.europe .city rect{fill:var(--white)}.europe .city text{fill:var(--bg)}
 .with+.ways{margin-top:clamp(110px,10vw,190px)}.page .ways{margin-top:clamp(120px,11.5vw,210px)}.page .ways:last-child{padding-bottom:clamp(110px,10vw,190px)}
 .page .with{margin-top:clamp(72px,7.6vw,150px)}
@@ -123,3 +126,4 @@ span.link{cursor:help}@media(hover:hover){span.link:hover{color:var(--white)}}
 .film-only{padding-top:0!important}
 @media(max-width:800px){.cards3{grid-template-columns:minmax(0,1fr)}.cards3 .lead .pic,.page main>.wide .pic{aspect-ratio:3/2}.steps .when{grid-column:1;grid-row:auto}}
 @media(min-width:1001px){.top .say:not(:has(p)){justify-items:end}}
+@media(forced-colors:active){.write .pick input{appearance:auto;-webkit-appearance:auto;width:18px;height:18px}.tags button[aria-pressed=true],.playlist button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}}

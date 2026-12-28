@@ -23,7 +23,7 @@
  if (finger && !still) {
   window.scrollOpens = true;                                                                  // builds.js leaves opening the projects to this file
   document.addEventListener('DOMContentLoaded', () => {
-   const list = (window.builds || []).filter(b => b.parts && !('stage' in b.svg.dataset) && b.svg.dataset.draw !== 'arena').map(b => ({b, svg: b.svg, bench: b.svg.dataset.draw === 'table', p: 0})), ring = $('article [data-draw=arena]'), card = ring?.closest('article'), hero = $('.hero');
+   const list = (window.builds || []).filter(b => b.parts && !('stage' in b.svg.dataset) && b.svg.dataset.draw !== 'arena').map(b => ({b, svg: b.svg, bench: b.svg.dataset.draw === 'table', p: 0})), ring = $('article [data-draw=arena], a [data-draw=arena]'), card = ring?.closest('article, a'), hero = $('.hero');
    // how far a drawing is open: closed while it comes up from below, fully open once its middle has reached the middle of the screen
    const open = r => Math.max(0, Math.min(1, (.86 - (r.top + r.height / 2) / innerHeight) / .34)); let raf = 0, y0 = scrollY, rest = 0, way = 0, warm = false;
    const cool = () => { if (warm) { warm = false; mouse(card, 'pointerleave'); } };
@@ -31,8 +31,8 @@
     for (const q of list) { const r = q.svg.getBoundingClientRect(), p = r.top > innerHeight ? 0 : open(r); if (r.bottom < 0 || p === q.p) continue; q.p = p; q.b.to(q.bench ? 1 + 1.2 * p : p); }
     // the robots push while one scrolls past them and let go when the finger rests; a tap opens the page of the Maker Night
     if (ring && d) { const r = ring.getBoundingClientRect(), c = (r.top + r.height / 2) / innerHeight; if (c > .2 && c < .75) { if (!warm) { warm = true; mouse(card, 'pointerenter'); } clearTimeout(rest); rest = setTimeout(cool, 260); } else cool(); }
-    // a signal runs through the big Spark for every stretch one scrolls
-    if (hero && window.flow && scrollY < hero.clientHeight * .7 && (way += d) > 130) { way = 0; const r = flow.cv.getBoundingClientRect(); if (r.width) { const k = flow.cols / r.width, x = innerWidth * (.45 + .5 * Math.random()), y = r.height * (.1 + .45 * Math.random()); flow.fire(Math.round((x - r.left) * k), Math.round(y * k)); } } };
+    // a signal runs through the big Spark for every stretch one scrolls, along a trace that is long enough to be seen
+    if (hero && window.flow && scrollY < hero.clientHeight * .7 && (way += d) > 130) { way = 0; const r = flow.cv.getBoundingClientRect(); if (r.width) { const k = flow.cols / r.width; for (let i = 0; i < 12; i++) { const x = innerWidth * (.3 + .65 * Math.random()), y = r.height * (.1 + .75 * Math.random()); if (flow.fire(Math.round((x - r.left) * k), Math.round(y * k), 120)) break; } } } };
    addEventListener('scroll', () => raf ||= requestAnimationFrame(set), {passive: true}); set();
    for (const m of all('.ways .map')) m.addEventListener('pointerup', e => e.pointerType !== 'mouse' && mouse(m.closest('article'), 'pointerenter'));
   });
