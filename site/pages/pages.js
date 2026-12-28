@@ -4,15 +4,15 @@
  document.documentElement.classList.add('js');
 
  /* Photos (.pic): like a picture loading, the cells shrink from six to one, then the photo stands untouched. One canvas per picture, removed at the end. */
- const cover = (im, w, h) => { const f = Math.max(w / im.naturalWidth, h / im.naturalHeight); return [(im.naturalWidth - w / f) / 2, (im.naturalHeight - h / f) / 2, w / f, h / f]; };
- if (!still) for (const el of all('.pic')) {
+ if (!still && window.V && window.DITHER && window.steps) for (const el of all('.pic')) {
   const im = el.querySelector('img'); if (!im) continue; const cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.setAttribute('aria-hidden', 'true'); el.append(cv);
   let w = 0, h = 0; const S = 4, L = [6, 3, 2, 1], paint = u => {
    const b = el.getBoundingClientRect(); if (Math.ceil(b.width / S) !== w || Math.ceil(b.height / S) !== h) { w = cv.width = Math.ceil(b.width / S); h = cv.height = Math.ceil(b.height / S); cv.style.width = w * S + 'px'; cv.style.height = h * S + 'px'; }
-   x.clearRect(0, 0, w, h); x.imageSmoothingEnabled = false; if (!im.complete || !im.naturalWidth || u <= 0) { x.fillStyle = V.bg; x.fillRect(0, 0, w, h); return; }
-   const n = u * 5, k = Math.floor(n), cut = Math.floor((n - k) * (h + 1)), step = (i, y0, y1) => { if (y1 <= y0) return; if (i < 0) { x.fillStyle = V.bg; x.fillRect(0, y0, w, y1 - y0); } else if (i < 4) { const q = L[i], c = el['s' + q] ||= DITHER.sprite(im, Math.ceil(w / q), Math.ceil(h / q), cover(im, b.width, b.height)); x.save(); x.beginPath(); x.rect(0, y0, w, y1 - y0); x.clip(); x.drawImage(c, 0, 0, c.width * q, c.height * q); x.restore(); } };
+   x.clearRect(0, 0, w, h); x.imageSmoothingEnabled = false; if (!el.s1 || !im.complete || !im.naturalWidth || u <= 0) { x.fillStyle = V.bg; x.fillRect(0, 0, w, h); return; }
+   const n = u * 5, k = Math.floor(n), cut = Math.floor((n - k) * (h + 1)), step = (i, y0, y1) => { if (y1 <= y0) return; if (i < 0) { x.fillStyle = V.bg; x.fillRect(0, y0, w, y1 - y0); } else if (i < 4) { const q = L[i], c = el['s' + q] ||= steps.larger(el.s1, q); x.save(); x.beginPath(); x.rect(0, y0, w, y1 - y0); x.clip(); x.drawImage(c, 0, 0, c.width * q, c.height * q); x.restore(); } };
    step(k, 0, cut); step(k - 1, cut, h); };
-  paint(0); const ready = () => new Promise(f => { im.loading = 'eager'; if (im.complete && im.naturalWidth) return f(); im.addEventListener('load', f, {once: true}); im.addEventListener('error', f, {once: true}); }).then(() => im.decode()).catch(() => {}), play = () => ready().then(() => { let t0 = 0; const run = t => { t0 ||= t; const u = Math.min(1, (t - t0) / 800); if (u < 1) { paint(u); requestAnimationFrame(run); } else cv.remove(); }; requestAnimationFrame(run); });
+  paint(0); const ready = () => new Promise(f => { im.loading = 'eager'; if (im.complete && im.naturalWidth) return f(); im.addEventListener('load', f, {once: true}); im.addEventListener('error', f, {once: true}); })
+   .then(() => im.decode()).then(async () => { const b = el.getBoundingClientRect(); el.s1 = await steps.base(im, b.width, b.height, S); [2, 3, 6].forEach(q => el['s' + q] = steps.larger(el.s1, q)); }).catch(() => {}), play = () => ready().then(() => { let t0 = 0; const run = t => { t0 ||= t; const u = Math.min(1, (t - t0) / 800); try { if (u < 1) { paint(u); return requestAnimationFrame(run); } } catch {} cv.remove(); }; requestAnimationFrame(run); });
   new IntersectionObserver((es, ob) => es.some(e => e.isIntersecting) && (ob.disconnect(), play()), {threshold: innerWidth <= 1000 ? 0 : .2}).observe(el);
  }
 
@@ -35,12 +35,12 @@
  // on the page with the form the button in the bar leads to it, not to the page it is on
  if (document.getElementById('write')) for (const b of all('.site .btn')) b.setAttribute('href', '#write');
 
- for (const b of all('[data-copy]')) b.addEventListener('click', async () => { const was = b.dataset.was ||= b.textContent, v = b.dataset.copy, text = v === 'code' ? b.closest('.code').querySelector('code').textContent : v === 'link' ? location.href.split(/[?#]/)[0] : document.querySelector(v).textContent.trim().replace(/\s+/g, ' ');
+ for (const b of all('[data-copy]')) b.addEventListener('click', async () => { const was = b.dataset.was ||= b.textContent, v = b.dataset.copy, text = v === 'code' ? b.closest('.code').querySelector('code').textContent : document.querySelector(v).textContent.trim().replace(/\s+/g, ' ');
   try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Copying is blocked'; } setTimeout(() => b.textContent = was, 1600); });
 
  for (const toc of all('.toc')) {
   const links = all('a', toc), heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))), box = toc.querySelector('details'); let raf = 0; if (box && innerWidth > 1000) box.open = true;
-  const mark = () => { raf = 0; let i = heads.findLastIndex(h => h && h.getBoundingClientRect().top < innerHeight * .3); if (i < 0) i = 0; links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const a = links[i]; if (innerWidth > 1000 && a) { const t = a.offsetTop; if (t < toc.scrollTop + 40 || t > toc.scrollTop + toc.clientHeight - 80) toc.scrollTop = t - toc.clientHeight / 2; } };
+  const mark = () => { raf = 0; let i = heads.length - 1; while (i > 0 && !(heads[i] && heads[i].getBoundingClientRect().top < innerHeight * .3)) i--; links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const a = links[i]; if (innerWidth > 1000 && a) { const t = a.offsetTop; if (t < toc.scrollTop + 40 || t > toc.scrollTop + toc.clientHeight - 80) toc.scrollTop = t - toc.clientHeight / 2; } };
   addEventListener('scroll', () => raf ||= requestAnimationFrame(mark), {passive: true}); mark();
   if (box) toc.addEventListener('click', e => { if (e.target.closest('a') && innerWidth <= 1000) box.open = false; });
  }

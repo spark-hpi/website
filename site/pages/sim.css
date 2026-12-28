@@ -1,4 +1,4 @@
-/* spark-sim */
+
 .pic.sim{border:1.5px solid var(--blue)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,72px)}.facts p{margin-top:6px}.limit{color:var(--pale)}
 .words{display:grid;gap:16px}.words a{color:var(--white);text-decoration:underline;text-underline-offset:4px}

@@ -1,7 +1,7 @@
 /* The living ground inside the big Spark: the Commodore 64 main board, drawn from its source file (assets/board/art.json, tools/board_art.py): both
    copper layers, pads, holes. It stands still. What the cursor touches fires: a signal runs along exactly that net, both ways, branching where the
    copper branches, dives through vias onto the other side and comes up again, and the pads it reaches flash. Nothing runs while no signal does.
-   Signals, letters and puddle live on a grid of cells and read the same board as a cell map (board.png, nets*.png), once the page is idle or the
+   Signals, letters and puddle live on a grid of cells and read the same board as a cell map (board.webp, nets*.webp), once the page is idle or the
    cursor comes.
    Its lines run in stairs of 2 px, light falls on it from the upper right in dither, the copper stands off the board with a shadow and a bright flank
    (Vadim, 28.12.: "now i like the spark the way it is. lets keep it that way").
@@ -14,12 +14,12 @@ window.flow = (() => {
  const SIGNALS = {White: ['#ffffff', '#85b3ff', '#0c1327'], 'Pale gold': ['#ffe9b8', '#c2a468', '#4d3a10'], Gold: ['#ffd36b', '#b98a2f', '#5a3c00'], Amber: ['#ffb347', '#b3701c', '#5e3300'], Copper: ['#ffb08a', '#b8694a', '#5c2512'], Coral: ['#ff9d8f', '#b5584f', '#5e1c1c']};
  const signal = () => SIGNALS[V.sig] || [V.sigA, V.sigB, NIGHT];
  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16), mod = (a, n) => (a % n + n) % n;
- // classes of a cell, in the order of the greys of board.png: 0 outside, 1 substrate, 2 pour, 3 trace, 4 wide, 5 pad, 6 via, 7 hole, 8 silk (not shown: substrate)
+ // classes of a cell, in the order of the greys of board.webp: 0 outside, 1 substrate, 2 pour, 3 trace, 4 wide, 5 pad, 6 via, 7 hole, 8 silk (not shown: substrate)
  const GREYS = [0, 40, 80, 120, 160, 200, 220, 240, 255], copper = k => k >= 3 && k <= 6;
  const RAW = [.2, .7, 1];                                           // substrate, copper, pad: the puddle shows the board at full range
  const TAIL = 46, REACH = 620;                                       // of a signal, in 6 px cells: how long it is and how far it gets
  // the picture: n x m cells of PX device px, q of them per 6 px cell; the board's cell 0 lies at X, Y. list: the cells inside the Spark, shown: the same as a map. SX, SY: its centre in px
- const AT = [1108, 80], STAIR = 2;                                    // the board's cell under the centre of the Spark, and the size of the stairs in px
+ const AT = () => innerWidth < 700 ? [661, 264] : [1108, 80], STAIR = 2;                                    // the board's cell under the centre of the Spark, and the size of the stairs in px. On phones another place: there the level bus of thin lines ran through the words (Vadim, comment 246)
  let n = 0, m = 0, PX = 6, q = 1, X = 0, Y = 0, list = [], shown = [], below = false, star, SX = 0, SY = 0, radius = 1, hot = [], stale = true;
  let raf = 0, last = 0, seen = true, live = false, board;
  let waves = [], lit = [], at = null, under = 0, fired = new Map(), idle = 0;
@@ -36,17 +36,26 @@ window.flow = (() => {
  board = empty(1, 1, Uint8Array.of(1));                               // bare substrate until the board has arrived
  // a picture as numbers, one per pixel, read a strip at a time so that no single task is long
  async function read(name, out, value) {
+  if (!DITHER.reads) return spare(name.split('.')[0], out, value);
   const p = new Image(); p.src = 'assets/board/' + name; await p.decode(); const s = document.createElement('canvas'); s.width = p.width; s.height = p.height;
   const g = s.getContext('2d', {willReadFrequently: true}), a = new out(p.width * p.height); g.drawImage(p, 0, 0);
   for (let y = 0; y < p.height; y += 128) { const d = g.getImageData(0, y, p.width, Math.min(128, p.height - y)).data; for (let i = 0, k = y * p.width; i < d.length; i += 4, k++) a[k] = value(d[i], d[i + 1]); await new Promise(ok => setTimeout(ok)); }
   return {w: p.width, h: p.height, a};
  }
+ // where a canvas gives back noise (dither.js), the same maps come as bytes in a script (tools/board_maps.py)
+ let maps = null;
+ async function spare(name, out, value) {
+  maps ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'assets/board/maps.js'; s.onload = ok; s.onerror = no; document.head.append(s); }).then(() => new Response(new Blob([Uint8Array.from(atob(BOARD_MAPS.gz), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const all = new Uint8Array(await maps), {w, h} = BOARD_MAPS, size = w * h, a = new out(size), from = name === 'board' ? 0 : name === 'nets' ? size : 3 * size;
+  for (let i = 0; i < size; i++) a[i] = name === 'board' ? value(all[i]) : value(all[from + 2 * i], all[from + 2 * i + 1]);
+  return {w, h, a};
+ }
  // grey -> class
  const CLASS = Uint8Array.from({length: 256}, (_, g) => { let q = 0; while (q < 8 && g > (GREYS[q] + GREYS[q + 1]) / 2) q++; return q === 8 ? 1 : q; });
  let asked = null, wired = null;
  // the cells; then the two net maps, which only signals need
- const loadBoard = () => asked ||= read('board.png', Uint8Array, g => CLASS[g]).then(({w, h, a}) => { board = empty(w, h, a); api.moved?.(); return board; });
- const want = () => wired ||= loadBoard().then(b => still || Promise.all(['nets.png', 'nets-top.png'].map(f => read(f, Uint16Array, (r, g) => r + 256 * g))).then(([a, z]) => { b.net = a.a; b.top = z.a; }, () => { b.net = label(b); })).catch(() => {});
+ const loadBoard = () => asked ||= read('board.webp', Uint8Array, g => CLASS[g]).then(({w, h, a}) => { board = empty(w, h, a); api.moved?.(); return board; });
+ const want = () => wired ||= loadBoard().then(b => still || Promise.all(['nets.webp', 'nets-top.webp'].map(f => read(f, Uint16Array, (r, g) => r + 256 * g))).then(([a, z]) => { b.net = a.a; b.top = z.a; }, () => { b.net = label(b); })).catch(() => {});
  const idly = f => window.requestIdleCallback ? requestIdleCallback(f, {timeout: 3000}) : setTimeout(f, 1500), settled = () => setTimeout(() => idly(want), 2000);
  document.readyState === 'complete' ? settled() : addEventListener('load', settled);
  const boardAt = (i, j) => mod(j - Y, board.h) * board.w + mod(i - X, board.w);
@@ -63,8 +72,8 @@ window.flow = (() => {
   }
   return {cells, dist, id};
  }
- function fire(s, reach = REACH, power = 1, wait = 0) {
-  reach *= q; const w = walk(board, s, reach); if (w.cells.length < 4) return; w.born = performance.now() + wait; w.power = power; w.reach = reach; w.lo = 0; waves.push(w); if (waves.length > 32) waves.shift(); go();
+ function fire(s, reach = REACH, power = 1, wait = 0, least = 4) {
+  reach *= q; const w = walk(board, s, reach); if (w.cells.length < least) return false; w.born = performance.now() + wait; w.power = power; w.reach = reach; w.lo = 0; waves.push(w); if (waves.length > 32) waves.shift(); go(); return true;
  }
  // where the signals are at time t, written into heat (this side) and ghost (the other); lit: the cells that are on
  function heat(t) {
@@ -114,14 +123,20 @@ window.flow = (() => {
  let art = null, asking = null, ground = null, parts = null, litArt = [], later = 0, S = 1, flash = null;
  // every string of art.json becomes a path once
  const paths = v => typeof v === 'string' ? new Path2D(v) : Array.isArray(v) ? (typeof v[0] === 'number' ? [v[0], paths(v[1])] : v.map(paths)) : typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, paths(x)])) : v;
- const loadArt = () => asking ||= fetch('assets/board/art.json', {priority: 'high'}).then(r => r.json()).then(a => { art = paths(a); fresh(); if (paint()) api.moved?.(); }).catch(() => {});
+ const loadArt = () => asking ||= fetch('assets/board/art.json', {priority: 'high'}).then(r => r.json()).then(a => { art = paths(a); fresh(); if (live && paint()) api.moved?.(); }).catch(() => {});
  loadArt();
  // draw(context in tenths of a board cell) as a shape without half tones. At its edges the board begins again. flat: draw(context in px of the picture), once
  function stencil(draw, flat) {
   const s = mk(Math.ceil(n * PX / S), Math.ceil(m * PX / S)), g = s.getContext('2d', {willReadFrequently: true}), k = PX / S; g.lineCap = g.lineJoin = 'round';
   if (flat) { g.scale(1 / S, 1 / S); draw(g); } else
   for (let x = X > 0 ? X - art.w : X; x < n; x += art.w) for (let y = Y > 0 ? Y - art.h : Y; y < m; y += art.h) { g.setTransform(k / 10, 0, 0, k / 10, x * k, y * k); draw(g); }
+  if (!DITHER.reads) return hard(s);
   const im = g.getImageData(0, 0, s.width, s.height), d = new Uint32Array(im.data.buffer); for (let i = 0; i < d.length; i++) d[i] = d[i] >>> 24 > 110 ? 0xff000000 : 0; g.putImageData(im, 0, 0); return s;
+ }
+ // the same threshold as a filter, for where the pixels cannot be read
+ function hard(s) {
+  if (!document.getElementById('hard')) document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hard" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 1 1 1 1"/></feComponentTransfer></filter></svg>');
+  const c = mk(s.width, s.height), g = c.getContext('2d'); g.filter = 'url(#hard)'; g.drawImage(s, 0, 0); return c;
  }
  const tint = (s, fill) => { const c = mk(s.width, s.height), g = c.getContext('2d'); g.drawImage(s, 0, 0); g.globalCompositeOperation = 'source-in'; g.imageSmoothingEnabled = false; typeof fill === 'string' ? (g.fillStyle = fill, g.fillRect(0, 0, c.width, c.height)) : g.drawImage(fill, 0, 0, fill.width * PX * q / S, fill.height * PX * q / S); return c; };
  const lay = (g, s, x = 0, y = 0, size = S) => { g.imageSmoothingEnabled = false; g.drawImage(s, x * size, y * size, s.width * size, s.height * size); };
@@ -148,27 +163,39 @@ window.flow = (() => {
  }
 
  const litLines = tier => litArt[tier] ||= drawArt(signal()[3 - tier]);
- const fresh = () => { stale = true; ground = parts = null; litArt = []; clearTimeout(later); };
+ const fresh = () => { stale = true; shot = inks = null; ground = parts = null; litArt = []; clearTimeout(later); };
 
- // everything once, then only what the signals touch. on: the opening, a grid of its own: 1 the light in front, only the copper in a signal's colour, 2 the board. True if the picture is another one than before
+ // The canvas keeps its picture, only cells that change are painted again. on: the opening, a grid of its own: 1 the light in front, only the copper in a
+ // signal's colour, 2 the board. Signals: blocks of one cell and half a cell more all round (a line's edge spills over its cell, the next line is further),
+ // kept on a grid of those halves: have is what the canvas shows, wish what it should, 0 the board, 2 and 3 lit. True if the picture may be another one
+ let shot = null, have = null, wish = null, under0 = {}, inks = null;
+ const apple = navigator.vendor.startsWith('Apple');
  function paint(on) {
-  if (!n || !art) return false; const W = n * PX, H = m * PX; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; stale = true; }
-  const block = (src, k) => { const d = PX >> 1, x = k % n * PX - d, y = (k / n | 0) * PX - d, s = PX + 2 * d; c.clearRect(x, y, s, s); c.drawImage(src, x, y, s, s, x, y, s, s); };   // half a cell more: a line's edge spills over its cell, the next line is further
-  const full = stale || !!on, had = hot.length;
+  if (!n || !art) return false; const W = n * PX, H = m * PX; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; stale = true; shot = null; }
+  const put = (src, x, y, w, h) => { c.clearRect(x, y, w, h); if (src) c.drawImage(src, x, y, w, h, x, y, w, h); };
+  if (on) {
+   const {px, cols, n: rows, st} = on; if (!shot) { c.clearRect(0, 0, W, H); shot = new Uint8Array(cols * rows); } ground ||= drawArt(); stale = true;
+   // thousands of cells change in one frame. Blink and Gecko: one path per source, filled with the picture itself (a call per cell costs them 3x).
+   // WebKit is the other way round, there such a path takes half a second: one call per rectangle
+   const srcs = [ground, litLines(3)], paths = apple ? null : [new Path2D(), new Path2D()];
+   DITHER.patch(st.map(v => v > 1 ? 1 : v ? 2 : 0), shot, cols, [0, 0, cols, rows], (k, i, j, w, h) => !k ? c.clearRect(i * px, j * px, w * px, h * px) : apple ? put(srcs[k - 1], i * px, j * px, w * px, h * px) : paths[k - 1].rect(i * px, j * px, w * px, h * px));
+   if (!apple) { inks ||= srcs.map(src => c.createPattern(src, 'no-repeat')); inks.forEach((ink, k) => { c.fillStyle = ink; c.fill(paths[k]); }); }
+   return true;
+  }
+  shot = null; const full = stale, had = hot.length, d = PX >> 1, sw = 2 * n + 1;
   if (full) {
-   stale = !!on; ground ||= drawArt(); c.globalCompositeOperation = 'copy'; c.drawImage(ground, 0, 0);
-   if (on) for (const want of [2, 1]) {
-    const {px, cols, n, st} = on, s = mk(cols, n), g = s.getContext('2d'), a = g.createImageData(cols, n); for (let k = 0; k < st.length; k++) if (st[k] >= want) a.data[k * 4 + 3] = 255; g.putImageData(a, 0, 0);
-    // cut the board to its cells, then lay the lit board below it, cut to both kinds
-    if (want === 2) { c.globalCompositeOperation = 'destination-in'; c.imageSmoothingEnabled = false; c.drawImage(s, 0, 0, cols * px, n * px); }
-    else { const l = flash ||= mk(W, H), f = l.getContext('2d'); if (l.width !== W || l.height !== H) { l.width = W; l.height = H; } f.globalCompositeOperation = 'copy'; f.drawImage(litLines(3), 0, 0); f.globalCompositeOperation = 'destination-in'; f.imageSmoothingEnabled = false; f.drawImage(s, 0, 0, cols * px, n * px); c.globalCompositeOperation = 'destination-over'; c.drawImage(l, 0, 0); }
-   }
-   c.globalCompositeOperation = 'source-over';
+   stale = false; ground ||= drawArt(); c.globalCompositeOperation = 'copy'; c.drawImage(ground, 0, 0); c.globalCompositeOperation = 'source-over'; have = new Uint8Array(sw * (2 * m + 1)); wish = have.slice(); hot = [];
    // the lit copies take a moment to draw: ready before the first signal
-   if (!on && !still) { clearTimeout(later); later = setTimeout(() => { litLines(2); later = setTimeout(() => litLines(3), 100); }, 600); }
-  } else for (const k of hot) block(ground, k);
-  hot = [];
-  if (lit.length && !on) for (const k of list) { const h = board.heat[boardAt(k % n, k / n | 0)] / 255; if (!h) continue; const tier = h > .675 ? 3 : h > .3 ? 2 : 0; if (tier) { block(litLines(tier), k); hot.push(k); } }   // hairlines take no dither
+   if (!still) { clearTimeout(later); later = setTimeout(() => { litLines(2); later = setTimeout(() => litLines(3), 100); }, 600); }
+  }
+  let x0 = sw, y0 = 2 * m + 1, x1 = 0, y1 = 0; const old = hot; hot = [];
+  const span = o => { const x = o % sw, y = o / sw | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; };
+  for (const o of old) { wish[o] = 0; span(o); }
+  if (lit.length && (under0.board !== board || under0.list !== list)) under0 = {board, list, at: Int32Array.from(list, k => boardAt(k % n, k / n | 0))};
+  if (lit.length) for (let a = 0; a < list.length; a++) { const h = board.heat[under0.at[a]]; if (h <= 76) continue; const k = list[a], i = k % n, j = k / n | 0, tier = h > 172 ? 3 : 2;   // hairlines take no dither
+   for (let y = 2 * j; y < 2 * j + 3; y++) for (let x = 2 * i, o = y * sw + x; x < 2 * i + 3; x++, o++) { wish[o] = tier; hot.push(o); span(o); } }
+  const left = a => (a >> 1) * PX - d + (a & 1) * 2 * d;              // where half column or row a begins
+  DITHER.patch(wish, have, sw, [x0, y0, x1 + 1, y1 + 1], (k, a, b, w, h) => { const x = left(a), y = left(b), wide = left(a + w) - x, high = left(b + h) - y; if (wide && high) put(k ? litLines(k) : ground, x, y, wide, high); });
   return full || had > 0 || hot.length > 0;
  }
  // what the ground shows at cell i, j: value 0..1 for the letters, which continue it (puddle.js), raw at full range
@@ -177,12 +204,14 @@ window.flow = (() => {
  const raw = (i, j) => { const s = boardAt(i, j), k = kind(board.k[s]); return Math.min(1, RAW[k] + (k ? board.heat[s] / 255 * .6 : 0)); };
  // cols x rows cells of P px, path: the Spark, x, y: its centre, r: its radius
  function size(cols, rows, P, path, x, y, r) {
-  n = cols; m = rows; PX = P; star = path; SX = x; SY = y; radius = r; q = V.cell / groundCell(); S = Math.max(1, Math.round(STAIR * P / groundCell())); X = Math.round(x / P) - AT[0]; Y = Math.round(y / P) - AT[1]; drop(); fresh();
-  const s = mk(n, m), g = s.getContext('2d', {willReadFrequently: true}); g.scale(1 / P, 1 / P); g.fill(path); g.lineWidth = P; g.stroke(path); const d = g.getImageData(0, 0, n, m).data; list = []; shown = new Uint8Array(n * m); for (let k = 0; k < n * m; k++) if (d[k * 4 + 3]) { list.push(k); shown[k] = 1; }
+  n = cols; m = rows; PX = P; star = path; SX = x; SY = y; radius = r; q = V.cell / groundCell(); S = Math.max(1, Math.round(STAIR * P / groundCell())); const at0 = AT(); X = Math.round(x / P) - at0[0]; Y = Math.round(y / P) - at0[1]; drop(); fresh();
+  const d = DITHER.covers(n, m, [1 / P, 0, 0, 1 / P, 0, 0], path, P); list = []; shown = new Uint8Array(n * m); for (let k = 0; k < n * m; k++) if (d[k * 4 + 3]) { list.push(k); shown[k] = 1; }
   if (live) { paint(); api.moved?.(); go(); }                         // at once: the next signal may be seconds away, until then the old picture would hang there stretched
  }
+ // where painting the signals and what follows them takes long, they are painted half as often: the same picture, fewer of them
+ let every = 30;
  const step = t => {
-  raf = 0; if (!seen || !live) return; if (t - last >= 30) { last = t; heat(performance.now()); if (paint()) api.moved?.(); } if (waves.length) raf = requestAnimationFrame(step); };
+  raf = 0; if (!seen || !live) return; if (t - last >= every) { last = t; const from = performance.now(); heat(from); if (paint()) api.moved?.(); every = performance.now() - from > 12 ? 64 : 30; } if (waves.length) raf = requestAnimationFrame(step); };
  const go = () => { if (live && seen && waves.length) raf ||= requestAnimationFrame(step); };
  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) at = null; go(); }).observe(cv);
  // cols: cells across the picture, whatever the size of its canvas (mobile.js aims with it)
@@ -190,7 +219,8 @@ window.flow = (() => {
  const warm = (i, j) => { const s = boardAt(i, j); return copper(board.k[s]) ? board.heat[s] / 255 : 0; };
  // a few waves at once, to see their colour while it is being chosen
  const show = () => { if (still || waves.length > 6) return; want().then(() => { for (let a = 0, t = 0; a < 6 && t < 200 && list.length; t++) { const k = list[Math.random() * list.length | 0], s = k / n * PX < innerHeight * 2 ? hit(k % n, k / n | 0, 0) : -1; if (s >= 0) { fire(s, REACH, 1, a * 90); a++; } } }); };
- const api = {cv, ready: loadArt(), warmUp: () => { if (art && n) { ground ||= drawArt(); litLines(3); } }, signal, warm, show, get cols() { return n; }, raw, value, size, paint, fire: (i, j) => { const s = hit(i, j, 3); if (s >= 0) fire(s); },
-  run(on) { if (on === live) return; live = on; if (on) { paint(); go(); } else { drop(); at = null; } }};
+ const wipe = () => { if (shot) { c.clearRect(0, 0, cv.width, cv.height); shot = null; } };
+ const api = {cv, wipe, ready: loadArt(), cells: loadBoard, warmUp: () => { if (art && n) { ground ||= drawArt(); litLines(3); } }, signal, warm, show, get cols() { return n; }, raw, value, size, paint, fire: (i, j, least) => { const s = hit(i, j, 3); return s >= 0 && fire(s, REACH, 1, 0, least); },
+  run(on) { if (on === live) return; live = on; if (on) { paint(); go(); } else { drop(); at = null; c.clearRect(0, 0, cv.width, cv.height); stale = true; shot = null; } }};
  return api;
 })();

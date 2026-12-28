@@ -40,18 +40,19 @@
   ag.putImageData(img, 0, 0); };
  // ---- on the glass: p = how far the tube is switched on. First a short bright line grows, then it opens into the picture
  let p = 0, on = false, seen = true, raf = 0, last = 0, from = 0, shown = -1;
- const draw = () => { if (!path) return; const lit = p > 0; scene((last - from) / 1000, lit);
+ const draw = () => { if (!path) return; const lit = p > 0; scene(Math.max(0, last - (from ?? last)) / 1000, lit);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.clip(path); g.imageSmoothingEnabled = false;
   const grow = Math.min(1, p / .4), open = Math.max(0, (p - .4) / .6), mid = LH >> 1, half = Math.round(open * open * (3 - 2 * open) * (mid + 1));
   for (let c = 0; c < LW; c++) { const x = c * n, y = Math.round(-slope * (W - x)); if (!lit || p === 1) { g.drawImage(art, c, 0, 1, LH * n, x, y, n, LH * n); continue; }
    if (Math.abs(c + .5 - LW / 2) > grow * LW / 2) continue; const y0 = Math.max(0, mid - half), h = Math.min(LH, mid + half + 1) - y0;
    g.drawImage(art, c, y0 * n, 1, h * n, x, y + y0 * n, n, h * n); g.fillStyle = half ? '#c4d8ff' : '#fff'; g.fillRect(x, y + y0 * n, n, n); half && g.fillRect(x, y + (y0 + h - 1) * n, n, n); }
   g.globalCompositeOperation = 'destination-out'; g.lineWidth = 1.3 * devicePixelRatio; g.stroke(path); g.restore(); };       // leave the line round the glass whole
- const tick = t => { const dt = Math.min(50, t - (last || t)), goal = on ? 1 : 0;
+ // the round starts with the first frame, on the clock of the frames: performance.now() can run ahead of it (after the comment mode of the review), and before zero the robots drove through each other (Vadim, comment 266)
+ const tick = t => { from ??= t; const dt = Math.min(50, t - (last || t)), goal = on ? 1 : 0;
   if (p !== goal) { p = on ? Math.min(1, p + dt / 360) : Math.max(0, p - dt / 240); last = t; draw(); shown = -1; }
   else { const k = Math.floor((t - from) / 100); last = t; if (k !== shown) { shown = k; draw(); } }
   raf = seen && (on || p > 0) ? requestAnimationFrame(tick) : (last = 0); };
- const to = v => { if (v === on) return; on = v; v && cv.classList.add('in'); if (still) { p = +v; return draw(); } if (v && !p) from = performance.now(); raf ||= requestAnimationFrame(tick); };
+ const to = v => { if (v === on) return; on = v; v && cv.classList.add('in'); if (still) { p = +v; return draw(); } if (v && !p) from = null; raf ||= requestAnimationFrame(tick); };
  a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && to(true)); a.addEventListener('pointerleave', () => to(false));
  a.addEventListener('focusin', e => e.target.matches(':focus-visible') && to(true)); a.addEventListener('focusout', () => to(false));
  if (matchMedia('(hover: none)').matches && !still) new IntersectionObserver(es => to(es.at(-1).isIntersecting), {rootMargin: '-38% 0px -38% 0px'}).observe(svg);

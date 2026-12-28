@@ -1,4 +1,4 @@
-board.png, board-top.png, silk.png, nets.png, nets-top.png, board.json, art.json: modified from "The C64 250407 replica", Copyright Bwack 2025
+board.webp, board-top.webp, silk.png, nets.webp, nets-top.webp, board.json, art.json: modified from "The C64 250407 replica", Copyright Bwack 2025
 (layout begun by Michael K., "Der Alte Bastler"), licensed under the CERN OHL v1.2 (copy: LICENSE-CERN-OHL-1.2.txt).
 These pictures are licensed under the CERN OHL v1.2 as well. Provided "as is", without any warranty.
 

@@ -1,0 +1,10 @@
+
+[data-draw],.map,.view,.case,.film>canvas,.shot canvas{display:none!important}
+.site .menu{display:none!important}
+@media(max-width:1000px){.site{position:absolute!important}.site .btn{display:none!important}.site nav{display:flex!important}.site nav a{min-height:44px;padding:0 12px;font-size:17px}}
+
+.panel{grid-template-columns:minmax(0,1fr)!important}.playlist button{pointer-events:none}
+.code header button{display:none!important}
+.made a{grid-template-columns:minmax(0,1fr)!important}
+.eink .playlist button span{display:block!important}.eink .playlist ol{padding-top:0!important}
+.parts{display:grid!important;gap:28px;padding-top:28px!important;overflow:visible!important}.done{min-height:0!important;grid-template-rows:none!important}

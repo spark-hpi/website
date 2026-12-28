@@ -53,11 +53,12 @@
  const real = on => { if (!project) return; want = on; if (still) { c = want; return shade(); } if (c !== want) r3 ||= requestAnimationFrame(fade); };
  // the pictures come only when the drawing is near
   const look = () => { if (!project || !near2) return; const im = new Image(); im.src = root + src.replace('.webp', '-flat.webp');
-   im.decode().then(() => svg.querySelectorAll('.s image').forEach(e => { e.setAttribute('width', im.naturalWidth); e.setAttribute('height', im.naturalHeight); e.setAttribute('href', im.src); })); };
+   im.decode().then(() => svg.querySelectorAll('.s image').forEach(e => { e.setAttribute('width', im.naturalWidth); e.setAttribute('height', im.naturalHeight); e.setAttribute('href', im.src); })).catch(() => {}); };
   svg.insertAdjacentHTML('afterbegin', `<path class="ax" d="M${[-1, 1].map(e => [(wide[1] + e * ax * k * 5) * 10, (wide[2] + e * ay * k * (ax ? 5 : 3.95)) * 10].join(' ')).join('L')}"/>`);
   if (project) { shade(); new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect(); near2 = true; veils(); look(); }, {rootMargin: '800px 0px'}).observe(svg); }
   // line widths in screen px, set in drawing units so that dash lengths mean the same in every browser
-  function fit() { svg.style.setProperty('--u', k * W * 10 / svg.clientWidth + 'px'); const s = CELL * wide[0] * W * 10 / svg.clientWidth; if (s !== cell && isFinite(s)) grid(cell = s); } new ResizeObserver(fit).observe(svg.parentNode); fit();
+  // the width is read only when the layout changes: reading it while the drawing moves would lay the page out again in every frame
+  let cw = 0, ch = 0; const wd = () => cw ||= svg.clientWidth, ht = () => ch ||= svg.clientHeight; function fit() { const w = wd(); svg.style.setProperty('--u', k * W * 10 / w + 'px'); const s = CELL * wide[0] * W * 10 / w; if (s !== cell && isFinite(s)) grid(cell = s); } const measure = () => { cw = ch = 0; fit(); }; new ResizeObserver(measure).observe(svg.parentNode); fit();
   let x = REST, v = 0, goal = x, raf = 0, last = 0; put(x);
   const tick = t => { const dt = Math.min(34, t - (last || t - 16)) / 4000 * V.open / 100; last = t; for (let i = 0; i < 4; i++) { v += (-150 * (x - goal) - 22 * v) * dt; x += v * dt; } if (Math.abs(x - goal) < 5e-4 && Math.abs(v) < 5e-3) { x = goal; v = 0; raf = last = 0; } else raf = requestAnimationFrame(tick); put(x); };
   const to = y => { goal = y; real(project && (stage ? y > .25 : y === HOVER) ? 1 : 0); if (still) return put(x = y); if (x !== y || v) raf ||= requestAnimationFrame(tick); };
@@ -73,8 +74,8 @@
   const play = () => { cancelAnimationFrame(r2); t0 = 0; r2 = requestAnimationFrame(run); };
   if (!still) { at(0); new IntersectionObserver((es, ob) => es.some(e => e.isIntersecting) && (ob.disconnect(), r2 || play()), {threshold: .35}).observe(svg); }
   // for a stage: the size of the field and the part of it that the drawing may fill (the rest is for labels), and where a part lies on screen
-  const field = (w, h, iw = w, ih = h) => { W = w; H = h; IW = iw; IH = ih; frames(); put(x); };
-  const place = (i, X, Y, at = x) => { const m = project ? at : 1, [K, cx, cy] = near.map((v, j) => v + (wide[j] - v) * m), [dx, dy] = off(parts[i], at), s = svg.clientWidth / (K * W); return [(X + dx - cx) * s + svg.clientWidth / 2, (Y + dy - cy) * s + svg.clientHeight / 2]; };
+  const field = (w, h, iw = w, ih = h) => { W = w; H = h; IW = iw; IH = ih; cw = ch = 0; frames(); put(x); };
+  const place = (i, X, Y, at = x) => { const m = project ? at : 1, [K, cx, cy] = near.map((v, j) => v + (wide[j] - v) * m), [dx, dy] = off(parts[i], at), w = wd(), s = w / (K * W); return [(X + dx - cx) * s + w / 2, (Y + dy - cy) * s + ht() / 2]; };
   if (svg.dataset.wide) big.addEventListener('change', () => field(...(big.matches ? svg.dataset.wide : svg.dataset.box || '11 8').split(' ').map(Number)));
   return {svg, parts, groups: g, field, place, still, get x() { return x; }, set onput(f) { after = f; }, play, end, to, look, at: t => { cancelAnimationFrame(r2); at(t); }};
  });
