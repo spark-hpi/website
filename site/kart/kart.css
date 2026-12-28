@@ -1,0 +1,57 @@
+@font-face{font-family:"Google Sans Flex";src:url(assets/GoogleSansFlex.woff2);font-weight:300 700}
+:root{--bg:#0c1327;--blue:#85b3ff;--pale:#c4d8ff;--mid:#4f7fe0;--deep:#25458c;--text:#b9c6e4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+button,a,kbd{font:inherit;color:inherit}button{cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none}
+[hidden]{display:none!important}
+/* everything measures itself against the window of the game, not the screen */
+.game{position:relative;container-type:size;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font:500 17px/1.4 "Google Sans Flex",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.game>canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.hud{--o:var(--bg);text-shadow:2px 0 var(--o),-2px 0 var(--o),0 2px var(--o),0 -2px var(--o),2px 2px var(--o),-2px 2px var(--o),2px -2px var(--o),-2px -2px var(--o);position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums;font-weight:600}
+.hud p{position:absolute}.hud .left{position:absolute;left:max(18px,env(safe-area-inset-left));top:14px}.hud .left p{position:static}
+.place b{font-size:clamp(44px,13cqh,84px);line-height:.9;font-weight:700;letter-spacing:-.04em}.place span{font-size:clamp(17px,3.6cqh,24px);color:var(--pale);margin-left:4px}
+.lap{margin-top:4px;font-size:clamp(16px,3.4cqh,22px)}
+.chart{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));image-rendering:pixelated}.finger .chart{bottom:auto;top:66px}
+.call{white-space:pre-line;left:0;right:0;top:27cqh;text-align:center;font-size:clamp(40px,15cqh,120px);line-height:1;font-weight:700;letter-spacing:-.03em}.call.small{font-size:clamp(22px,6cqh,44px)}
+.item{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:18px;width:64px;height:64px;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--blue);opacity:0}
+.item svg{display:none;height:36px;fill:var(--blue)}.item .i-cell{fill:#ffb31f}.item kbd{text-shadow:none;position:absolute;right:-1.5px;top:-1.5px;min-width:22px;font-size:14px;line-height:22px;text-align:center;background:var(--blue);color:var(--bg)}
+.item[data-item]{opacity:1}.item[data-item=spark] .i-spark,.item[data-item=cell] .i-cell{display:block}
+
+.tools{position:absolute;z-index:3;right:max(14px,env(safe-area-inset-right));top:14px;display:flex;gap:6px}
+.tools button,.line{min-height:44px;padding:0 14px;background:var(--bg);border:1.5px solid var(--blue);color:#fff;font-weight:600;white-space:nowrap}
+.tools button:hover,.line:hover{background:var(--blue);color:var(--bg)}
+
+/* words stand on the dark blue of the page, its edges run out in dither */
+.card{--d:conic-gradient(var(--bg) 25%,#0000 0 50%,var(--bg) 0 75%,#0000 0) 0 100%/4px 4px;position:absolute;z-index:2;left:0;bottom:0;display:none;gap:16px;justify-items:start;padding:clamp(18px,3cqw,36px);width:min(100% - 16px,470px);background:var(--bg)}
+.card::before,.card::after{content:"";position:absolute;background:var(--d)}.card::before{left:0;right:-16px;top:-16px;height:16px}.card::after{top:0;bottom:0;left:100%;width:16px}
+.card h1,.card h2{font-size:clamp(40px,10cqmin,76px);line-height:.95;font-weight:700;letter-spacing:-.045em;color:#fff}.card p{max-width:27em;color:#fff;text-wrap:pretty}
+.go{min-height:56px;padding:0 34px;border:0;background:var(--blue);color:var(--bg);font-size:20px;font-weight:700;background-image:conic-gradient(var(--mid) 25%,#0000 0 50%,var(--mid) 0 75%,#0000 0);background-size:4px 4px;background-position:0 100%;background-repeat:repeat-x}
+.go:hover{background-image:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row .line{min-height:56px;padding:0 22px;font-size:18px}
+.card .label{margin-bottom:calc(-1*var(--label,10px));font-size:17px;line-height:1.3;font-weight:600;letter-spacing:0}.pick{display:flex;width:100%;margin-left:-8px}.pick button{flex:0 1 48px;width:44px;height:44px;border:1.5px solid #0000;background:none;padding:7px}.pick button::before{content:"";display:block;width:100%;height:100%;background:var(--c)}.pick button[aria-checked=true]{border-color:#fff}
+.keys{display:flex;flex-wrap:wrap;gap:8px 20px}.keys div{display:flex;align-items:center;gap:8px}.keys dt{display:flex;gap:3px}
+.keys kbd{min-width:28px;padding:0 7px;line-height:26px;text-align:center;border:1.5px solid var(--blue);background:var(--bg);font-size:15px}
+.by{display:none}.by button{min-height:44px;min-width:92px;padding:0 18px;background:none;border:1.5px solid var(--deep);color:var(--pale);font-weight:600}.by button+button{margin-left:-1.5px}.by button[aria-checked=true]{position:relative;border-color:#fff;color:#fff}.finger .by:not([hidden]){display:flex}
+.thumbs{display:none}.card .credit{font-size:14px;color:var(--pale)}.credit a{text-underline-offset:3px}
+.order{display:flex;gap:4px;list-style:none}.order li{width:26px;height:26px;background:var(--c)}.order .me{outline:3px solid #fff;outline-offset:2px;margin:0 5px}
+[data-state=menu] .start,[data-state=pause] .rest,[data-state=end] .end{display:grid}
+/* the page darkens behind text through the same dither as everywhere: a checkerboard, no glass */
+.game::after{content:"";position:absolute;inset:0;pointer-events:none;display:none;background:conic-gradient(var(--bg) 25%,#0000 0 50%,var(--bg) 0 75%,#0000 0) 0 0/4px 4px}
+[data-state=pause]::after{display:block}
+[data-state=menu] .hud,[data-state=load] .hud,[data-state=menu] .pause,[data-state=load] .tools,[data-state=pause] .pause,[data-state=end] .pause,[data-state=end] .hud,[data-state=pause] .hud{display:none}
+
+.touch{display:none}
+.steer{position:absolute;left:0;bottom:0;width:50%;height:78%;touch-action:none}.steer i{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:34px;width:132px;height:60px;border:2px solid #fff;background:rgb(12 19 39/.45)}.steer i::after{content:"";position:absolute;left:calc(50% - 26px + var(--s,0)*37px);top:4px;width:52px;height:48px;background:#fff}
+.touch button{position:absolute;touch-action:none;border:2px solid #fff;background:rgb(12 19 39/.45);color:#fff;font-weight:700;font-size:18px}.touch button.on{background:#fff;color:var(--bg)}
+.t-drift{right:max(20px,env(safe-area-inset-right));bottom:30px;width:112px;height:92px}.t-item{right:calc(max(20px,env(safe-area-inset-right)) + 122px);bottom:30px;width:80px;height:68px;opacity:.45}.t-item.has{opacity:1;background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.finger[data-state=race] .touch,.finger[data-state=count] .touch{display:block}.finger .keys,.finger .item kbd{display:none}.finger .thumbs{display:block}.finger .item{bottom:auto;top:calc(14px + clamp(80px,24cqh,130px))}
+@container (max-width:560px){.card{width:100%}.card::after{display:none}.card::before{right:0}.tools button{padding:0 10px;font-size:15px}.finger .item{top:calc(clamp(112px,25cqh,190px))}}
+@container (max-height:470px){.card{gap:9px;padding-block:14px}.card h1,.card h2{font-size:40px}.go{min-height:46px}.row .line{min-height:46px}.start .keys kbd{line-height:22px}.hud .left{top:8px}.finger .item{left:calc(max(18px,env(safe-area-inset-left)) + 110px);top:12px;width:52px;height:52px}.finger .item svg{height:28px}.steer i{bottom:20px}.t-drift,.t-item{bottom:18px}}
+/* racing: only place, lap, item and pause */
+[data-state=race] .sound,[data-state=count] .sound,[data-state=race] .size,[data-state=count] .size,.boxed:not(.full) .size{display:none}
+/* steered by tilting: the slider only shows the tilt, both thumbs are free */
+.tilting .steer{pointer-events:none;width:100%;height:0}.tilting .steer i{left:50%;translate:-50%;width:84px;height:14px;bottom:max(20px,env(safe-area-inset-bottom));border-width:1.5px}.tilting .steer i::after{width:22px;height:11px;top:0;left:calc(50% - 11px + var(--s,0)*29px)}
+.tilting .t-item{right:auto;left:max(20px,env(safe-area-inset-left));width:112px;height:92px}.tilting .t-drift{width:132px;height:112px}
+.none{max-width:none}[data-state=none] .none{display:block}[data-state=none] .hud,[data-state=none] .tools,[data-state=none] .touch{display:none}

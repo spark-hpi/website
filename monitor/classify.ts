@@ -38,7 +38,7 @@ const SECRETS =
 const EXPLOITS =
   /\.(?:php\d?|phtml|aspx?|jspx?|cgi|do|action|cfm)(?:\/|$)|\/(?:wp-|wordpress|xmlrpc|phpmyadmin|pma|myadmin|adminer|cgi-bin|vendor\/|actuator|solr|jenkins|hudson|manager\/html|owa|ecp|autodiscover|boaform|hnap1|goform|gponform|setup\.cgi|telescope|_ignition|_profiler|console|struts|geoserver|druid|nacos|containers\/json|v2\/_catalog|sdk$|evox|remote\/|dana-na|global-protect|\+cscoe\+|solarwinds|invoker|jmx-console|confluence|drupal|joomla|magento|cpanel|graphql|swagger|api-docs|graphiql)/i;
 // Our own pages, which may be about Docker Compose or backups
-const OURS = /^\/(?:workshops|events|blog|images|media|_astro|fonts|assets|static|en|de)\//;
+const OURS = /^\/(?:projects|pages|kart|workshops|events|blog|images|media|_astro|fonts|assets|static|en|de)\//;
 // Only Maker Night has an admin
 const ADMIN = /^\/(?:admin|administrator|login|signin|user\/login)(?:\/|$)/i;
 

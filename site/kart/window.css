@@ -1,0 +1,13 @@
+/* The game window on a page. Colours come from the page (--bg, --blue, --white); the game itself loads only when somebody presses play. */
+.kart{position:relative;border:1.5px solid var(--white,#fff);background:#0c1327;color:#fff}
+.kart .bar{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding-left:18px;background:var(--bg,#000);border-bottom:1.5px solid var(--white,#fff);font:22px/1 "Departure Mono",monospace;text-transform:uppercase}
+.kart button{font:600 18px/1 "Google Sans Flex",system-ui,sans-serif;color:inherit;cursor:pointer;border-radius:0;-webkit-appearance:none;appearance:none}
+.kart .bar button{align-self:stretch;min-width:48px;padding:0 18px;background:none;border:0;border-left:1.5px solid var(--white,#fff)}.kart .bar button:hover{background:#fff;color:#000}
+.kart .view{container-type:inline-size;position:relative;aspect-ratio:16/9;max-height:86vh;width:100%;overflow:hidden}.kart .view>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+.kart img{object-fit:cover;image-rendering:pixelated}
+.kart .play{display:grid;place-items:end start;padding:clamp(18px,3cqw,36px);background:none}.kart .play span{display:grid;place-items:center;min-width:148px;min-height:68px;padding:0 34px;background:#fff;color:#000;font-size:24px;font-weight:700}.kart .play:hover span{background:#000;color:#fff}
+.kart :focus-visible{outline:3px solid #fff;outline-offset:-6px}.kart .play:focus-visible span{outline:3px solid #000;outline-offset:-8px}
+/* full screen: the real one, or on phones without it the whole window of the browser */
+.kart.full{border:0}.kart.full .bar{display:none}.kart.full .view{aspect-ratio:auto;height:100%;max-height:none}
+.kart.kart.fill{position:fixed;margin:0;z-index:1000;inset:0;width:100vw;height:100dvh}html.kart-open{overflow:hidden}
+@media(max-width:700px){.kart{margin:0 calc(-1*var(--gut,0px));border-inline:0}.kart .view{aspect-ratio:4/5;max-height:78svh}.kart img{object-position:30% 50%}.kart .play span{min-width:112px;padding:0 24px}}

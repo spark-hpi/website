@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1327">
+<title>Debian, How To Home Server by Spark</title>
+<meta name="description" content="Install Debian on your server, step by step, and log in with a key.">
+<link rel="icon" href="../../../../assets/spark_filled.svg">
+<link rel="stylesheet" href="../../../../style.css">
+<link rel="stylesheet" href="../../../../pages/pages.css">
+<link rel="stylesheet" href="../../../../pages/server.css">
+<link rel="stylesheet" href="../../../../mobile.css">
+</head>
+<body class="page chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="mark" href="../../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a>
+ <nav aria-label="Main"><a href="../../../../projects/" aria-current="page">Projects</a><a href="../../../../about/">About</a><a href="../../../../join/">Join</a></nav>
+ <a class="btn line" href="../../../../partners/">Partner with us</a>
+ <button class="menu" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog class="sheet" tabindex="-1" autofocus aria-label="Menu">
+ <div class="bar"><a class="mark" href="../../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a><a class="btn line" href="../../../../partners/">Partner with us</a><button class="menu" type="button">Close</button></div>
+ <nav aria-label="Main"><a data-sub="sub-projects" href="../../../../projects/" aria-current="page">Projects</a><a href="../../../../about/">About</a><a href="../../../../join/">Join</a></nav>
+ <nav class="deeper" id="sub-projects" aria-label="Projects" hidden><button class="back" type="button">Back</button><a href="../../../../projects/maker-night-2026/">Maker Night</a><a href="../../../../projects/trmnl/">Spark × TRMNL Hackathon</a><a href="../../../../projects/spox/">Spox</a><a href="../../../../projects/home-server/">How To Home Server</a><a href="../../../../projects/" aria-current="page">All projects</a></nav>
+</dialog>
+<main id="main">
+<section class="top" aria-labelledby="h">
+ <div><a class="back" href="../../../../projects/home-server/#path">Home server, step 2 of 7</a><h1 id="h" class="long">Debian</h1></div>
+ <div class="say"><p>Install Debian on your server, step by step, and log in with a key.</p></div>
+</section>
+<section class="guide" id="guide" aria-label="Debian">
+<aside class="toc" aria-label="On this page"><details><summary><strong style="display:inline">On this page</strong></summary><ol><li class="d2"><a href="#using-the-installer-to-install-debian">Using the installer to install Debian</a></li><li class="d2"><a href="#get-your-ip">Get your IP</a></li><li class="d2"><a href="#remote-connection">Remote Connection</a></li><li class="d2"><a href="#key-based-authentication">Key Based Authentication</a></li></ol></details></aside>
+<article class="prose">
+<p>We have already prepared USB thumb drives with the installer, but if you want you can download <a href="https://etcher.balena.io/" rel="noopener">balenaEtcher</a> and a Debian install image (<a href="https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.4.0-amd64-netinst.iso" rel="noopener">x86</a>, <a href="https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/debian-13.4.0-arm64-netinst.iso" rel="noopener">ARM</a>) to flash your own.</p>
+<p>Insert the thumb drive and select it as a boot media in your BIOS. How exactly this looks will depend on your device. Generally, it is going to look like this:</p>
+<ul>
+<li>Connect the USB thumb drive.</li>
+<li>Press F2, F12 or DEL repeatedly after powering on your PC to enter the BIOS. Sometimes there is a message on the boot screen with the keys and the associated function, look for something like &quot;Firmware settings&quot; or &quot;Boot order&quot;.</li>
+<li>In the BIOS you want to look for something like &quot;Boot&quot; or &quot;Boot order&quot;.</li>
+<li>Now change the order of the entries so that the thumb drive is the first boot media, it should be named something like &quot;Debian&quot; or &quot;USB EFI drive&quot;.</li>
+<li>Exit the BIOS and save changes.</li>
+<li>Now your PC should reboot and start the installer.</li>
+</ul>
+<h2 id="using-the-installer-to-install-debian">Using the installer to install Debian</h2>
+<p>Follow the guide below to install Debian on your machine.
+Use the <code>RETURN KEY</code> (In German <code>ENTER TASTE</code>) to confirm a selection and the arrow keys to move up/down</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian1.webp" width="640" height="480" loading="lazy" alt="Debian Installer"><figcaption>Debian Installer</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian2.webp" width="1280" height="800" loading="lazy" alt="Lanuage Selection"><figcaption>Lanuage Selection</figcaption></figure>
+<p>You can also select German if you want. This simplifies the installation process and you do not have to answer a few of the installation Steps. Just skip the steps in the Guide. We will continue using the English installation process.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian3.webp" width="1280" height="800" loading="lazy" alt="Location selection"><figcaption>Location selection</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian4.webp" width="1280" height="800" loading="lazy" alt="Location selection Europe"><figcaption>Location selection Europe</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian5.webp" width="1280" height="800" loading="lazy" alt="Location selection Germany"><figcaption>Location selection Germany</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian6.webp" width="1280" height="800" loading="lazy" alt="Select locals"><figcaption>Select locals</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian7.webp" width="1280" height="800" loading="lazy" alt="Select keyboard layout"><figcaption>Select keyboard layout</figcaption></figure>
+<p>Select the keyboard you have. If you use an different keyboard layout choose it (for example English). Only keyboards directly connected are affected. If you connect from another PC it will use the layout of the connected PC.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian8.webp" width="1280" height="800" loading="lazy" alt="Load installer components"><figcaption>Load installer components</figcaption></figure>
+<p>We'll come across a few of these loading screens. Just wait a bit until you can continue.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian9.webp" width="1280" height="800" loading="lazy" alt="Configure network"><figcaption>Configure network</figcaption></figure>
+<p>The hostname is the 'name' of a device in the network. Unfortunately the network setup of the HPI does not allow to use these across different access points. We will will use the ip instead. Normal home router however does support using these without further configuration. This allows you to use <code>&lt;HOSTNAME&gt;.local</code> to connect to your server. This only works if you are in the same network (not outside your home).</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian10.webp" width="1280" height="800" loading="lazy" alt="Configure network domain name"><figcaption>Configure network domain name</figcaption></figure>
+<p>You can leave this empty.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian11.webp" width="1280" height="800" loading="lazy" alt="Set up user and password for root"><figcaption>Set up user and password for root</figcaption></figure>
+<p>You should choose a secure password. It will be your admin password. If possible use a randomly generated one with more than 8 characters and special characters!</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian12.webp" width="1280" height="800" loading="lazy" alt="Set up user and password for user"><figcaption>Set up user and password for user</figcaption></figure>
+<p>You do not have to use your real name.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian13.webp" width="1280" height="800" loading="lazy" alt="Username for user"><figcaption>Username for user</figcaption></figure>
+<p>You cannot use capital letters and some special characters. We recommend to choose a short name.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian14.webp" width="1280" height="800" loading="lazy" alt="Password for user"><figcaption>Password for user</figcaption></figure>
+<p>You can set the same password you choose for the admin user.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian15.webp" width="1280" height="800" loading="lazy" alt="Partitioning disc setup"><figcaption>Partitioning disc setup</figcaption></figure>
+<p>More waiting...</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian16.webp" width="1280" height="800" loading="lazy" alt="Partitioning disc options"><figcaption>Partitioning disc options</figcaption></figure>
+<p>We will use the entire disk as the boot and system drive.</p>
+<blockquote class="note warn"><strong>DATA WILL BE DELETED</strong><p>Your disk will be reformatted and all data on this disk will be deleted. Backup your disk if you have important data on it!</p>
+</blockquote>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian17.webp" width="1280" height="800" loading="lazy" alt="Select disc to format"><figcaption>Select disc to format</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian18.webp" width="1280" height="800" loading="lazy" alt="Select to partition the whole disc"><figcaption>Select to partition the whole disc</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian19.webp" width="1280" height="800" loading="lazy" alt="Write changes to disc"><figcaption>Write changes to disc</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian20.webp" width="1280" height="800" loading="lazy" alt="Confirm writing to disc"><figcaption>Confirm writing to disc</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian21.webp" width="1280" height="800" loading="lazy" alt="Installing base system"><figcaption>Installing base system</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian22.webp" width="1280" height="800" loading="lazy" alt="Configure packagemanager"><figcaption>Configure packagemanager</figcaption></figure>
+<p>No, we will use the current USB device.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian23.webp" width="1280" height="800" loading="lazy" alt="Configure packagemanager region"><figcaption>Configure packagemanager region</figcaption></figure>
+<p>It is recommend to choose a server nearest to you. This will drastically increase update and installation speed. We are currently in Germany, so select Germany. If you move the server to another country you might want to update it later.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian24.webp" width="1280" height="800" loading="lazy" alt="Configure packagemanager server"><figcaption>Configure packagemanager server</figcaption></figure>
+<p>The package manager uses 'mirrors' to download updates and programs. You can choose a different one but they might have limited download speed. Note that many universities, etc. also host mirrors.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian25.webp" width="1280" height="800" loading="lazy" alt="Configure packagemanager proxy"><figcaption>Configure packagemanager proxy</figcaption></figure>
+<p>You can leave this empty.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian26.webp" width="1280" height="800" loading="lazy" alt="Fetching updates"><figcaption>Fetching updates</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian27.webp" width="1280" height="800" loading="lazy" alt="Popularity contest"><figcaption>Popularity contest</figcaption></figure>
+<p>You can choose to participate if you want.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian28.webp" width="1280" height="800" loading="lazy" alt="Select desktop environment"><figcaption>Select desktop environment</figcaption></figure>
+<blockquote class="note"><strong>Use the</strong><p><code>SPACE</code> Key
+To change the selection use the arrow keys to move and <code>SPACE</code> to select / deselect use <code>RETURN</code> to <strong>confirm and continue</strong></p>
+</blockquote>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian29.webp" width="1280" height="800" loading="lazy" alt="Install selected software"><figcaption>Install selected software</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian30.webp" width="1280" height="800" loading="lazy" alt="Configure GRUB bootloader"><figcaption>Configure GRUB bootloader</figcaption></figure>
+<p>Even if another OS exists, override it. Leaving it install might cause problems later.</p>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian31.webp" width="1280" height="800" loading="lazy" alt="GRUP install location"><figcaption>GRUP install location</figcaption></figure>
+<figure><img src="../../../../assets/docs/how-to-home-server-debian32.webp" width="1280" height="800" loading="lazy" alt="Finished"><figcaption>Finished</figcaption></figure>
+<p>Now wait until the installation is done. Remove your USB Stick and reboot. Now you should be able to connect via SSH. For that we need the IP of you PC.</p>
+<h2 id="get-your-ip">Get your IP</h2>
+<p>After a reboot you will see a terminal prompting you to enter a username and after that a password:</p>
+<div class="code"><header>Text<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>SOME TEXT
+HOSTNAME login: &lt;YOUR USERNAME HERE&gt;</code></pre></div><p>After entering your username a password prompt should appear. Enter your password. Be aware that it will <strong>not be visible</strong> for security reasons.</p>
+<p>When you are logged in, enter</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>hostname -i</code></pre></div><p>This will display the IPv6 and IPv4. We will use the IPv4 because it is shorter (Should look like <code>10.60.70.42</code>).</p>
+<h2 id="remote-connection">Remote Connection</h2>
+<p>In your terminal of <strong>your PC</strong>, enter</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>ssh &lt;USERNAME&gt;@&lt;IP&gt;</code></pre></div><p>You should get a prompt like this. (Enter <code>yes</code> to accept the fingerprint)</p>
+<div class="code"><header>Text<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>The authenticity of host &#x27;&lt;IP&gt;&#x27; can&#x27;t be established.
+ED25519 key fingerprint is: SHA256:eUXGGm1YGsMAS7vkcx6JOJdOGHPem5gQp4taiCfCLB8
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+
+&lt;USERNAME&gt;@&lt;IP&gt;&#x27;s password:</code></pre></div><p>Enter the password you set. Note that it will not be shown when typing. If you log in successfully, you should see an output like</p>
+<div class="code"><header>Text<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>Linux &lt;IP&gt; 6.8.12-16 #1 SMP PREEMPT_DYNAMIC PMX 6.8.12-16 (2025-10-14T08:58Z) &lt;x86|ARM&gt;
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+You have mail.
+Last login: Sat Apr 18 10:00:59 2026 from 100.121.200.236
+&lt;USERNAME&gt;@&lt;IP&gt;:~#</code></pre></div><p>Now you can switch to the root (admin) user with the command</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>su -</code></pre></div><p>Enter the password again. Now the <code>&lt;USERNAME&gt;</code> should change to <code>root</code></p>
+<h2 id="key-based-authentication">Key Based Authentication</h2>
+<p><em>This step requires you to be root</em></p>
+<p>In the next steps we will setup root login with ssh keys.
+For that you need your ssh <strong>public</strong> key you created on you <strong>normal PC</strong> (<code>&lt;YOUR-USER-PATH&gt;/.ssh/id_ed25519.pub</code>).
+Next we have to copy the content of this file to <code>/root/.ssh/authorized_keys</code>
+We can add one by just running <strong>on your Server</strong></p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code><span class="n">echo</span> <span class="s">&quot;&lt;YOUR-KEY-CONTENTS-HERE&gt;&quot;</span> &gt;&gt; /root/.ssh/authorized_keys</code></pre></div><p>You can also add more keys by manually edit this file using <code>nano /root/.ssh/authorized_keys</code>. You can find more on <code>nano</code> at <span>How to nano</span>.</p>
+</article>
+<nav class="turn" aria-label="Chapters"><div><a class="link" href="../../../../projects/home-server/guide/choosing-an-os/">Back to Choosing an OS</a></div><div><span>Next chapter</span><div class="many"><a class="btn line" href="../../../../projects/home-server/guide/connecting-via-ssh/">Connecting via SSH</a></div></div></nav>
+</section>
+</main>
+<footer>
+ <nav aria-label="Footer"><a href="../../../../partners/">Partner with us</a><a href="../../../../join/">Join</a><a href="../../../../projects/">Guides</a><a href="https://github.com/spark-hpi">GitHub</a><a href="https://www.instagram.com/hpi.spark/">Instagram</a><a href="mailto:klub-spark-sprecher@hpi.de">E-mail</a><a href="../../../../impressum/">Impressum</a><a href="../../../../privacy/">Privacy</a></nav>
+ <div class="last"><svg class="line2" role="img" aria-label="The maker club" xmlns="http://www.w3.org/2000/svg" viewBox="13.8 -680.0 9383.3 690.0"><path d="M413.4 0H263.3V-670H413.4ZM662.1 -534.8H13.8V-670H662.1Z M1406.4 0H1256.3V-670H1406.4ZM905.7 0H755.6V-670H905.7ZM1332.7 -269.3H797.6V-404.4H1332.7Z M1675.7 0H1525.6V-670H1675.7ZM2092.8 0H1568V-135.2H2092.8ZM2077.8 -269.8H1568V-404.2H2077.8ZM2092.8 -534.8H1568V-670H2092.8Z M2544.7 0H2394.6V-670H2598.5L2754.6 -340.4L2818.2 -183.2H2828.8L2890.1 -340.4L3041.9 -670H3245.8V0H3095.7V-340.1L3101 -445.2H3090.4L3051 -340.1L2911.2 -40H2729.2L2589.4 -340.1L2550 -445.2H2539.4L2544.7 -340.1Z M3487.8 0H3319.8L3613.4 -670H3827.4L4121.7 0H3949.9L3766.4 -428.5L3724.6 -533.1H3714L3673.1 -428.5ZM3951.7 -147.5H3480V-282.7H3951.7Z M4868.5 0H4689.1L4515.6 -257.9H4303.7V-403.7H4513.6L4692.2 -670H4871.6L4638.9 -340.3ZM4346.7 0H4196.6V-670H4346.7Z M5099.7 0H4949.6V-670H5099.7ZM5516.8 0H4992V-135.2H5516.8ZM5501.8 -269.8H4992V-404.2H5501.8ZM5516.8 -534.8H4992V-670H5516.8Z M5774.7 0H5624.6V-670H5995.2Q6078.2 -670 6135.9 -646.4Q6193.6 -622.7 6223.8 -577.9Q6253.9 -533.2 6253.9 -468.6Q6253.9 -414.4 6233 -375.1Q6212.1 -335.7 6170.1 -312.5Q6128 -289.2 6064.5 -283.1V-274.8Q6110.3 -263.2 6132.3 -239.2Q6154.3 -215.1 6172.8 -180L6269.5 0H6096.4L6003.7 -173.8Q5990.3 -199.8 5975.1 -214.9Q5960 -230 5936.6 -236.4Q5913.2 -242.9 5873.5 -242.9H5774.7ZM5774.7 -534.8V-356H5993.7Q6046.9 -356 6071.8 -374.7Q6096.8 -393.4 6096.8 -445.8Q6096.8 -495.9 6071.8 -515.4Q6046.9 -534.8 5993.7 -534.8Z M6894.3 10Q6784 10 6703.4 -32.5Q6622.8 -75 6579.3 -152.5Q6535.8 -230 6535.8 -335Q6535.8 -440 6579.3 -517.5Q6622.8 -595 6703.4 -637.5Q6784 -680 6894.3 -680Q6998.9 -680 7075.5 -647.2Q7152.2 -614.4 7194.1 -553Q7236 -491.7 7236 -406V-390.7H7069V-406Q7069 -472.4 7028.6 -504.2Q6988.2 -536 6896.6 -536Q6823.5 -536 6779.3 -516.7Q6735.1 -497.5 6715.2 -453.7Q6695.2 -409.9 6695.2 -335Q6695.2 -261.1 6715.2 -216.8Q6735.1 -172.5 6779.3 -153.3Q6823.5 -134 6896.6 -134Q6988.2 -134 7028.6 -165.8Q7069 -197.6 7069 -264V-279.3H7236V-264Q7236 -179.3 7194.1 -117.5Q7152.2 -55.6 7075.5 -22.8Q6998.9 10 6894.3 10Z M7490.7 0H7340.6V-670H7490.7ZM7890.2 0H7383V-135.2H7890.2Z M8314.4 10Q8205.3 10 8132.3 -24.8Q8059.4 -59.6 8022.4 -124.6Q7985.4 -189.6 7985.4 -279.6V-670H8135.4V-291Q8135.4 -233.6 8151.8 -199.5Q8168.1 -165.4 8207.3 -150.5Q8246.6 -135.5 8314.4 -135.5Q8383 -135.5 8421.8 -150.5Q8460.7 -165.4 8477 -199.5Q8493.4 -233.6 8493.4 -291V-670H8643.4V-279.6Q8643.4 -189.6 8606.4 -124.6Q8569.4 -59.6 8496.6 -24.8Q8423.7 10 8314.4 10Z M9176.9 0H8756.2V-670H9158.2Q9227.1 -670 9274 -651.3Q9321 -632.5 9345.2 -596.2Q9369.4 -559.8 9369.4 -506.8Q9369.4 -445 9333.4 -403.4Q9297.3 -361.9 9212.5 -355.5V-347Q9306.1 -340.1 9351.6 -297Q9397.1 -253.8 9397.1 -185.5Q9397.1 -129 9373.1 -87.2Q9349.2 -45.3 9300.5 -22.6Q9251.8 0 9176.9 0ZM8905.5 -279.8V-135.2H9158.6Q9204.9 -135.2 9225.2 -151.6Q9245.5 -168.1 9245.5 -208.3Q9245.5 -248.1 9225.3 -263.9Q9205.2 -279.8 9158.6 -279.8ZM8905.5 -534.8V-403.5H9140.6Q9182.6 -403.5 9201 -419Q9219.4 -434.5 9219.4 -468.8Q9219.4 -503.3 9200.1 -519.1Q9180.9 -534.8 9139.2 -534.8Z"/></svg></div>
+</footer>
+<script src="../../../../params.js"></script>
+<script src="../../../../mobile.js"></script>
+<script src="../../../../dither.js"></script>
+<script src="../../../../button.js"></script>
+<script src="../../../../ground.js"></script>
+<script src="../../../../foot.js"></script>
+<script src="../../../../menu.js"></script>
+<script src="../../../../nav.js"></script>
+<script src="../../../../pages/pages.js"></script>
+</body>
+</html>
