@@ -6,7 +6,7 @@ Spark builds hardware every week, runs events such as [Maker Night](https://spar
 
 ## Changing something
 
-`site/` is the finished website in plain HTML, CSS and JavaScript, which the server serves without a build step. It is generated from Spark's design repository (this state: `afd60d9`), so **don't edit it here**, because the next update replaces the whole folder. Make changes to pages, texts and pictures in the design repository.
+`site/` is the finished website in plain HTML, CSS and JavaScript, which the server serves without a build step. It is generated from Spark's design repository (this state: `6beb724`), so **don't edit it here**, because the next update replaces the whole folder. Make changes to pages, texts and pictures in the design repository.
 
 Everything else is edited in this repository: `messages/` (messages from the old contact form), `monitor/` (the traffic dashboard) and `deploy/` (the deploy script and the Caddy configuration).
 
@@ -18,7 +18,7 @@ For the two services you need Node 22.18 or newer. `npm ci` followed by `npm tes
 
 ## Trying a new version first
 
-<https://spark-hpi.de/test> shows a version that is not live yet, behind a password (the secret `TEST_PASSWORD`), and visitors can leave comments on it. The pages come from the branch `test`, and the workflow Deploy, started by hand with "test", puts them on the server without touching the live site. The small server behind it is in `test/`, and `deploy/spark.caddy` passes `/test` on to it. **Never merge the branch `test` into `main`.**
+<https://spark-hpi.de/test> shows a version that is not live yet, behind a password (the secret `TEST_PASSWORD`), and visitors can leave comments on it. If the branch has a second version in `site/b/`, visitors can switch between the two or compare them with a slider. The pages come from the branch `test`, and the workflow Deploy, started by hand with "test", puts them on the server without touching the live site. The small server behind it is in `test/`, and `deploy/spark.caddy` passes `/test` on to it. **Never merge the branch `test` into `main`.**
 
 ## Messages
 

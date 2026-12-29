@@ -202,6 +202,8 @@ window.flow = (() => {
  const kind = k => copper(k) ? k >= 5 ? 2 : 1 : 0;                      // 1 copper, 2 pad
  const value = (i, j) => { const s = boardAt(i, j), k = kind(board.k[s]), v = .25 + .25 * k; return v + (1 - v) * Math.min(1, k ? board.heat[s] / 255 * 1.3 : 0); };
  const raw = (i, j) => { const s = boardAt(i, j), k = kind(board.k[s]); return Math.min(1, RAW[k] + (k ? board.heat[s] / 255 * .6 : 0)); };
+ // where a cell of the picture lies on the board and where the signals on this side are: what a caller needs to skip the cells no signal is on
+ const lie = () => ({heat: board.heat, at: boardAt, place: X + ' ' + Y});
  // cols x rows cells of P px, path: the Spark, x, y: its centre, r: its radius
  function size(cols, rows, P, path, x, y, r) {
   n = cols; m = rows; PX = P; star = path; SX = x; SY = y; radius = r; q = V.cell / groundCell(); S = Math.max(1, Math.round(STAIR * P / groundCell())); const at0 = AT(); X = Math.round(x / P) - at0[0]; Y = Math.round(y / P) - at0[1]; drop(); fresh();
@@ -220,7 +222,7 @@ window.flow = (() => {
  // a few waves at once, to see their colour while it is being chosen
  const show = () => { if (still || waves.length > 6) return; want().then(() => { for (let a = 0, t = 0; a < 6 && t < 200 && list.length; t++) { const k = list[Math.random() * list.length | 0], s = k / n * PX < innerHeight * 2 ? hit(k % n, k / n | 0, 0) : -1; if (s >= 0) { fire(s, REACH, 1, a * 90); a++; } } }); };
  const wipe = () => { if (shot) { c.clearRect(0, 0, cv.width, cv.height); shot = null; } };
- const api = {cv, wipe, ready: loadArt(), cells: loadBoard, warmUp: () => { if (art && n) { ground ||= drawArt(); litLines(3); } }, signal, warm, show, get cols() { return n; }, raw, value, size, paint, fire: (i, j, least) => { const s = hit(i, j, 3); return s >= 0 && fire(s, REACH, 1, 0, least); },
+ const api = {cv, wipe, ready: loadArt(), cells: loadBoard, warmUp: () => { if (art && n) { ground ||= drawArt(); litLines(3); } }, signal, warm, lie, show, get cols() { return n; }, raw, value, size, paint, fire: (i, j, least) => { const s = hit(i, j, 3); return s >= 0 && fire(s, REACH, 1, 0, least); },
   run(on) { if (on === live) return; live = on; if (on) { paint(); go(); } else { drop(); at = null; c.clearRect(0, 0, cv.width, cv.height); stale = true; shot = null; } }};
  return api;
 })();

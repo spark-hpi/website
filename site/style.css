@@ -149,3 +149,6 @@ html:has(.sheet[open]){overflow:hidden}
 @media print{.site,.shot canvas,.pic canvas,.eph canvas,.dots canvas,.strip .load{display:none!important}.shot img{visibility:visible!important}.strip img{opacity:1!important}}
 
 @media(forced-colors:active){.line2{fill:CanvasText;opacity:1}.line2 path{opacity:1!important}.line2+canvas{display:none}.with ul{forced-color-adjust:none;background:#fff}.thanks ul{forced-color-adjust:none;background:#000}}
+
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){.hero:not([data-up]) :is(.word,.sub svg){animation:unseen 6s step-end}}
+@keyframes unseen{from{opacity:0}}
