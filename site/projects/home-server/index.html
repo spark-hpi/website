@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1327">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>How To Home Server, a guide by Spark</title>
+<meta name="description" content="Turn an old laptop, mini PC or thin client into your own server. Take one apart, then follow the guide from the operating system to the first service.">
+<link rel="canonical" href="https://spark-hpi.de/projects/home-server/">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How To Home Server, a guide by Spark">
+<meta property="og:description" content="Turn an old laptop, mini PC or thin client into your own server. Take one apart, then follow the guide from the operating system to the first service.">
+<meta property="og:url" content="https://spark-hpi.de/projects/home-server/">
+<meta property="og:image" content="https://spark-hpi.de/assets/share/home-server.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Students at laptops during the home server workshop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spark-hpi.de/#spark","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club"],"url":"https://spark-hpi.de/","description":"Spark is the student maker club at Hasso Plattner Institute (HPI) in Potsdam, registered as a student club at the University of Potsdam.","logo":"https://spark-hpi.de/assets/icons/icon-512.png","email":"klub-spark-sprecher@hpi.de","address":{"@type":"PostalAddress","streetAddress":"Prof.-Dr.-Helmert-Str. 2–3","postalCode":"14482","addressLocality":"Potsdam","addressCountry":"DE"},"sameAs":["https://github.com/spark-hpi","https://www.instagram.com/hpi.spark/"]},{"@type":"WebSite","@id":"https://spark-hpi.de/#website","url":"https://spark-hpi.de/","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club","spark-hpi.de"],"inLanguage":"en","publisher":{"@id":"https://spark-hpi.de/#spark"}},{"@type":"WebPage","@id":"https://spark-hpi.de/projects/home-server/#page","url":"https://spark-hpi.de/projects/home-server/","name":"How To Home Server, a guide by Spark","description":"Turn an old laptop, mini PC or thin client into your own server. Take one apart, then follow the guide from the operating system to the first service.","inLanguage":"en","isPartOf":{"@id":"https://spark-hpi.de/#website"},"about":{"@id":"https://spark-hpi.de/#spark"},"primaryImageOfPage":"https://spark-hpi.de/assets/share/home-server.jpg","breadcrumb":{"@id":"https://spark-hpi.de/projects/home-server/#trail"}},{"@type":"BreadcrumbList","@id":"https://spark-hpi.de/projects/home-server/#trail","itemListElement":[{"@type":"ListItem","position":1,"name":"Spark","item":"https://spark-hpi.de/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://spark-hpi.de/projects/"},{"@type":"ListItem","position":3,"name":"How To Home Server","item":"https://spark-hpi.de/projects/home-server/"}]}]}</script>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/spark_filled.svg">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<link rel="stylesheet" href="../../pages/server.css">
+<link rel="stylesheet" href="../../mobile.css">
+<noscript><link rel="stylesheet" href="../../nojs.css"></noscript>
+</head>
+<body class="page ">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="mark" href="../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a>
+ <nav aria-label="Main"><a href="../../projects/" aria-current="page">Projects</a><a href="../../about/">About</a><a href="../../join/">Join</a></nav>
+ <a class="btn line" href="../../partners/">Partner with us</a>
+ <button class="menu" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog class="sheet" tabindex="-1" autofocus aria-label="Menu">
+ <div class="bar"><a class="mark" href="../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a><a class="btn line" href="../../partners/">Partner with us</a><button class="menu" type="button">Close</button></div>
+ <nav aria-label="Main"><a data-sub="sub-projects" href="../../projects/" aria-current="page">Projects</a><a href="../../about/">About</a><a href="../../join/">Join</a></nav>
+ <nav class="deeper" id="sub-projects" aria-label="Projects" hidden><button class="back" type="button">Back</button><a href="../../projects/maker-night-2026/">Maker Night</a><a href="../../projects/trmnl/">Spark × TRMNL Hackathon</a><a href="../../projects/spox/">Spox</a><a href="../../projects/home-server/">How To Home Server</a><a href="../../projects/" aria-current="page">All projects</a></nav>
+</dialog>
+<main id="main">
+<section class="stage" aria-labelledby="h">
+ <div class="name"><h1 id="h" class="clash" data-clash="Home|server" style="--w:3517"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Home server</span><svg viewBox="0 -700 3517 1510" aria-hidden="true"><path d="M680 0H523V-700H680ZM157 0H0V-700H157ZM603 -281H44V-423H603ZM1029 10Q941 10 873 -23Q806 -56 768 -118Q731 -179 731 -262Q731 -345 768 -406Q806 -467 873 -500Q941 -534 1029 -534Q1119 -534 1186 -500Q1253 -467 1290 -406Q1328 -345 1328 -262Q1328 -179 1290 -118Q1253 -56 1186 -23Q1119 10 1029 10ZM1029 -128Q1109 -128 1141 -160Q1173 -192 1173 -262Q1173 -331 1141 -363Q1109 -395 1029 -395Q950 -395 918 -363Q886 -331 886 -262Q886 -192 918 -160Q950 -128 1029 -128ZM2334 0H2178V-273Q2178 -339 2152 -366Q2126 -393 2057 -393Q1986 -393 1961 -363Q1935 -333 1935 -265L1915 -264L1903 -363H1933Q1940 -407 1961 -446Q1983 -484 2025 -509Q2067 -534 2134 -534Q2202 -534 2246 -506Q2291 -479 2312 -432Q2334 -386 2334 -326ZM1536 0H1379V-523H1525V-361L1536 -355ZM1935 0H1778V-273Q1778 -339 1752 -366Q1726 -393 1658 -393Q1587 -393 1561 -363Q1536 -333 1536 -265L1516 -264L1505 -365H1534Q1540 -409 1561 -447Q1582 -485 1623 -509Q1664 -534 1729 -534Q1798 -534 1841 -506Q1884 -478 1905 -430Q1926 -383 1926 -326H1935ZM2679 10Q2592 10 2526 -19Q2459 -48 2422 -108Q2385 -169 2385 -262Q2385 -345 2422 -406Q2459 -467 2524 -500Q2590 -534 2676 -534Q2762 -534 2826 -504Q2890 -475 2926 -418Q2961 -362 2961 -280Q2961 -266 2960 -255Q2959 -243 2957 -230H2487V-312H2847L2811 -262Q2811 -271 2811 -281Q2811 -290 2811 -300Q2811 -359 2779 -386Q2746 -412 2673 -412Q2593 -412 2562 -381Q2531 -350 2531 -283V-244Q2531 -176 2563 -146Q2594 -115 2674 -115Q2743 -115 2771 -133Q2799 -150 2799 -184V-194H2956V-183Q2956 -126 2921 -83Q2887 -39 2825 -14Q2762 10 2679 10ZM283 810Q151 810 80 761Q9 711 9 621V617H166V626Q166 662 192 674Q218 686 284 686Q347 686 367 675Q388 664 388 641Q388 619 372 610Q356 602 311 596L163 578Q85 569 42 533Q0 498 0 432Q0 385 27 348Q54 311 111 289Q169 266 258 266Q344 266 404 288Q464 309 495 352Q526 394 526 458V462H370V456Q370 434 361 419Q352 405 327 397Q301 390 253 390Q194 390 174 402Q154 413 154 438Q154 457 171 467Q187 477 238 484L350 498Q454 510 498 546Q542 582 542 648Q542 697 511 733Q480 770 422 790Q364 810 283 810ZM871 810Q784 810 718 781Q651 752 614 692Q578 631 578 538Q578 455 614 394Q651 333 717 300Q782 266 868 266Q954 266 1018 296Q1082 325 1118 382Q1153 438 1153 520Q1153 534 1152 545Q1152 557 1149 570H679V488H1039L1003 538Q1003 529 1003 519Q1003 510 1003 500Q1003 441 971 414Q938 388 865 388Q786 388 754 419Q723 450 723 517V556Q723 624 755 654Q786 685 866 685Q936 685 963 667Q991 650 991 616V606H1148V617Q1148 674 1114 717Q1079 761 1017 786Q955 810 871 810ZM1364 800H1207V277H1353V426L1364 431ZM1364 497H1333V416H1362Q1370 372 1391 339Q1412 305 1449 286Q1486 266 1538 266Q1597 266 1634 291Q1670 315 1687 356Q1703 397 1703 449V536H1547V482Q1547 438 1527 418Q1508 399 1460 399Q1407 399 1386 423Q1364 447 1364 497ZM2136 800H1943L1705 277H1879L2036 647H2047L2204 277H2376ZM2683 810Q2596 810 2529 781Q2463 752 2426 692Q2389 631 2389 538Q2389 455 2426 394Q2463 333 2528 300Q2594 266 2680 266Q2766 266 2830 296Q2894 325 2929 382Q2965 438 2965 520Q2965 534 2964 545Q2963 557 2961 570H2491V488H2851L2814 538Q2815 529 2815 519Q2815 510 2815 500Q2815 441 2782 414Q2750 388 2677 388Q2597 388 2566 419Q2535 450 2535 517V556Q2535 624 2566 654Q2598 685 2677 685Q2747 685 2775 667Q2803 650 2803 616V606H2960V617Q2960 674 2925 717Q2891 761 2828 786Q2766 810 2683 810ZM3176 800H3019V277H3165V426L3176 431ZM3176 497H3144V416H3174Q3181 372 3203 339Q3224 305 3261 286Q3297 266 3350 266Q3409 266 3445 291Q3481 315 3498 356Q3515 397 3515 449V536H3358V482Q3358 438 3339 418Q3319 399 3271 399Q3219 399 3197 423Q3176 447 3176 497Z"/></svg></h1><div class="row"><a class="link" href="../../projects/home-server/guide/choosing-an-os/">Start the guide</a><a class="link" href="https://github.com/spark-hpi/docs">Guide on GitHub</a></div></div>
+ <div class="view"><svg data-draw="server" data-stage aria-hidden="true"></svg></div>
+</section>
+<section class="sec" id="path" aria-labelledby="way">
+ <h2 id="way">From an empty machine to your first service</h2>
+ <ol class="path">
+  <li><a href="../../projects/home-server/guide/choosing-an-os/"><h3>Choosing an OS</h3><p>Start here. An old laptop or a mini PC works as well as the server above, and what is inside decides which system fits.</p></a></li>
+  <li><h3>Install one of three</h3>
+   <ul>
+    <li><a href="../../projects/home-server/guide/proxmox/"><h4>Proxmox</h4><p>For everything above the minimum, with a web interface.</p></a></li>
+    <li><a href="../../projects/home-server/guide/debian/"><h4>Debian</h4><p>For ARM, fewer than 4 cores, under 2 GB of RAM or a drive under 64 GB.</p></a></li>
+    <li><a href="../../projects/home-server/guide/raspberry-pi-os/"><h4>Raspberry Pi OS</h4><p>For a Raspberry Pi.</p></a></li>
+   </ul></li>
+  <li><a href="../../projects/home-server/guide/connecting-via-ssh/"><h3>Connecting via SSH</h3><p>Control the server from your own computer, with a key instead of a password.</p></a></li>
+  <li><a href="../../projects/home-server/guide/installing-docker/"><h3>Installing Docker</h3><p>Services run in containers. If you only have the laptop you work on, begin with this chapter.</p></a></li>
+  <li><a href="../../projects/home-server/guide/first-service/"><h3>First service</h3><p>You set up Home Assistant, which controls your smart home devices.</p></a></li>
+  <li><a href="../../projects/home-server/guide/accessing-the-server-remotely/"><h3>Accessing the server remotely</h3><p>Reach it from anywhere through a private network.</p></a></li>
+  <li><a href="../../projects/home-server/guide/going-further/"><h3>Going further</h3><p>What to host next.</p></a></li>
+ </ol>
+ <div class="row"><a class="link" href="../../projects/home-server/guide/glossary/">Glossary and notation</a><a class="link" href="../../projects/home-server/guide/more-on-docker/">More on Docker</a></div>
+</section>
+<section class="sec" aria-labelledby="workshop">
+ <h2 id="workshop">The workshop, 21 April 2026</h2>
+ <span class="pic evening"><img src="../../assets/server/workshop.webp" width="1920" height="1371" loading="lazy" alt="A full Project Studio seen from above: students sit and stand around long tables with laptops, the Spark star on a screen at the wall"></span>
+</section>
+<section class="guide" id="guide" aria-label="How To Home Server">
+<aside class="toc" aria-label="On this page"><details><summary><strong style="display:inline">On this page</strong></summary><ol><li class="d2"><a href="#what-is-a-server">What is a server?</a></li><li class="d2"><a href="#what-are-we-going-to-deploy">What are we going to deploy?</a></li><li class="d2"><a href="#so-let-s-get-started">So, let&#x27;s get started</a></li></ol></details></aside>
+<article class="prose">
+<h2 id="what-is-a-server">What is a server?</h2>
+<p>One might think that servers exist only in big racks inside data centres. That might be the case for complex deployments of critical systems, but is not feasible to deploy at home.
+Servers don't need to be expensive and powerful though. For your day to day domestic use, you won't have hundreds of clients accessing your server at any given time, which is why simple hardware is enough to host home automation or even cloud storage.</p>
+<h2 id="what-are-we-going-to-deploy">What are we going to deploy?</h2>
+<p>We're going to deploy <a href="https://www.home-assistant.io/" rel="noopener">Home Assistant</a> for home automation. This will allow us to connect to Sensors and E-Ink displays in future Workshops. Of course, we can support you if you have other specific ideas of what you want to deploy, or need any recommendation on what to use for a specific use case. The possibilities are endless, so feel free to share your ideas or even already existing deployments with the community!</p>
+<h2 id="so-let-s-get-started">So, let's get started</h2>
+<p>First, we have to decide on an operating system based on available hardware. If you are ever confused about terminology or specific notation, jump to <a href="../../projects/home-server/guide/glossary/">Glossary and Notation</a>. It is recommended you glance over the notations before reading the guides.</p>
+</article>
+<nav class="turn" aria-label="Next chapter"><span></span><a class="btn line" href="../../projects/home-server/guide/choosing-an-os/">Choosing an OS</a></nav>
+</section>
+</main>
+<footer>
+ <nav aria-label="Footer"><a href="../../partners/">Partner with us</a><a href="../../join/">Join</a><a href="../../projects/">Guides</a><a href="https://github.com/spark-hpi">GitHub</a><a href="https://www.instagram.com/hpi.spark/">Instagram</a><a href="mailto:klub-spark-sprecher@hpi.de">E-mail</a><a href="../../impressum/">Impressum</a><a href="../../privacy/">Privacy</a></nav>
+ <div class="last"><svg class="line2" role="img" aria-label="The maker club" xmlns="http://www.w3.org/2000/svg" viewBox="13.8 -680.0 9383.3 690.0"><path d="M413.4 0H263.3V-670H413.4ZM662.1 -534.8H13.8V-670H662.1Z M1406.4 0H1256.3V-670H1406.4ZM905.7 0H755.6V-670H905.7ZM1332.7 -269.3H797.6V-404.4H1332.7Z M1675.7 0H1525.6V-670H1675.7ZM2092.8 0H1568V-135.2H2092.8ZM2077.8 -269.8H1568V-404.2H2077.8ZM2092.8 -534.8H1568V-670H2092.8Z M2544.7 0H2394.6V-670H2598.5L2754.6 -340.4L2818.2 -183.2H2828.8L2890.1 -340.4L3041.9 -670H3245.8V0H3095.7V-340.1L3101 -445.2H3090.4L3051 -340.1L2911.2 -40H2729.2L2589.4 -340.1L2550 -445.2H2539.4L2544.7 -340.1Z M3487.8 0H3319.8L3613.4 -670H3827.4L4121.7 0H3949.9L3766.4 -428.5L3724.6 -533.1H3714L3673.1 -428.5ZM3951.7 -147.5H3480V-282.7H3951.7Z M4868.5 0H4689.1L4515.6 -257.9H4303.7V-403.7H4513.6L4692.2 -670H4871.6L4638.9 -340.3ZM4346.7 0H4196.6V-670H4346.7Z M5099.7 0H4949.6V-670H5099.7ZM5516.8 0H4992V-135.2H5516.8ZM5501.8 -269.8H4992V-404.2H5501.8ZM5516.8 -534.8H4992V-670H5516.8Z M5774.7 0H5624.6V-670H5995.2Q6078.2 -670 6135.9 -646.4Q6193.6 -622.7 6223.8 -577.9Q6253.9 -533.2 6253.9 -468.6Q6253.9 -414.4 6233 -375.1Q6212.1 -335.7 6170.1 -312.5Q6128 -289.2 6064.5 -283.1V-274.8Q6110.3 -263.2 6132.3 -239.2Q6154.3 -215.1 6172.8 -180L6269.5 0H6096.4L6003.7 -173.8Q5990.3 -199.8 5975.1 -214.9Q5960 -230 5936.6 -236.4Q5913.2 -242.9 5873.5 -242.9H5774.7ZM5774.7 -534.8V-356H5993.7Q6046.9 -356 6071.8 -374.7Q6096.8 -393.4 6096.8 -445.8Q6096.8 -495.9 6071.8 -515.4Q6046.9 -534.8 5993.7 -534.8Z M6894.3 10Q6784 10 6703.4 -32.5Q6622.8 -75 6579.3 -152.5Q6535.8 -230 6535.8 -335Q6535.8 -440 6579.3 -517.5Q6622.8 -595 6703.4 -637.5Q6784 -680 6894.3 -680Q6998.9 -680 7075.5 -647.2Q7152.2 -614.4 7194.1 -553Q7236 -491.7 7236 -406V-390.7H7069V-406Q7069 -472.4 7028.6 -504.2Q6988.2 -536 6896.6 -536Q6823.5 -536 6779.3 -516.7Q6735.1 -497.5 6715.2 -453.7Q6695.2 -409.9 6695.2 -335Q6695.2 -261.1 6715.2 -216.8Q6735.1 -172.5 6779.3 -153.3Q6823.5 -134 6896.6 -134Q6988.2 -134 7028.6 -165.8Q7069 -197.6 7069 -264V-279.3H7236V-264Q7236 -179.3 7194.1 -117.5Q7152.2 -55.6 7075.5 -22.8Q6998.9 10 6894.3 10Z M7490.7 0H7340.6V-670H7490.7ZM7890.2 0H7383V-135.2H7890.2Z M8314.4 10Q8205.3 10 8132.3 -24.8Q8059.4 -59.6 8022.4 -124.6Q7985.4 -189.6 7985.4 -279.6V-670H8135.4V-291Q8135.4 -233.6 8151.8 -199.5Q8168.1 -165.4 8207.3 -150.5Q8246.6 -135.5 8314.4 -135.5Q8383 -135.5 8421.8 -150.5Q8460.7 -165.4 8477 -199.5Q8493.4 -233.6 8493.4 -291V-670H8643.4V-279.6Q8643.4 -189.6 8606.4 -124.6Q8569.4 -59.6 8496.6 -24.8Q8423.7 10 8314.4 10Z M9176.9 0H8756.2V-670H9158.2Q9227.1 -670 9274 -651.3Q9321 -632.5 9345.2 -596.2Q9369.4 -559.8 9369.4 -506.8Q9369.4 -445 9333.4 -403.4Q9297.3 -361.9 9212.5 -355.5V-347Q9306.1 -340.1 9351.6 -297Q9397.1 -253.8 9397.1 -185.5Q9397.1 -129 9373.1 -87.2Q9349.2 -45.3 9300.5 -22.6Q9251.8 0 9176.9 0ZM8905.5 -279.8V-135.2H9158.6Q9204.9 -135.2 9225.2 -151.6Q9245.5 -168.1 9245.5 -208.3Q9245.5 -248.1 9225.3 -263.9Q9205.2 -279.8 9158.6 -279.8ZM8905.5 -534.8V-403.5H9140.6Q9182.6 -403.5 9201 -419Q9219.4 -434.5 9219.4 -468.8Q9219.4 -503.3 9200.1 -519.1Q9180.9 -534.8 9139.2 -534.8Z"/></svg></div>
+</footer>
+<script src="../../params.js"></script>
+<script src="../../assets/drawings.js"></script>
+<script src="../../mobile.js"></script>
+<script src="../../dither.js"></script>
+<script src="../../builds.js"></script>
+<script src="../../button.js"></script>
+<script src="../../ground.js"></script>
+<script src="../../foot.js"></script>
+<script src="../../menu.js"></script>
+<script src="../../nav.js"></script>
+<script src="../../steps.js"></script>
+<script src="../../pages/pages.js"></script>
+<script src="../../pages/explode.js"></script>
+</body>
+</html>

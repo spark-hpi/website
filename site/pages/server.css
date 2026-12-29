@@ -1,0 +1,16 @@
+
+.path{list-style:none;padding:0;counter-reset:s;max-width:1240px}
+.path>li{counter-increment:s;position:relative;padding:0 0 34px 76px}.path>li::before{content:counter(s);position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--blue);background:var(--bg);color:var(--white);font-weight:600}
+.path>li:not(:last-child)::after{content:"";position:absolute;left:20px;top:44px;bottom:0;width:4px;background:linear-gradient(var(--blue) 50%,transparent 0) 0 0/4px 8px}
+.path>li>h3,.path>li>a{padding-top:6px}.path>li>a{display:block;min-height:44px}.path p{margin-top:4px}@media(hover:hover){.path a:hover :is(h3,h4){color:var(--blue)}}
+.path ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.path ul a{display:block;height:100%;padding:18px 20px 20px;border:1.5px solid var(--blue)}@media(hover:hover){.path ul a:hover{border-color:var(--white)}}.path h4{color:var(--white);font-size:20px;font-weight:600;line-height:1.2}
+@media(hover:hover){.path li:has(>a:hover)::before{background:var(--blue);color:var(--bg)}}
+
+.chapter .top{padding-top:clamp(20px,1.9vw,40px)}.chapter .guide{padding-top:clamp(20px,2.4vw,48px)}.turn>div{display:grid;gap:10px;justify-items:start}.turn>div:last-child{justify-items:end;margin-left:auto}.turn .many{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+@media(max-width:800px){.path>li{padding-left:58px}.path ul{grid-template-columns:minmax(0,1fr)}.turn>div:last-child{justify-items:start;margin-left:0}.turn .many{justify-content:flex-start}}
+
+.evening{aspect-ratio:1.9}.evening img{object-position:50% 40%}@media(max-width:800px){.evening{aspect-ratio:1.4}}
+@media(min-width:1001px){.guide>.prose{grid-column:2}}
+
+@media(max-width:800px){#glossary+.table :is(table,tbody,tr,td){display:block}#glossary+.table thead{display:none}#glossary+.table tr{padding:14px 0;border-bottom:1px solid var(--line)}#glossary+.table td{padding:0;border:0}#glossary+.table td:first-child{color:var(--white);font-weight:600}#glossary+.table td:empty{display:none}}
+.chapter #how-to-spox{display:none}   

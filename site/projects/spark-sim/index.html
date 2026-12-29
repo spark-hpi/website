@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1327">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>spark-sim, a Zumo 2040 robot simulator by Spark</title>
+<meta name="description" content="Write the same program you copy onto a real Zumo 2040 and try it in the browser first, in real MicroPython and 3D physics. Open source.">
+<link rel="canonical" href="https://spark-hpi.de/projects/spark-sim/">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="spark-sim, a Zumo 2040 robot simulator by Spark">
+<meta property="og:description" content="Write the same program you copy onto a real Zumo 2040 and try it in the browser first, in real MicroPython and 3D physics. Open source.">
+<meta property="og:url" content="https://spark-hpi.de/projects/spark-sim/">
+<meta property="og:image" content="https://spark-hpi.de/assets/share/spark-sim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The spark-sim robot simulator with two robots in a sumo ring">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spark-hpi.de/#spark","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club"],"url":"https://spark-hpi.de/","description":"Spark is the student maker club at Hasso Plattner Institute (HPI) in Potsdam, registered as a student club at the University of Potsdam.","logo":"https://spark-hpi.de/assets/icons/icon-512.png","email":"klub-spark-sprecher@hpi.de","address":{"@type":"PostalAddress","streetAddress":"Prof.-Dr.-Helmert-Str. 2–3","postalCode":"14482","addressLocality":"Potsdam","addressCountry":"DE"},"sameAs":["https://github.com/spark-hpi","https://www.instagram.com/hpi.spark/"]},{"@type":"WebSite","@id":"https://spark-hpi.de/#website","url":"https://spark-hpi.de/","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club","spark-hpi.de"],"inLanguage":"en","publisher":{"@id":"https://spark-hpi.de/#spark"}},{"@type":"WebPage","@id":"https://spark-hpi.de/projects/spark-sim/#page","url":"https://spark-hpi.de/projects/spark-sim/","name":"spark-sim, a Zumo 2040 robot simulator by Spark","description":"Write the same program you copy onto a real Zumo 2040 and try it in the browser first, in real MicroPython and 3D physics. Open source.","inLanguage":"en","isPartOf":{"@id":"https://spark-hpi.de/#website"},"about":{"@id":"https://spark-hpi.de/#spark"},"primaryImageOfPage":"https://spark-hpi.de/assets/share/spark-sim.jpg","breadcrumb":{"@id":"https://spark-hpi.de/projects/spark-sim/#trail"},"mainEntity":{"@id":"https://spark-hpi.de/projects/spark-sim/#main"}},{"@type":"BreadcrumbList","@id":"https://spark-hpi.de/projects/spark-sim/#trail","itemListElement":[{"@type":"ListItem","position":1,"name":"Spark","item":"https://spark-hpi.de/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://spark-hpi.de/projects/"},{"@type":"ListItem","position":3,"name":"spark-sim","item":"https://spark-hpi.de/projects/spark-sim/"}]},{"@type":"SoftwareSourceCode","name":"spark-sim","description":"Write the same program you copy onto a real Zumo 2040 and try it in the browser first, in real MicroPython and 3D physics. Open source.","codeRepository":"https://github.com/spark-hpi/spark-sim","runtimePlatform":"MicroPython","license":"https://spdx.org/licenses/MIT","author":{"@id":"https://spark-hpi.de/#spark"},"@id":"https://spark-hpi.de/projects/spark-sim/#main","url":"https://spark-hpi.de/projects/spark-sim/","mainEntityOfPage":{"@id":"https://spark-hpi.de/projects/spark-sim/#page"}}]}</script>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/spark_filled.svg">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../pages/pages.css">
+<link rel="stylesheet" href="../../pages/sim.css">
+<link rel="stylesheet" href="../../mobile.css">
+<noscript><link rel="stylesheet" href="../../nojs.css"></noscript>
+</head>
+<body class="page ">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="mark" href="../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a>
+ <nav aria-label="Main"><a href="../../projects/" aria-current="page">Projects</a><a href="../../about/">About</a><a href="../../join/">Join</a></nav>
+ <a class="btn line" href="../../partners/">Partner with us</a>
+ <button class="menu" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog class="sheet" tabindex="-1" autofocus aria-label="Menu">
+ <div class="bar"><a class="mark" href="../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a><a class="btn line" href="../../partners/">Partner with us</a><button class="menu" type="button">Close</button></div>
+ <nav aria-label="Main"><a data-sub="sub-projects" href="../../projects/" aria-current="page">Projects</a><a href="../../about/">About</a><a href="../../join/">Join</a></nav>
+ <nav class="deeper" id="sub-projects" aria-label="Projects" hidden><button class="back" type="button">Back</button><a href="../../projects/maker-night-2026/">Maker Night</a><a href="../../projects/trmnl/">Spark × TRMNL Hackathon</a><a href="../../projects/spox/">Spox</a><a href="../../projects/home-server/">How To Home Server</a><a href="../../projects/" aria-current="page">All projects</a></nav>
+</dialog>
+<main id="main">
+<section class="stage" aria-labelledby="h">
+ <div class="name"><h1 id="h" class="clash" data-clash="spark-sim" style="--w:5214"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">spark-sim</span><svg viewBox="0 -700 5214 878" aria-hidden="true"><path d="M283 10Q151 10 80 -39Q9 -89 9 -179V-183H166V-174Q166 -138 192 -126Q218 -114 284 -114Q347 -114 367 -125Q388 -136 388 -159Q388 -181 372 -190Q356 -198 311 -204L163 -222Q85 -231 42 -267Q0 -302 0 -368Q0 -415 27 -452Q54 -489 111 -511Q169 -534 258 -534Q344 -534 404 -512Q464 -491 495 -448Q526 -406 526 -342V-338H370V-344Q370 -366 361 -381Q352 -395 327 -403Q301 -410 253 -410Q194 -410 174 -398Q154 -387 154 -362Q154 -343 171 -333Q187 -323 238 -316L350 -302Q454 -290 498 -254Q542 -218 542 -152Q542 -103 511 -67Q480 -30 422 -10Q364 10 283 10ZM963 10Q873 10 822 -31Q771 -72 757 -141H730V-254H750Q750 -210 768 -183Q785 -156 819 -144Q854 -132 903 -132Q953 -132 986 -145Q1019 -157 1034 -186Q1050 -214 1050 -262Q1050 -310 1034 -338Q1018 -366 986 -378Q954 -390 903 -390Q828 -390 789 -361Q750 -332 750 -262H730L719 -380H749Q763 -456 815 -495Q866 -534 958 -534Q1038 -534 1095 -500Q1151 -467 1180 -406Q1209 -345 1209 -262Q1209 -178 1180 -117Q1151 -56 1097 -23Q1042 10 963 10ZM750 178H593V-523H739V-368L750 -354ZM1789 0H1643V-125L1635 -126V-309Q1635 -360 1609 -378Q1584 -396 1521 -396Q1462 -396 1435 -378Q1409 -360 1409 -316V-311H1252V-314Q1252 -379 1286 -429Q1321 -478 1384 -506Q1447 -534 1533 -534Q1620 -534 1677 -505Q1734 -477 1762 -427Q1789 -376 1789 -307ZM1422 10Q1338 10 1289 -27Q1241 -64 1241 -130Q1241 -169 1260 -197Q1279 -226 1317 -243Q1354 -260 1410 -266L1645 -290V-201L1453 -179Q1425 -177 1412 -168Q1399 -159 1399 -140Q1399 -119 1416 -110Q1433 -101 1467 -101Q1523 -101 1560 -111Q1597 -121 1616 -144Q1635 -168 1635 -208L1649 -209V-120H1635Q1617 -59 1563 -24Q1510 10 1422 10ZM2013 0H1856V-523H2002V-374L2013 -369ZM2013 -303H1982V-384H2011Q2018 -428 2040 -461Q2061 -495 2098 -514Q2134 -534 2187 -534Q2246 -534 2282 -509Q2319 -485 2335 -444Q2352 -403 2352 -351V-264H2195V-318Q2195 -362 2176 -382Q2156 -401 2108 -401Q2056 -401 2035 -377Q2013 -353 2013 -303ZM2988 0H2803L2672 -189H2480V-329H2671L2806 -523H2991L2800 -270ZM2552 0H2395V-700H2552ZM3395 -242H3006V-376H3395ZM3721 10Q3588 10 3517 -39Q3447 -89 3447 -179V-183H3603V-174Q3603 -138 3629 -126Q3655 -114 3722 -114Q3785 -114 3805 -125Q3825 -136 3825 -159Q3825 -181 3809 -190Q3794 -198 3748 -204L3600 -222Q3522 -231 3480 -267Q3437 -302 3437 -368Q3437 -415 3464 -452Q3491 -489 3549 -511Q3606 -534 3695 -534Q3781 -534 3841 -512Q3901 -491 3932 -448Q3964 -406 3964 -342V-338H3807V-344Q3807 -366 3798 -381Q3789 -395 3764 -403Q3739 -410 3690 -410Q3631 -410 3612 -398Q3592 -387 3592 -362Q3592 -343 3608 -333Q3624 -323 3676 -316L3787 -302Q3892 -290 3936 -254Q3979 -218 3979 -152Q3979 -103 3948 -67Q3917 -30 3859 -10Q3802 10 3721 10ZM4187 0H4030V-523H4187ZM4187 -577H4030V-700H4187ZM5212 0H5056V-273Q5056 -339 5029 -366Q5003 -393 4935 -393Q4864 -393 4839 -363Q4813 -333 4813 -265L4793 -264L4781 -363H4811Q4818 -407 4839 -446Q4861 -484 4903 -509Q4945 -534 5012 -534Q5080 -534 5124 -506Q5168 -479 5190 -432Q5212 -386 5212 -326ZM4414 0H4257V-523H4403V-361L4414 -355ZM4813 0H4656V-273Q4656 -339 4630 -366Q4604 -393 4536 -393Q4465 -393 4439 -363Q4414 -333 4414 -265L4394 -264L4383 -365H4412Q4418 -409 4439 -447Q4460 -485 4501 -509Q4542 -534 4607 -534Q4676 -534 4719 -506Q4762 -478 4783 -430Q4804 -383 4804 -326H4813Z"/></svg></h1><div class="row"><a class="link" href="https://github.com/spark-hpi/spark-sim">Code on GitHub</a></div></div>
+ <div class="view"><svg data-draw="zumo" data-stage aria-hidden="true"></svg></div>
+ <ol class="parts">
+  <li data-part="blade" data-at=".75 .75" data-quiet><h3>Blade</h3></li>
+  <li data-part="shroud" data-at=".2 .35" data-quiet><h3>LED holder</h3></li>
+  <li data-part="oled"><h3>Display</h3><p>A small OLED with 128 × 64 pixels. What your program draws on it appears in the simulator too.</p></li>
+  <li data-part="pcb" data-at=".2 .45"><h3>Main board</h3><p>The RP2040 runs your MicroPython program. The simulator runs real MicroPython as well, with the memory limit of the chip.</p></li>
+  <li data-part="sensor"><h3>Front sensor array</h3><p>Five line sensors look at the ground, three proximity sensors look for the opponent. In the simulator every reading takes as long as on the robot.</p></li>
+  <li data-part="gearL"><h3>Left track</h3><p>A silicone track around two sprockets. The robot steers by running its tracks at different speeds.</p></li>
+  <li data-part="gearR" data-quiet><h3>Right track</h3></li>
+  <li data-part="chassis" data-quiet><h3>Chassis</h3></li>
+  <li data-part="cover" data-at=".68 .5" data-quiet><h3>Battery cover</h3></li>
+ </ol>
+</section>
+<section class="sec" aria-labelledby="see">
+ <div class="words"><h2 id="see">A match in the browser</h2>
+ <p>spark-sim simulates the Zumo 2040 by Pololu, the robot that eight teams programmed at <a href="../../projects/maker-night-2026/">Maker Night</a>. You write the same program you would copy onto the real one.</p></div>
+ <span class="pic sim"><picture><source media="(max-width: 800px)" srcset="../../assets/sim/match-phone.webp" width="1187" height="985"><img src="../../assets/sim/match.webp" width="2400" height="1500" loading="lazy" alt="The simulator during a sumo match: the Python program on the left, one robot has just pushed the other one out of the ring, sensor values, motors and the display of the robot on the right"></picture></span>
+ <ul class="facts">
+  <li><h3>The same code</h3><p>Programs use the robot's own library. When a program works, you download it and copy it onto the real one.</p></li>
+  <li><h3>Arenas with rules</h3><p>A mini sumo ring, a line to follow and a free table to practise on.</p></li>
+  <li><h3>Many matches at once</h3><p>The test bench plays them in parallel and tells you how often your robot wins.</p></li>
+ </ul>
+ <p class="limit">The simulator is close to the real robot, but surface, wear and sensor noise differ, so always do the final test on the real table.</p>
+</section>
+<section class="guide" id="start" aria-labelledby="run">
+ <h2 id="run">Run it yourself</h2>
+ <div class="prose">
+  <p><span>There is no public address yet.</span> On your own computer it takes Node.js and four commands.</p>
+  <div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>git clone https://github.com/spark-hpi/spark-sim.git
+cd spark-sim
+npm install
+npm run dev          <span class="c"># http://localhost:5173</span></code></pre></div>
+  <p>Then open the address it prints. The <a href="https://github.com/spark-hpi/spark-sim#readme">README</a> explains how to host it for an event, run matches without a browser and add an arena of your own.</p>
+  <p>The simulator is open source under the MIT licence. It is built on MuJoCo, MicroPython and Pololu's library for the Zumo 2040.</p>
+ </div>
+</section>
+</main>
+<footer>
+ <nav aria-label="Footer"><a href="../../partners/">Partner with us</a><a href="../../join/">Join</a><a href="../../projects/">Guides</a><a href="https://github.com/spark-hpi">GitHub</a><a href="https://www.instagram.com/hpi.spark/">Instagram</a><a href="mailto:klub-spark-sprecher@hpi.de">E-mail</a><a href="../../impressum/">Impressum</a><a href="../../privacy/">Privacy</a></nav>
+ <div class="last"><svg class="line2" role="img" aria-label="The maker club" xmlns="http://www.w3.org/2000/svg" viewBox="13.8 -680.0 9383.3 690.0"><path d="M413.4 0H263.3V-670H413.4ZM662.1 -534.8H13.8V-670H662.1Z M1406.4 0H1256.3V-670H1406.4ZM905.7 0H755.6V-670H905.7ZM1332.7 -269.3H797.6V-404.4H1332.7Z M1675.7 0H1525.6V-670H1675.7ZM2092.8 0H1568V-135.2H2092.8ZM2077.8 -269.8H1568V-404.2H2077.8ZM2092.8 -534.8H1568V-670H2092.8Z M2544.7 0H2394.6V-670H2598.5L2754.6 -340.4L2818.2 -183.2H2828.8L2890.1 -340.4L3041.9 -670H3245.8V0H3095.7V-340.1L3101 -445.2H3090.4L3051 -340.1L2911.2 -40H2729.2L2589.4 -340.1L2550 -445.2H2539.4L2544.7 -340.1Z M3487.8 0H3319.8L3613.4 -670H3827.4L4121.7 0H3949.9L3766.4 -428.5L3724.6 -533.1H3714L3673.1 -428.5ZM3951.7 -147.5H3480V-282.7H3951.7Z M4868.5 0H4689.1L4515.6 -257.9H4303.7V-403.7H4513.6L4692.2 -670H4871.6L4638.9 -340.3ZM4346.7 0H4196.6V-670H4346.7Z M5099.7 0H4949.6V-670H5099.7ZM5516.8 0H4992V-135.2H5516.8ZM5501.8 -269.8H4992V-404.2H5501.8ZM5516.8 -534.8H4992V-670H5516.8Z M5774.7 0H5624.6V-670H5995.2Q6078.2 -670 6135.9 -646.4Q6193.6 -622.7 6223.8 -577.9Q6253.9 -533.2 6253.9 -468.6Q6253.9 -414.4 6233 -375.1Q6212.1 -335.7 6170.1 -312.5Q6128 -289.2 6064.5 -283.1V-274.8Q6110.3 -263.2 6132.3 -239.2Q6154.3 -215.1 6172.8 -180L6269.5 0H6096.4L6003.7 -173.8Q5990.3 -199.8 5975.1 -214.9Q5960 -230 5936.6 -236.4Q5913.2 -242.9 5873.5 -242.9H5774.7ZM5774.7 -534.8V-356H5993.7Q6046.9 -356 6071.8 -374.7Q6096.8 -393.4 6096.8 -445.8Q6096.8 -495.9 6071.8 -515.4Q6046.9 -534.8 5993.7 -534.8Z M6894.3 10Q6784 10 6703.4 -32.5Q6622.8 -75 6579.3 -152.5Q6535.8 -230 6535.8 -335Q6535.8 -440 6579.3 -517.5Q6622.8 -595 6703.4 -637.5Q6784 -680 6894.3 -680Q6998.9 -680 7075.5 -647.2Q7152.2 -614.4 7194.1 -553Q7236 -491.7 7236 -406V-390.7H7069V-406Q7069 -472.4 7028.6 -504.2Q6988.2 -536 6896.6 -536Q6823.5 -536 6779.3 -516.7Q6735.1 -497.5 6715.2 -453.7Q6695.2 -409.9 6695.2 -335Q6695.2 -261.1 6715.2 -216.8Q6735.1 -172.5 6779.3 -153.3Q6823.5 -134 6896.6 -134Q6988.2 -134 7028.6 -165.8Q7069 -197.6 7069 -264V-279.3H7236V-264Q7236 -179.3 7194.1 -117.5Q7152.2 -55.6 7075.5 -22.8Q6998.9 10 6894.3 10Z M7490.7 0H7340.6V-670H7490.7ZM7890.2 0H7383V-135.2H7890.2Z M8314.4 10Q8205.3 10 8132.3 -24.8Q8059.4 -59.6 8022.4 -124.6Q7985.4 -189.6 7985.4 -279.6V-670H8135.4V-291Q8135.4 -233.6 8151.8 -199.5Q8168.1 -165.4 8207.3 -150.5Q8246.6 -135.5 8314.4 -135.5Q8383 -135.5 8421.8 -150.5Q8460.7 -165.4 8477 -199.5Q8493.4 -233.6 8493.4 -291V-670H8643.4V-279.6Q8643.4 -189.6 8606.4 -124.6Q8569.4 -59.6 8496.6 -24.8Q8423.7 10 8314.4 10Z M9176.9 0H8756.2V-670H9158.2Q9227.1 -670 9274 -651.3Q9321 -632.5 9345.2 -596.2Q9369.4 -559.8 9369.4 -506.8Q9369.4 -445 9333.4 -403.4Q9297.3 -361.9 9212.5 -355.5V-347Q9306.1 -340.1 9351.6 -297Q9397.1 -253.8 9397.1 -185.5Q9397.1 -129 9373.1 -87.2Q9349.2 -45.3 9300.5 -22.6Q9251.8 0 9176.9 0ZM8905.5 -279.8V-135.2H9158.6Q9204.9 -135.2 9225.2 -151.6Q9245.5 -168.1 9245.5 -208.3Q9245.5 -248.1 9225.3 -263.9Q9205.2 -279.8 9158.6 -279.8ZM8905.5 -534.8V-403.5H9140.6Q9182.6 -403.5 9201 -419Q9219.4 -434.5 9219.4 -468.8Q9219.4 -503.3 9200.1 -519.1Q9180.9 -534.8 9139.2 -534.8Z"/></svg></div>
+</footer>
+<script src="../../params.js"></script>
+<script src="../../assets/drawings.js"></script>
+<script src="../../mobile.js"></script>
+<script src="../../dither.js"></script>
+<script src="../../builds.js"></script>
+<script src="../../button.js"></script>
+<script src="../../ground.js"></script>
+<script src="../../foot.js"></script>
+<script src="../../menu.js"></script>
+<script src="../../nav.js"></script>
+<script src="../../steps.js"></script>
+<script src="../../pages/pages.js"></script>
+<script src="../../pages/explode.js"></script>
+</body>
+</html>

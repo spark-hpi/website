@@ -1,0 +1,22 @@
+name: Test site
+
+# Puts this branch on https://spark-hpi.de/test (password in the secret TEST_PASSWORD). Never touches the live site.
+on:
+  push:
+    branches: [test]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, spark-deploy]
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh setup.sh
+        env:
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}

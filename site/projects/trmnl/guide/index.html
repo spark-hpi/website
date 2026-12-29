@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" class="is-eink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dedcd2">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>TRMNL Hackathon, the guide by Spark</title>
+<meta name="description" content="Put your display together and build your first plugin for it.">
+<link rel="canonical" href="https://spark-hpi.de/projects/trmnl/guide/">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="TRMNL Hackathon, the guide by Spark">
+<meta property="og:description" content="Put your display together and build your first plugin for it.">
+<meta property="og:url" content="https://spark-hpi.de/projects/trmnl/guide/">
+<meta property="og:image" content="https://spark-hpi.de/assets/share/trmnl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three makers hold up e-ink displays they built">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spark-hpi.de/#spark","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club"],"url":"https://spark-hpi.de/","description":"Spark is the student maker club at Hasso Plattner Institute (HPI) in Potsdam, registered as a student club at the University of Potsdam.","logo":"https://spark-hpi.de/assets/icons/icon-512.png","email":"klub-spark-sprecher@hpi.de","address":{"@type":"PostalAddress","streetAddress":"Prof.-Dr.-Helmert-Str. 2–3","postalCode":"14482","addressLocality":"Potsdam","addressCountry":"DE"},"sameAs":["https://github.com/spark-hpi","https://www.instagram.com/hpi.spark/"]},{"@type":"WebSite","@id":"https://spark-hpi.de/#website","url":"https://spark-hpi.de/","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club","spark-hpi.de"],"inLanguage":"en","publisher":{"@id":"https://spark-hpi.de/#spark"}},{"@type":"WebPage","@id":"https://spark-hpi.de/projects/trmnl/guide/#page","url":"https://spark-hpi.de/projects/trmnl/guide/","name":"TRMNL Hackathon, the guide by Spark","description":"Put your display together and build your first plugin for it.","inLanguage":"en","isPartOf":{"@id":"https://spark-hpi.de/#website"},"about":{"@id":"https://spark-hpi.de/#spark"},"primaryImageOfPage":"https://spark-hpi.de/assets/share/trmnl.jpg","breadcrumb":{"@id":"https://spark-hpi.de/projects/trmnl/guide/#trail"},"mainEntity":{"@id":"https://spark-hpi.de/projects/trmnl/guide/#main"}},{"@type":"BreadcrumbList","@id":"https://spark-hpi.de/projects/trmnl/guide/#trail","itemListElement":[{"@type":"ListItem","position":1,"name":"Spark","item":"https://spark-hpi.de/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://spark-hpi.de/projects/"},{"@type":"ListItem","position":3,"name":"Spark × TRMNL Hackathon","item":"https://spark-hpi.de/projects/trmnl/"},{"@type":"ListItem","position":4,"name":"Build a plugin","item":"https://spark-hpi.de/projects/trmnl/guide/"}]},{"@type":"TechArticle","headline":"TRMNL Hackathon, the guide by Spark","description":"Put your display together and build your first plugin for it.","image":"https://spark-hpi.de/assets/share/trmnl.jpg","inLanguage":"en","author":{"@id":"https://spark-hpi.de/#spark"},"publisher":{"@id":"https://spark-hpi.de/#spark"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","@id":"https://spark-hpi.de/projects/trmnl/guide/#main","url":"https://spark-hpi.de/projects/trmnl/guide/","mainEntityOfPage":{"@id":"https://spark-hpi.de/projects/trmnl/guide/#page"}}]}</script>
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../assets/spark_filled.svg">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../pages/pages.css">
+<link rel="stylesheet" href="../../../pages/server.css">
+<link rel="stylesheet" href="../../../pages/trmnl.css">
+<link rel="stylesheet" href="../../../mobile.css">
+<noscript><link rel="stylesheet" href="../../../nojs.css"></noscript>
+</head>
+<body class="page eink chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="mark" href="../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a>
+ <nav aria-label="Main"><a href="../../../projects/" aria-current="page">Projects</a><a href="../../../about/">About</a><a href="../../../join/">Join</a></nav>
+ <a class="btn line" href="../../../partners/">Partner with us</a>
+ <button class="menu" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog class="sheet" tabindex="-1" autofocus aria-label="Menu">
+ <div class="bar"><a class="mark" href="../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a><a class="btn line" href="../../../partners/">Partner with us</a><button class="menu" type="button">Close</button></div>
+ <nav aria-label="Main"><a data-sub="sub-projects" href="../../../projects/" aria-current="page">Projects</a><a href="../../../about/">About</a><a href="../../../join/">Join</a></nav>
+ <nav class="deeper" id="sub-projects" aria-label="Projects" hidden><button class="back" type="button">Back</button><a href="../../../projects/maker-night-2026/">Maker Night</a><a href="../../../projects/trmnl/">Spark × TRMNL Hackathon</a><a href="../../../projects/spox/">Spox</a><a href="../../../projects/home-server/">How To Home Server</a><a href="../../../projects/" aria-current="page">All projects</a></nav>
+</dialog>
+<main id="main">
+<section class="top" aria-labelledby="h">
+ <div><a class="back" href="../../../projects/trmnl/">TRMNL Hackathon</a><h1 id="h" class="long">Build a plugin</h1></div>
+ <div class="say"><p>Put your display together and build your first plugin for it.</p></div>
+</section>
+<section class="guide" id="guide" aria-label="Build a plugin">
+<aside class="toc" aria-label="On this page"><details><summary><strong style="display:inline">On this page</strong></summary><ol><li class="d2"><a href="#prerequisites">Prerequisites</a></li><li class="d2"><a href="#assembling-your-device">Assembling your device</a></li><li class="d2"><a href="#getting-started-with-the-software">Getting started with the software</a></li><li class="d3"><a href="#setting-up-your-trmnl">Setting up your TRMNL</a></li><li class="d2"><a href="#development-setup">Development setup</a></li><li class="d2"><a href="#scaffolding-your-first-plugin">Scaffolding your first plugin</a></li><li class="d3"><a href="#anatomy-of-a-plugin">Anatomy of a plugin</a></li><li class="d2"><a href="#building-your-plugin">Building your plugin</a></li><li class="d2"><a href="#uploading-your-plugin-to-your-device">Uploading your plugin to your device</a></li><li class="d2"><a href="#resources-and-references">Resources and references</a></li><li class="d3"><a href="#building-plugins-with-an-llm">Building plugins with an LLM</a></li><li class="d2"><a href="#tips-and-tricks">Tips and tricks</a></li><li class="d2"><a href="#how-to-submit-your-plugin">How to submit your plugin</a></li><li class="d2"><a href="#glossary">Glossary</a></li><li class="d2"><a href="#legal">Legal</a></li></ol></details></aside>
+<article class="prose">
+<p>We are hosting a hackathon together with TRMNL where we develop new open source plugins for the community. This document walks you through the setup.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>We assume you know how to use a terminal (as in, the command line) and Git/GitHub. If you're on Windows, please use WSL if possible. If you have questions about anything, please ask.</p>
+<h2 id="assembling-your-device">Assembling your device</h2>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-0.webp" width="1520" height="922" loading="lazy" alt="Your Kit"><figcaption>Your Kit</figcaption></figure>
+<p>Watch <a href="https://youtu.be/Z64FDqIaKpg" rel="noopener">this video</a> until 0:29 and follow the steps: Remove the protective film and connect ribbon cable to PCB. Be careful! If the ribbon cable breaks, you are royally fucked. If you are having issues, watch <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" rel="noopener">this video</a>.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-1.webp" width="1520" height="922" loading="lazy" alt="Yours should look like this"><figcaption>Yours should look like this</figcaption></figure>
+<p>Press the PCB into the backplate until it snaps in. Hold the backplate in your hand: if it were to lay on the table, the USB-C connector would push the PCB up.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-4.webp" width="1520" height="913" loading="lazy" alt="Make sure it snaps in"><figcaption>Make sure it snaps in</figcaption></figure>
+<p>We have three holes but only one screw. Screw the PCB into the hole next to the USB-C connector, so it sits firmly in place.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-5.webp" width="1520" height="913" loading="lazy" alt="Screwing"><figcaption>Screwing</figcaption></figure>
+<p>Check if it sits right by trying to flip the switch on the backside of the backplate. If you can't flip it with your fingernail, it doesn't sit properly. Then, put the display into the frame.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-7.webp" width="1520" height="913" loading="lazy" alt="Placing the display into the frame"><figcaption>Placing the display into the frame</figcaption></figure>
+<p>Close the case by aligning the backplate with the indents on the lower side of the frame and then pressing it shut.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-8.webp" width="1520" height="913" loading="lazy" alt="Closing the Case"><figcaption>Closing the Case</figcaption></figure>
+<p>Almost done! Now, you still need to slide the stand onto the back.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-9.webp" width="1520" height="913" loading="lazy" alt="Sliding the Prism onto the case"><figcaption>Sliding the Prism onto the case</figcaption></figure>
+<p>And just like that, you are ready to go.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-build-10.webp" width="1520" height="913" loading="lazy" alt="Well Done!"><figcaption>Well Done!</figcaption></figure>
+<h2 id="getting-started-with-the-software">Getting started with the software</h2>
+<p>First, go to <a href="https://trmnl.hpi.church" rel="noopener">https://trmnl.hpi.church</a> in your browser and click &quot;Sign up&quot;. Use any email (it doesn't have to exist) and a secure password.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-register.webp" width="1520" height="1167" loading="lazy" alt="Register page"><figcaption>Register page</figcaption></figure>
+<p>This is going to be the server which will serve images to your TRMNL. An admin will have to approve your account:</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-confirmation.webp" width="1230" height="1092" loading="lazy" alt="Waiting for approval"><figcaption>Waiting for approval</figcaption></figure>
+<p>Once approved, log in again. You will now be able to register a device.</p>
+<h3 id="setting-up-your-trmnl">Setting up your TRMNL</h3>
+<p>The device should display a &quot;Friendly ID&quot;. Note it somewhere, you'll need it. Go into your wifi settings (easier on your phone) and look for the TRMNL-&lt;YOUR_FRIENDLY_ID&gt; wifi. Connect to it.</p>
+<p>A captive portal should open. Scroll down and click on Advanced, then on Custom URL. Click Yes and enter <a href="https://trmnl.hpi.church" rel="noopener">https://trmnl.hpi.church</a> into the field (do not skip the &quot;https://&quot;!).</p>
+<p>Scroll down and click on Save, then Back to wifi. Now, look for the TRMNL Public SSID and enter the password (it will be written somewhere in the room). Then click Connect.</p>
+<p>After some time, the device should display a rather big TRMNL logo. If not, try pressing the reset button and wait for a bit. If that doesn't help, ask us or people around you for help.</p>
+<p>Now, open <a href="https://trmnl.hpi.church" rel="noopener">https://trmnl.hpi.church</a> again and go to the Devices section. Find the device with your Friendly ID and rename it to MYNAME's TRMNL (to edit, click the eye icon, then the notebook icon).</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-devices-list.webp" width="1520" height="1147" loading="lazy" alt="The devices page"><figcaption>The devices page</figcaption></figure>
+<figure><img src="../../../assets/docs/trmnl-hackathon-device-rename.webp" width="1520" height="1147" loading="lazy" alt="Renaming a device"><figcaption>Renaming a device</figcaption></figure>
+<p>Scroll down and click the save button. Then, click on your profile in the top right and head to Settings -&gt; API Tokens.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-api-tokens-page.webp" width="1520" height="1147" loading="lazy" alt="The api tokens menu"><figcaption>The api tokens menu</figcaption></figure>
+<p>Generate a token named &quot;trmnlp&quot; and set it aside.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-api-tokens-confirm.webp" width="1520" height="1147" loading="lazy" alt="Creating an API token"><figcaption>Creating an API token</figcaption></figure>
+<h2 id="development-setup">Development setup</h2>
+<p>First fork the repo <a href="https://github.com/spark-hpi/trmnl-plugins" rel="noopener">trmnl-plugins</a> and clone the fork into a folder of your choice. It will be used to gather all submissions later.</p>
+<p>We're going to be developing plugins using <code>trmnlp</code>. To get started, you need to install Ruby 4 on your machine. It may be already installed on your system.</p>
+<p>Try running</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>ruby -v</code></pre></div><p>to see whether you have Ruby installed. If this returns version 4, you're done; otherwise, install it using your package manager. If you're on Windows, use <a href="https://rubyinstaller.org" rel="noopener">rubyinstaller</a> (the non-devkit version).</p>
+<p>After installing, the <code>gem</code> command (the Ruby package manager) should become available. Run</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>gem install trmnl_preview</code></pre></div><p>which will install the development tool we need.</p>
+<blockquote class="note"><strong>Build failed</strong><p>If this fails with &quot;ERROR: Failed to build gem native extension&quot;, you might need additional C/C++ compiler tooling. On Deb-based distros, try installing <code>build-essential</code>. On RPM-based distros, try installing <code>ruby-devel</code>. On macOS, you might need the Command Line Developer tools.</p>
+</blockquote>
+<p>Now, log in using the token we created earlier. Run</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>trmnlp login --server https://trmnl.hpi.church</code></pre></div><p>then paste the token and hit Enter.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-trmnlp-setup.webp" width="1520" height="1075" loading="lazy" alt="Shell showing the output of last four commands"><figcaption>Shell showing the output of last four commands</figcaption></figure>
+<h2 id="scaffolding-your-first-plugin">Scaffolding your first plugin</h2>
+<p>To begin building your plugin, we will first initialize a project using <code>trmnlp</code>. Change into any directory, then run</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>trmnlp init your-brand-new-plugin</code></pre></div><p>which will create a plugin in <code>your-brand-new-plugin/</code>.</p>
+<blockquote class="note warn"><strong>IMPORTANT</strong><p>Delete the <code>.git</code> folder <em>in the newly created folder</em> (<code>your-brand-new-plugin</code>), <em>NOT</em> the <code>.git</code> folder in the <code>trmnl-plugins</code> folder!
+If you skip this, it will cause problems later on.</p>
+</blockquote>
+<p>Open the new directory in your editor and edit <code>src/settings.yml</code>.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-plugin-skeleton.webp" width="1520" height="1046" loading="lazy" alt="Terminal open with plugin file list and settings.yml"><figcaption>Terminal open with plugin file list and settings.yml</figcaption></figure>
+<p>Update the line that says</p>
+<div class="code"><header>YAML<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code><span class="k">name</span>: My Plugin</code></pre></div><p>to something else, like</p>
+<div class="code"><header>YAML<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code><span class="k">name</span>: <span class="s">&quot;</span><span class="s">Frank&#x27;s</span> <span class="s">amazing</span> <span class="s">plugin!</span><span class="s">&quot;</span></code></pre></div><p>For the final submission, ensure the plugin name contains your name so that it's recognizable by the admins. Then, run</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>trmnlp serve</code></pre></div><p>and open the URL it prints (<a href="http://localhost:4567" rel="noopener">http://localhost:4567</a>) in your browser. This will preview your plugin inside the browser and update as you change it. For example, try changing the &quot;Hello, TRMNL!&quot; inside <code>src/full.liquid</code> to &quot;Hello, TRMNL x Spark!&quot;.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-preview.webp" width="1520" height="1147" loading="lazy" alt="Preview rendered by trmnlp"><figcaption>Preview rendered by trmnlp</figcaption></figure>
+<p>Keep this running and check it after changes for when we continue to edit our example plugin. But for now, let's take a step back and look at what a plugin actually contains.</p>
+<h3 id="anatomy-of-a-plugin">Anatomy of a plugin</h3>
+<p>A plugin consists of up to 6-7 files: the <code>settings.yml</code>, a <a href="https://help.trmnl.com/en/articles/14130649-serverless" rel="noopener">transform file</a> if needed and five <a href="https://shopify.github.io/liquid/" rel="noopener">Liquid templates</a> for the different splits and for shared code. It runs in one of three modes:</p>
+<ul>
+<li>Static, where template data is a static blob of JSON (duh)</li>
+<li>Polling, where JSON data is fetched from an API and optionally edited by a serverless function</li>
+<li><a href="https://docs.trmnl.com/go/private-plugins/webhooks" rel="noopener">Webhooks</a>, where data is pushed to the server from an external service</li>
+</ul>
+<p>The <code>.liquid</code> files are templates outputting HTML, organized by different layouts. We will be focusing on the <code>full.liquid</code> file used when your plugin fills the entire device's screen. Additionally, you can share code between templates using the <a href="https://trmnl.com/blog/private-plugin-shared-markup" rel="noopener"><code>shared.liquid</code></a>.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-split.webp" width="1520" height="1022" loading="lazy" alt="Example of split views"><figcaption>Example of split views</figcaption></figure>
+<h2 id="building-your-plugin">Building your plugin</h2>
+<blockquote>
+<p>Note: This part of the guide is mostly to help understand the plugins, you do not have to follow along if you do not want to, but it may help.</p>
+</blockquote>
+<p>Now, we will walk through building an actual plugin which polls data from Hacker News, based on the <code>trmnlp</code> example plugin. On the top level, a TRMNL liquid template consists of two <code>div</code>s; a <code>div.view</code> containing a <code>div.layout</code> (the content) and most of the time, a <code>div.title_bar</code> (the bottom bar). We will start with this code snippet for <code>full.liquid</code>:</p>
+<div class="code"><header>HTML<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>&lt;<span class="k">div</span> <span class="n">class</span>=<span class="s">&quot;view view--{{ size }}&quot;</span>&gt;
+&lt;<span class="k">div</span> <span class="n">class</span>=<span class="s">&quot;layout&quot;</span>&gt;
+
+&lt;/<span class="k">div</span>&gt;
+
+&lt;<span class="k">div</span> <span class="n">class</span>=<span class="s">&quot;title_bar&quot;</span>&gt;
+  &lt;<span class="k">span</span> <span class="n">class</span>=<span class="s">&quot;title&quot;</span>&gt;Hacker News&lt;/<span class="k">span</span>&gt;
+  &lt;<span class="k">span</span> <span class="n">class</span>=<span class="s">&quot;instance&quot;</span>&gt;Top {{ fetched_count }} stories&lt;/<span class="k">span</span>&gt;
+&lt;/<span class="k">div</span>&gt;
+&lt;/<span class="k">div</span>&gt;</code></pre></div><p>This template already contains a variable, <code>fetched_count</code>. Liquid expressions are surrounded by <code>{{ }}</code> or <code>{% %}</code>, depending on the expression. To render this, we need to specify some data. Let's take a look at what <a href="https://github.com/hackernews/api" rel="noopener">our example API</a> gives us:</p>
+<blockquote>
+<p><strong>New, Top and Best Stories</strong><br />
+Up to 500 top and new stories are at <code>/v0/topstories</code> (also contains jobs) and <code>/v0/newstories</code>. Best stories are at <code>/v0/beststories</code>.
+Example: <a href="https://hacker-news.firebaseio.com/v0/topstories.json" rel="noopener">hn-topstories</a></p>
+<div class="code"><header>JSON<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>[<span class="t">9128264</span>, <span class="t">9127792</span>, <span class="t">9129248</span>, <span class="t">9127092</span>, <span class="t">9128367</span>, ..., <span class="t">9038733</span>]</code></pre></div></blockquote>
+<p>That doesn't help too much, because we can't do anything with these IDs yet. Querying <code>/v0/item/&lt;id&gt;</code> would help, but we can specify only a fixed list of URLs to query inside Larapaper. To circumvent this, we can use a <a href="https://help.trmnl.com/en/articles/14130649-serverless" rel="noopener">&quot;serverless transform&quot;</a>: an arbitrary function in Python, JS, or PHP which runs on the server, like a poor man's AWS Lambda.</p>
+<p>First, let's configure our plugin. In <code>src/settings.yml</code>, update the following keys:</p>
+<div class="code"><header>YAML<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code><span class="k">strategy</span>: polling
+<span class="k">polling_verb</span>: get
+<span class="k">polling_url</span>: https://hacker-news.firebaseio.com/v0/topstories.json
+<span class="k">polling_headers</span>: <span class="s">&quot;</span><span class="s">&quot;</span>
+<span class="k">serverless_language</span>: python</code></pre></div><p>Then, we can write a <code>src/transform.py</code> to modify the data:</p>
+<div class="code"><header>Python<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code><span class="k">import</span> requests
+
+
+<span class="k">def</span> <span class="n">run</span>(<span class="n">input</span>):
+    ids = <span class="n">input</span>.get(<span class="s">&quot;</span><span class="s">data</span><span class="s">&quot;</span>, [])[:<span class="t">6</span>] <span class="c"># get the 6 top stories</span>
+
+    stories = []
+    <span class="k">for</span> idx, <span class="n">id</span> in <span class="n">enumerate</span>(ids, start=<span class="t">1</span>):
+        item = requests.get(<span class="s">f</span><span class="s">&quot;</span><span class="s">https://hacker-news.firebaseio.com/v0/item/</span><span class="s">{</span><span class="n">id</span><span class="s">}</span><span class="s">.json</span><span class="s">&quot;</span>).json()
+
+        stories.append(
+            {
+                <span class="s">&quot;</span><span class="s">rank</span><span class="s">&quot;</span>: idx,
+                <span class="s">&quot;</span><span class="s">title</span><span class="s">&quot;</span>: item.get(<span class="s">&quot;</span><span class="s">title</span><span class="s">&quot;</span>, <span class="s">&quot;</span><span class="s">&quot;</span>),
+                <span class="s">&quot;</span><span class="s">by</span><span class="s">&quot;</span>: item.get(<span class="s">&quot;</span><span class="s">by</span><span class="s">&quot;</span>, <span class="s">&quot;</span><span class="s">&quot;</span>),
+                <span class="s">&quot;</span><span class="s">score</span><span class="s">&quot;</span>: item.get(<span class="s">&quot;</span><span class="s">score</span><span class="s">&quot;</span>, <span class="t">0</span>),
+                <span class="s">&quot;</span><span class="s">comments</span><span class="s">&quot;</span>: item.get(<span class="s">&quot;</span><span class="s">descendants</span><span class="s">&quot;</span>, <span class="t">0</span>),
+            }
+        )
+
+    <span class="k">return</span> {<span class="s">&quot;</span><span class="s">stories</span><span class="s">&quot;</span>: stories, <span class="s">&quot;</span><span class="s">fetched_count</span><span class="s">&quot;</span>: <span class="n">len</span>(stories)}</code></pre></div><p>This takes in the initial response (<code>input[&quot;data&quot;]</code>) and turns it into a list of JSON objects, as well as the <code>fetched_count</code> we used earlier. Now, we can update our template to iterate over <code>stories</code>. Inside the layout <code>div</code> from earlier, insert</p>
+<div class="code"><header>HTML<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>&lt;<span class="k">div</span> <span class="n">class</span>=<span class="s">&quot;grid grid--cols-1 gap--small&quot;</span>&gt;
+  {% for story in stories %}
+    &lt;<span class="k">div</span> <span class="n">class</span>=<span class="s">&quot;item&quot;</span>&gt;
+      &lt;<span class="k">div</span> <span class="n">class</span>=<span class="s">&quot;meta&quot;</span>&gt;
+        &lt;<span class="k">span</span> <span class="n">class</span>=<span class="s">&quot;index&quot;</span>&gt;{{ story.rank }}&lt;/<span class="k">span</span>&gt;
+      &lt;/<span class="k">div</span>&gt;
+      &lt;<span class="k">div</span> <span class="n">class</span>=<span class="s">&quot;content&quot;</span>&gt;
+        &lt;<span class="k">span</span> <span class="n">class</span>=<span class="s">&quot;title title--small&quot;</span> <span class="n">data-clamp</span>=<span class="s">&quot;2&quot;</span>&gt;{{ story.title }}&lt;/<span class="k">span</span>&gt;
+        &lt;<span class="k">span</span> <span class="n">class</span>=<span class="s">&quot;description&quot;</span>&gt;{{ story.by }}{% if story.score %} &amp;nbsp;·&amp;nbsp; {{ story.score }} pts{% endif %}{% if story.comments %} &amp;nbsp;·&amp;nbsp; {{ story.comments }} comments{% endif %}&lt;/<span class="k">span</span>&gt;
+      &lt;/<span class="k">div</span>&gt;
+    &lt;/<span class="k">div</span>&gt;
+  {% endfor %}
+&lt;/<span class="k">div</span>&gt;</code></pre></div><p>We can access the fields of our JSON objects using <code>.field</code> notation. For control structures, see the Liquid reference at the bottom of the document.</p>
+<h2 id="uploading-your-plugin-to-your-device">Uploading your plugin to your device</h2>
+<p>Once you're done with your changes, run</p>
+<div class="code"><header>Terminal<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code>trmnlp push</code></pre></div><p>which will upload the plugin to the server. Now, you should be able to see your plugin at <a href="https://trmnl.hpi.church" rel="noopener">https://trmnl.hpi.church</a> (alternatively, open the URL <code>trmnlp push</code> printed):</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-plugins.webp" width="1520" height="1147" loading="lazy" alt="The plugin overview page"><figcaption>The plugin overview page</figcaption></figure>
+<p>Click the name of your plugin. This will open the following page:</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-plugin-detail.webp" width="1520" height="1147" loading="lazy" alt="Per plugin page"><figcaption>Per plugin page</figcaption></figure>
+<p>Here, you can view and edit the code of the plugin, but more importantly, you can add it to playlists. Click the large &quot;add to playlist&quot; button.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-playlist.webp" width="1520" height="1147" loading="lazy" alt="Add to playlist modal"><figcaption>Add to playlist modal</figcaption></figure>
+<p>Check the box with your device's name, and create a playlist if one doesn't exist already. Leave the scheduling options as-is and keep the layout as full. Give it any name, like Hackathon.</p>
+<p>Turn on your TRMNL and press the reset button. Now, the image on it should update to the plugin you created. The dashboard view will only update when polled from the device. For previewing a plugin, use <code>trmnlp</code> or the preview button on the plugin page.</p>
+<figure><img src="../../../assets/docs/trmnl-hackathon-applied.webp" width="1520" height="1147" loading="lazy" alt="The dashboard view"><figcaption>The dashboard view</figcaption></figure>
+<h2 id="resources-and-references">Resources and references</h2>
+<p>There are existing catalogues of so-called &quot;Recipes&quot;. These are published plugins you can download.
+Use these as inspiration, but keep in mind that if you clone an existing plugin (which is totally fine!) you will not be selected as a winner.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>URL</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recipe catalogue</td>
+<td><a href="https://trmnl.com/recipes" rel="noopener">trmnl recipes</a></td>
+<td>Official catalogue of community plugins</td>
+</tr>
+<tr>
+<td>OSS catalogue</td>
+<td><a href="https://bnussbau.github.io/trmnl-recipe-catalog/" rel="noopener">OSS recipes</a></td>
+<td>Community catalogue of open-source plugins</td>
+</tr>
+<tr>
+<td>TRMNL framework</td>
+<td><a href="https://trmnl.com/framework" rel="noopener">framework</a></td>
+<td>Complete documentation by TRMNL on how to design the dashboards + examples</td>
+</tr>
+<tr>
+<td>trmnlp</td>
+<td><a href="https://github.com/usetrmnl/trmnlp" rel="noopener">trmnlp</a></td>
+<td>Dev tool we installed earlier</td>
+</tr>
+<tr>
+<td>trmnl-liquid</td>
+<td><a href="https://github.com/usetrmnl/trmnl-liquid" rel="noopener">trmnl-liquid</a></td>
+<td>TRMNL's custom Liquid filters and tags (date and currency formatting, and more).</td>
+</tr>
+<tr>
+<td>Liquid docs</td>
+<td><a href="https://shopify.github.io/liquid/" rel="noopener">liquid-docs</a></td>
+<td>The base templating language: Loops, conditionals, and filters.</td>
+</tr>
+<tr>
+<td>Agent Skills</td>
+<td><a href="https://github.com/usetrmnl/trmnl-agent-skills" rel="noopener">trmnl-agent-skills</a></td>
+<td>TRMNL's official AI skill</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="building-plugins-with-an-llm">Building plugins with an LLM</h3>
+<p>If you're using an AI assistant to write your plugin, you should use the agent skill above, otherwise the agent will probably invent utility classes or fall back to Tailwind.</p>
+<p>See the agents skill repo above for installation instructions. If your harness is unsupported, copy all files in <code>skills/trmnl/references</code> directly to your repository and instruct your agent to read it.</p>
+<p>If your agent asks about configuring an MCP server then refuse; the MCP server is part of trmnl.com and not available with BYOS deployments.</p>
+<h2 id="tips-and-tricks">Tips and tricks</h2>
+<ul>
+<li>TRMNL's utility classes might look like Tailwind, but they are not. Tailwind classes will be ignored.
+<ul>
+<li>Use the framework's grayscale classes (<code>bg--black</code>, <code>bg--gray-60</code>, <code>bg--gray-30</code>, <code>bg--white</code>) instead of hex colours. The panels here are 2-bit (4 shades of gray); the framework also handles 1-bit and 4-bit devices and falls back via dithering. See the <a href="https://help.trmnl.com/en/articles/12386214-grayscale-1-bit-2-bit-4-bit-in-framework" rel="noopener">TRMNL help article about grayscale</a>.</li>
+</ul>
+</li>
+<li>The HTML output rendered by <code>trmnlp serve</code> is not entirely accurate, you can turn on a more accurate but slower PNG output in the top bar. This requires imagemagick to be installed globally.</li>
+<li>Use <a href="https://help.trmnl.com/en/articles/14130649-serverless" rel="noopener">serverless transforms</a> to modify incoming API data if needed. Please note that runtime is restricted to 30s per transform and that Ruby is unsupported. For JS, ensure to <code>export</code> the run function.
+<ul>
+<li>When testing with <code>trmnlp</code>, transforms require the appropriate interpreter to be installed.</li>
+</ul>
+</li>
+<li>For Home Assistant or other polled APIs, put the token in <code>polling_headers</code> as <code>Authorization: Bearer &lt;TOKEN&gt;</code>.</li>
+</ul>
+<h2 id="how-to-submit-your-plugin">How to submit your plugin</h2>
+<p>Once you are done developing, please submit your plugin! Only submitted plugins will be respected in the voting.</p>
+<p>Push all your changes to your fork of the <code>trmnl-plugins</code> repo and create a Pull Request from your fork, back to the main <code>trmnl-plugins</code> repo. If you do not know how, please ask.</p>
+<h2 id="glossary">Glossary</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Acronym</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dithering</td>
+<td></td>
+<td>Noise filter used to create an illusion of more colour depth</td>
+</tr>
+<tr>
+<td>Build your own server</td>
+<td>BYOS</td>
+<td>Term used by TRMNL to describe self-hostable open-source servers compatible with their devices</td>
+</tr>
+<tr>
+<td>Larapaper</td>
+<td></td>
+<td>BYOS server written in Laravel, which is what we're using for this hackathon</td>
+</tr>
+<tr>
+<td>Liquid</td>
+<td></td>
+<td>Templating language used by plugins</td>
+</tr>
+<tr>
+<td>Templating language</td>
+<td></td>
+<td>Markup language with control structures. Usually directly transpiles to another markup language, often HTML</td>
+</tr>
+<tr>
+<td>Jason</td>
+<td>JSON</td>
+<td>Ex-Google engineer who invented a markup language for structured data, named after his online handle @json. Died of ligma in 2012.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="legal">Legal</h2>
+<p>Entrants retain ownership of all intellectual and industrial property rights (including moral rights) in and to submissions. However, you agree to license your contribution as free and open-source software under the terms of the <a href="https://eupl.eu" rel="noopener">European Union Public License</a>, a GPL-compatible copyleft license. If you don't know what that means, then you probably don't have to worry about it. If you take issue with this, please talk to us.</p>
+</article>
+<nav class="turn" aria-label="Next guide"><span></span><div><span>Next guide</span><a class="btn line" href="../../../projects/trmnl/server/">Host the server yourself</a></div></nav>
+</section>
+</main>
+<footer>
+ <nav aria-label="Footer"><a href="../../../partners/">Partner with us</a><a href="../../../join/">Join</a><a href="../../../projects/">Guides</a><a href="https://github.com/spark-hpi">GitHub</a><a href="https://www.instagram.com/hpi.spark/">Instagram</a><a href="mailto:klub-spark-sprecher@hpi.de">E-mail</a><a href="../../../impressum/">Impressum</a><a href="../../../privacy/">Privacy</a></nav>
+ <div class="last"><svg class="line2" role="img" aria-label="The maker club" xmlns="http://www.w3.org/2000/svg" viewBox="13.8 -680.0 9383.3 690.0"><path d="M413.4 0H263.3V-670H413.4ZM662.1 -534.8H13.8V-670H662.1Z M1406.4 0H1256.3V-670H1406.4ZM905.7 0H755.6V-670H905.7ZM1332.7 -269.3H797.6V-404.4H1332.7Z M1675.7 0H1525.6V-670H1675.7ZM2092.8 0H1568V-135.2H2092.8ZM2077.8 -269.8H1568V-404.2H2077.8ZM2092.8 -534.8H1568V-670H2092.8Z M2544.7 0H2394.6V-670H2598.5L2754.6 -340.4L2818.2 -183.2H2828.8L2890.1 -340.4L3041.9 -670H3245.8V0H3095.7V-340.1L3101 -445.2H3090.4L3051 -340.1L2911.2 -40H2729.2L2589.4 -340.1L2550 -445.2H2539.4L2544.7 -340.1Z M3487.8 0H3319.8L3613.4 -670H3827.4L4121.7 0H3949.9L3766.4 -428.5L3724.6 -533.1H3714L3673.1 -428.5ZM3951.7 -147.5H3480V-282.7H3951.7Z M4868.5 0H4689.1L4515.6 -257.9H4303.7V-403.7H4513.6L4692.2 -670H4871.6L4638.9 -340.3ZM4346.7 0H4196.6V-670H4346.7Z M5099.7 0H4949.6V-670H5099.7ZM5516.8 0H4992V-135.2H5516.8ZM5501.8 -269.8H4992V-404.2H5501.8ZM5516.8 -534.8H4992V-670H5516.8Z M5774.7 0H5624.6V-670H5995.2Q6078.2 -670 6135.9 -646.4Q6193.6 -622.7 6223.8 -577.9Q6253.9 -533.2 6253.9 -468.6Q6253.9 -414.4 6233 -375.1Q6212.1 -335.7 6170.1 -312.5Q6128 -289.2 6064.5 -283.1V-274.8Q6110.3 -263.2 6132.3 -239.2Q6154.3 -215.1 6172.8 -180L6269.5 0H6096.4L6003.7 -173.8Q5990.3 -199.8 5975.1 -214.9Q5960 -230 5936.6 -236.4Q5913.2 -242.9 5873.5 -242.9H5774.7ZM5774.7 -534.8V-356H5993.7Q6046.9 -356 6071.8 -374.7Q6096.8 -393.4 6096.8 -445.8Q6096.8 -495.9 6071.8 -515.4Q6046.9 -534.8 5993.7 -534.8Z M6894.3 10Q6784 10 6703.4 -32.5Q6622.8 -75 6579.3 -152.5Q6535.8 -230 6535.8 -335Q6535.8 -440 6579.3 -517.5Q6622.8 -595 6703.4 -637.5Q6784 -680 6894.3 -680Q6998.9 -680 7075.5 -647.2Q7152.2 -614.4 7194.1 -553Q7236 -491.7 7236 -406V-390.7H7069V-406Q7069 -472.4 7028.6 -504.2Q6988.2 -536 6896.6 -536Q6823.5 -536 6779.3 -516.7Q6735.1 -497.5 6715.2 -453.7Q6695.2 -409.9 6695.2 -335Q6695.2 -261.1 6715.2 -216.8Q6735.1 -172.5 6779.3 -153.3Q6823.5 -134 6896.6 -134Q6988.2 -134 7028.6 -165.8Q7069 -197.6 7069 -264V-279.3H7236V-264Q7236 -179.3 7194.1 -117.5Q7152.2 -55.6 7075.5 -22.8Q6998.9 10 6894.3 10Z M7490.7 0H7340.6V-670H7490.7ZM7890.2 0H7383V-135.2H7890.2Z M8314.4 10Q8205.3 10 8132.3 -24.8Q8059.4 -59.6 8022.4 -124.6Q7985.4 -189.6 7985.4 -279.6V-670H8135.4V-291Q8135.4 -233.6 8151.8 -199.5Q8168.1 -165.4 8207.3 -150.5Q8246.6 -135.5 8314.4 -135.5Q8383 -135.5 8421.8 -150.5Q8460.7 -165.4 8477 -199.5Q8493.4 -233.6 8493.4 -291V-670H8643.4V-279.6Q8643.4 -189.6 8606.4 -124.6Q8569.4 -59.6 8496.6 -24.8Q8423.7 10 8314.4 10Z M9176.9 0H8756.2V-670H9158.2Q9227.1 -670 9274 -651.3Q9321 -632.5 9345.2 -596.2Q9369.4 -559.8 9369.4 -506.8Q9369.4 -445 9333.4 -403.4Q9297.3 -361.9 9212.5 -355.5V-347Q9306.1 -340.1 9351.6 -297Q9397.1 -253.8 9397.1 -185.5Q9397.1 -129 9373.1 -87.2Q9349.2 -45.3 9300.5 -22.6Q9251.8 0 9176.9 0ZM8905.5 -279.8V-135.2H9158.6Q9204.9 -135.2 9225.2 -151.6Q9245.5 -168.1 9245.5 -208.3Q9245.5 -248.1 9225.3 -263.9Q9205.2 -279.8 9158.6 -279.8ZM8905.5 -534.8V-403.5H9140.6Q9182.6 -403.5 9201 -419Q9219.4 -434.5 9219.4 -468.8Q9219.4 -503.3 9200.1 -519.1Q9180.9 -534.8 9139.2 -534.8Z"/></svg></div>
+</footer>
+<script src="../../../params.js"></script>
+<script src="../../../mobile.js"></script>
+<script src="../../../dither.js"></script>
+<script src="../../../button.js"></script>
+<script src="../../../ground.js"></script>
+<script src="../../../foot.js"></script>
+<script src="../../../menu.js"></script>
+<script src="../../../nav.js"></script>
+<script src="../../../steps.js"></script>
+<script src="../../../pages/pages.js"></script>
+</body>
+</html>

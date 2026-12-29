@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1327">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>How To Spox, the guide by Spark</title>
+<meta name="description" content="Build your own Spox: the parts, the wiring, the display and the code.">
+<link rel="canonical" href="https://spark-hpi.de/projects/spox/guide/">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spark">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How To Spox, the guide by Spark">
+<meta property="og:description" content="Build your own Spox: the parts, the wiring, the display and the code.">
+<meta property="og:url" content="https://spark-hpi.de/projects/spox/guide/">
+<meta property="og:image" content="https://spark-hpi.de/assets/share/spox.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A finished Spox sensor box in an orange printed case">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spark-hpi.de/#spark","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club"],"url":"https://spark-hpi.de/","description":"Spark is the student maker club at Hasso Plattner Institute (HPI) in Potsdam, registered as a student club at the University of Potsdam.","logo":"https://spark-hpi.de/assets/icons/icon-512.png","email":"klub-spark-sprecher@hpi.de","address":{"@type":"PostalAddress","streetAddress":"Prof.-Dr.-Helmert-Str. 2–3","postalCode":"14482","addressLocality":"Potsdam","addressCountry":"DE"},"sameAs":["https://github.com/spark-hpi","https://www.instagram.com/hpi.spark/"]},{"@type":"WebSite","@id":"https://spark-hpi.de/#website","url":"https://spark-hpi.de/","name":"Spark","alternateName":["Spark, the maker club","Spark Maker Club","spark-hpi.de"],"inLanguage":"en","publisher":{"@id":"https://spark-hpi.de/#spark"}},{"@type":"WebPage","@id":"https://spark-hpi.de/projects/spox/guide/#page","url":"https://spark-hpi.de/projects/spox/guide/","name":"How To Spox, the guide by Spark","description":"Build your own Spox: the parts, the wiring, the display and the code.","inLanguage":"en","isPartOf":{"@id":"https://spark-hpi.de/#website"},"about":{"@id":"https://spark-hpi.de/#spark"},"primaryImageOfPage":"https://spark-hpi.de/assets/share/spox.jpg","breadcrumb":{"@id":"https://spark-hpi.de/projects/spox/guide/#trail"},"mainEntity":{"@id":"https://spark-hpi.de/projects/spox/guide/#main"}},{"@type":"BreadcrumbList","@id":"https://spark-hpi.de/projects/spox/guide/#trail","itemListElement":[{"@type":"ListItem","position":1,"name":"Spark","item":"https://spark-hpi.de/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://spark-hpi.de/projects/"},{"@type":"ListItem","position":3,"name":"Spox","item":"https://spark-hpi.de/projects/spox/"},{"@type":"ListItem","position":4,"name":"How To Spox","item":"https://spark-hpi.de/projects/spox/guide/"}]},{"@type":"TechArticle","headline":"How To Spox, the guide by Spark","description":"Build your own Spox: the parts, the wiring, the display and the code.","image":"https://spark-hpi.de/assets/share/spox.jpg","inLanguage":"en","author":{"@id":"https://spark-hpi.de/#spark"},"publisher":{"@id":"https://spark-hpi.de/#spark"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","@id":"https://spark-hpi.de/projects/spox/guide/#main","url":"https://spark-hpi.de/projects/spox/guide/","mainEntityOfPage":{"@id":"https://spark-hpi.de/projects/spox/guide/#page"}}]}</script>
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../assets/spark_filled.svg">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../pages/pages.css">
+<link rel="stylesheet" href="../../../pages/server.css">
+<link rel="stylesheet" href="../../../mobile.css">
+<noscript><link rel="stylesheet" href="../../../nojs.css"></noscript>
+</head>
+<body class="page chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="mark" href="../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a>
+ <nav aria-label="Main"><a href="../../../projects/" aria-current="page">Projects</a><a href="../../../about/">About</a><a href="../../../join/">Join</a></nav>
+ <a class="btn line" href="../../../partners/">Partner with us</a>
+ <button class="menu" type="button" aria-haspopup="dialog">Menu</button>
+</header>
+<dialog class="sheet" tabindex="-1" autofocus aria-label="Menu">
+ <div class="bar"><a class="mark" href="../../../" aria-label="Spark, home"><svg viewBox="0 0 869 1003" aria-hidden="true"><path d="M434.5 0C434.5 0 437.017 242.366 547.386 306.06C657.756 369.754 869 250.75 869 250.75C869 250.75 660.273 374.112 660.273 501.5C660.273 628.888 869 752.25 869 752.25C869 752.25 657.756 633.246 547.386 696.94C437.017 760.634 434.5 1003 434.5 1003C434.5 1003 431.983 760.634 321.614 696.94C211.244 633.246 0 752.25 0 752.25C0 752.25 208.727 628.888 208.727 501.5C208.727 374.112 0 250.75 0 250.75C0 250.75 211.244 369.754 321.614 306.06C431.983 242.366 434.5 0 434.5 0Z"/></svg></a><a class="btn line" href="../../../partners/">Partner with us</a><button class="menu" type="button">Close</button></div>
+ <nav aria-label="Main"><a data-sub="sub-projects" href="../../../projects/" aria-current="page">Projects</a><a href="../../../about/">About</a><a href="../../../join/">Join</a></nav>
+ <nav class="deeper" id="sub-projects" aria-label="Projects" hidden><button class="back" type="button">Back</button><a href="../../../projects/maker-night-2026/">Maker Night</a><a href="../../../projects/trmnl/">Spark × TRMNL Hackathon</a><a href="../../../projects/spox/">Spox</a><a href="../../../projects/home-server/">How To Home Server</a><a href="../../../projects/" aria-current="page">All projects</a></nav>
+</dialog>
+<main id="main">
+<section class="top" aria-labelledby="h">
+ <div><a class="back" href="../../../projects/spox/">Spox</a><h1 id="h" class="long">How To Spox</h1></div>
+ <div class="say"><p>Build your own Spox: the parts, the wiring, the display and the code.</p></div>
+</section>
+<section class="guide" id="guide" aria-label="How To Spox">
+<aside class="toc" aria-label="On this page"><details><summary><strong style="display:inline">On this page</strong></summary><ol><li class="d2"><a href="#what-is-a-spox">What is a Spox?</a></li><li class="d2"><a href="#what-are-we-going-to-deploy">What are we going to deploy?</a></li><li class="d2"><a href="#so-let-s-get-started">So, let&#x27;s get started!</a></li><li class="d2"><a href="#the-hardware">The Hardware</a></li><li class="d2"><a href="#wiring-it-up">Wiring it up</a></li><li class="d2"><a href="#the-burn-in-phase">The Burn-In Phase</a></li><li class="d2"><a href="#the-display">The Display</a></li><li class="d2"><a href="#code-and-esphome">Code and ESPHome</a></li><li class="d2"><a href="#integrating-with-home-assistant">Integrating with Home Assistant</a></li><li class="d2"><a href="#congrats-you-now-have-a-spox">Congrats, you now have a Spox!</a></li><li class="d2"><a href="#glossary-and-notation">Glossary and Notation</a></li></ol></details></aside>
+<article class="prose">
+<h2 id="how-to-spox">How To Spox</h2>
+<h3 id="what-is-a-spox">What is a Spox?</h3>
+<p>You want a cool, fully extendable sensor box for your smart home? Also one that doesn't cost a fortune or comes in a big and ugly plastic shell? Meet the Spox.</p>
+<p>It reads your room's temperature, humidity, barometric pressure and air quality, tracks up to 3 people across the room with high accuracy, and shows all of it on the box itself and in your Home Assistant setup.</p>
+
+<h3 id="what-are-we-going-to-deploy">What are we going to deploy?</h3>
+<p>This is part two of our Smart Home series. We're building the Spox from scratch: a few sensors and a small OLED wired to an ESP32, all sitting in a case we designed ourselves.</p>
+<p>The ESP32 reads the sensors, the screen shows you what's going on at a glance, and once it's running we pull everything into Home Assistant so you can actually automate your room.</p>
+<h3 id="so-let-s-get-started">So, let's get started!</h3>
+<p>First, grab your hardware. We designed and 3D-printed our own case, so everything fits properly and looks good on a desk or mounted on a wall.</p>
+<p>If a term or some notation trips you up, jump down to the <a href="#glossary-and-notation">Glossary</a>.</p>
+<h3 id="the-hardware">The Hardware</h3>
+<p>Here's everything that goes into a Spox:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Model</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td><span>Seeed Studio ESP32-C6</span></td>
+<td>The brain of the box. Connects via Wi-Fi and processes the data.</td>
+</tr>
+<tr>
+<td>Presence Sensor</td>
+<td>LD2450</td>
+<td>mmWave sensor that can track and triangulate up to 3 targets on a 2D plane.</td>
+</tr>
+<tr>
+<td>Environment Sensor</td>
+<td>BME680</td>
+<td>Measures temperature, humidity, barometric pressure and VOCs.</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>Small OLED</td>
+<td>Displays local readouts in real-time.</td>
+</tr>
+<tr>
+<td>Case</td>
+<td>Custom 3D Print</td>
+<td>Houses all the components securely.</td>
+</tr>
+<tr>
+<td>Anything else YOU want</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wiring-it-up">Wiring it up</h3>
+<p>Wire up and test each component on its own before you commit to the full assembly. It's a lot easier to catch a bad solder joint or a wrong pin when there's only one thing on the board. Once each part checks out, bring it all together.</p>
+<p>Here's how we hooked everything up to the ESP32-C6:</p>
+<ul>
+<li>OLED display: I²C</li>
+<li>LD2450 (mmWave): UART</li>
+<li>BME680: I²C</li>
+</ul>
+<p class="empty">Still missing: pictures of the wiring</p>
+<h3 id="the-burn-in-phase">The Burn-In Phase</h3>
+<figure><img src="../../../assets/docs/spox-image-2.webp" width="1520" height="855" loading="lazy" alt="XIAO ESP32 C6 "><figcaption>XIAO ESP32 C6 </figcaption></figure>
+<p>Don't panic if your BME680 air quality numbers look completely off the first time you power it up. The BME680 has a tiny heating element inside for measuring VOCs, and it needs to burn off leftover manufacturing gunk before those readings mean anything.</p>
+<p>Leave it running for 24 to 48 hours straight to let it settle. After that, it's good.</p>
+<h3 id="the-display">The Display</h3>
+<p class="empty">Still missing: picture of the finished display</p>
+<p>For laying out what actually shows on the OLED, <a href="https://lopaka.app/" rel="noopener">Lopaka</a> is worth a look. It's a browser-based editor where you drag text, icons and shapes onto a 1:1 preview of your screen, then export the drawing code straight into your ESPHome display lambda. Beats nudging pixel offsets by hand.</p>
+<h3 id="code-and-esphome">Code and ESPHome</h3>
+<p>The Spox runs on <a href="https://esphome.io/" rel="noopener">ESPHome</a>. Instead of writing firmware in C++ by hand, you describe the board and each sensor in one YAML file, and ESPHome compiles that into firmware and flashes it onto the chip. Anything you define shows up in Home Assistant on its own, so there's no glue code to maintain.</p>
+<p>YAML keeps it short and readable, usually a handful of lines per sensor with no boilerplate. Never touched it? The official docs are the place to start: <a href="http://esphome.io" rel="noopener">esphome.io</a>.</p>
+<p><strong>Flashing, the quick way:</strong></p>
+<ol>
+<li>Plug the ESP32-C6 into your computer with a proper data USB cable, not a charge-only one.</li>
+<li>Open <a href="http://web.esphome.io" rel="noopener">web.esphome.io</a> in a browser that supports WebSerial (Chrome or Edge), hit <strong>Connect</strong> and pick the board's serial port.</li>
+<li>Hit install. Once it joins your Wi-Fi it shows up in Home Assistant.</li>
+</ol>
+<p>After the first flash you can ditch the cable. Every change to the YAML after that gets pushed over the air.</p>
+<p>You are already running Home Assistant? Install the <strong>ESPHome Device Builder</strong> add-on and keep all your configs in there instead. Same idea, managed from inside HA.</p>
+<p>You prefer the terminal? With ESPHome installed locally, <code>esphome run spox.yaml</code> compiles your config, flashes it over USB (or over the air if the board is already on the network) and tails the logs so you can watch it boot.</p>
+<p>Our config:</p>
+<div class="code long"><header>esphome/paging_dashboard.yaml<button type="button" data-copy="code">Copy</button></header><pre tabindex="0"><code><span class="k">esphome</span>:
+  <span class="k">name</span>: c6-mini
+  <span class="k">friendly_name</span>: C6 Mini
+  <span class="c"># dashboard page-cycler UI lives in this header (pure C++ drawing)</span>
+  <span class="k">includes</span>:
+    - paging_dashboard.h
+  <span class="k">on_boot</span>:
+    <span class="k">priority</span>: 1100  <span class="c"># power rails up first</span>
+    <span class="k">then</span>:
+      <span class="c"># drive GPIO2/3 high so J5 / J11 get VCC (sensors hang off those headers)</span>
+      - <span class="k">lambda</span>: |-
+          gpio_set_direction((gpio_num_t)2, GPIO_MODE_OUTPUT);
+          gpio_set_level((gpio_num_t)2, 1);
+          gpio_set_direction((gpio_num_t)3, GPIO_MODE_OUTPUT);
+          gpio_set_level((gpio_num_t)3, 1);
+      - <span class="k">delay</span>: 200ms
+
+<span class="k">esp32</span>:
+  <span class="k">board</span>: esp32-c6-devkitc-1
+  <span class="k">variant</span>: esp32c6
+  <span class="k">framework</span>:
+    <span class="k">type</span>: esp-idf
+
+<span class="c"># LD2450 mmWave radar. UART settings below follow the official component docs:</span>
+<span class="c">#   https://esphome.io/components/sensor/ld2450/  (parity NONE, stop_bits 1, 256000 baud)</span>
+<span class="k">ld2450</span>:
+  <span class="k">id</span>: ld2450_radar
+  <span class="k">uart_id</span>: uart_ld2450    <span class="c"># bind explicitly (ESPHome LD2450 docs recommend this)</span>
+
+<span class="k">font</span>:
+  <span class="c"># big value font + smaller label font for a clean hierarchy</span>
+  - <span class="k">file</span>: <span class="s">&quot;</span><span class="s">gfonts://Roboto</span><span class="s">&quot;</span>
+    <span class="k">id</span>: big_font
+    <span class="k">size</span>: 18
+  - <span class="k">file</span>: <span class="s">&quot;</span><span class="s">gfonts://Roboto</span><span class="s">&quot;</span>
+    <span class="k">id</span>: small_font
+    <span class="k">size</span>: 10
+
+<span class="k">i2c</span>:
+  - <span class="k">id</span>: bus_a
+    <span class="k">sda</span>: GPIO4
+    <span class="k">scl</span>: GPIO5
+    <span class="k">scan</span>: true
+    <span class="k">frequency</span>: 400kHz
+
+<span class="k">uart</span>:
+  <span class="k">id</span>: uart_ld2450
+  <span class="k">tx_pin</span>: GPIO14
+  <span class="k">rx_pin</span>: GPIO15
+  <span class="k">baud_rate</span>: 256000      <span class="c"># LD2450 factory default</span>
+  <span class="k">parity</span>: NONE           <span class="c"># LD2450 docs: parity MUST be NONE</span>
+  <span class="k">stop_bits</span>: 1           <span class="c"># LD2450 docs: stop_bits MUST be 1</span>
+  <span class="k">rx_buffer_size</span>: 1024   <span class="c"># &gt;256 default: absorb radar frames while the display loop is busy</span>
+
+<span class="k">switch</span>:
+  - <span class="k">platform</span>: gpio
+    <span class="k">pin</span>: GPIO2
+    <span class="k">name</span>: <span class="s">&quot;</span><span class="s">J5</span> <span class="s">Power</span> <span class="s">(D2)</span><span class="s">&quot;</span>
+    <span class="k">id</span>: j5_power
+    <span class="k">restore_mode</span>: ALWAYS_ON
+  - <span class="k">platform</span>: gpio
+    <span class="k">pin</span>: GPIO3
+    <span class="k">name</span>: <span class="s">&quot;</span><span class="s">J11</span> <span class="s">Power</span> <span class="s">(D3)</span><span class="s">&quot;</span>
+    <span class="k">id</span>: j11_power
+    <span class="k">restore_mode</span>: ALWAYS_ON
+
+<span class="c"># Hold the BOOT button (GPIO9) for 3s to wipe stored preferences (incl. the</span>
+<span class="c"># BSEC2 air-quality calibration) and reboot -&gt; BSEC2 restarts at &quot;Stabilizing&quot;.</span>
+<span class="c"># No network is configured, so a physical long-press is the trigger.</span>
+<span class="k">button</span>:
+  - <span class="k">platform</span>: factory_reset
+    <span class="k">id</span>: reset_calibration
+    <span class="k">name</span>: <span class="s">&quot;</span><span class="s">Reset</span> <span class="s">Air</span> <span class="s">Calibration</span><span class="s">&quot;</span>   <span class="c"># shows up in Home Assistant once API is enabled</span>
+
+<span class="k">binary_sensor</span>:
+  - <span class="k">platform</span>: gpio
+    <span class="k">id</span>: boot_button
+    <span class="k">name</span>: <span class="s">&quot;</span><span class="s">BOOT</span> <span class="s">button</span><span class="s">&quot;</span>
+    <span class="k">pin</span>:
+      <span class="k">number</span>: GPIO9
+      <span class="k">mode</span>:
+        <span class="k">input</span>: true
+        <span class="k">pullup</span>: true
+      <span class="k">inverted</span>: true   <span class="c"># button pulls GPIO9 to GND -&gt; pressed = ON</span>
+    <span class="k">on_click</span>:
+      <span class="k">min_length</span>: 3000ms
+      <span class="k">max_length</span>: 15000ms
+      <span class="k">then</span>:
+        - <span class="k">logger.log</span>: <span class="s">&quot;</span><span class="s">BOOT</span> <span class="s">held</span> <span class="s">3s</span> <span class="s">-&gt;</span> <span class="s">clearing</span> <span class="s">BSEC2</span> <span class="s">calibration</span> <span class="s">and</span> <span class="s">rebooting</span><span class="s">&quot;</span>
+        - <span class="k">button.press</span>: reset_calibration
+
+<span class="c"># Bosch BSEC2 hub: runs the proprietary IAQ algorithm on the BME680.</span>
+<span class="c"># sample_rate LP = one fused sample every 3s; calibration state persisted to flash.</span>
+<span class="k">bme68x_bsec2_i2c</span>:
+  <span class="k">i2c_id</span>: bus_a
+  <span class="k">address</span>: 0x77
+  <span class="k">model</span>: bme680
+  <span class="k">operating_age</span>: 28d
+  <span class="k">sample_rate</span>: LP
+  <span class="k">supply_voltage</span>: 3.3V
+  <span class="k">state_save_interval</span>: 30min    <span class="c"># persist BSEC2 calibration (if device gets unplugged)</span>
+
+<span class="k">display</span>:
+  - <span class="k">platform</span>: ssd1306_i2c
+    <span class="k">i2c_id</span>: bus_a
+    <span class="k">model</span>: <span class="s">&quot;</span><span class="s">SSD1306</span> <span class="s">128x32</span><span class="s">&quot;</span>
+    <span class="k">address</span>: 0x3C
+    <span class="k">rotation</span>: 180
+    <span class="k">update_interval</span>: 100ms     <span class="c"># smooth progress bar</span>
+    <span class="k">lambda</span>: |-
+      // read sensors here (id() only works in the lambda), hand plain values
+      // to the page-cycler UI in paging_dashboard.h
+      dash::Readings r;
+      r.temp_c       = id(bmetemp).state;
+      r.humidity     = id(bmehum).state;
+      r.pressure_hpa = id(bmepress).state;
+      r.iaq          = id(iaqv).state;
+      r.co2_eq       = id(eco2).state;
+      r.voc_eq       = id(bvoc).state;
+      r.gas_ohm      = id(bmegas).state;
+      r.people       = id(target_total).state;
+      r.distance_mm  = id(mmdt).state;
+      std::string acc = id(iaqacc).state;  // keep alive for the draw call
+      r.iaq_accuracy = acc.c_str();
+      dash::draw(it, millis(), r, id(big_font), id(small_font));
+
+<span class="k">sensor</span>:
+  - <span class="k">platform</span>: bme68x_bsec2
+    <span class="k">temperature</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">BME680</span> <span class="s">Temperature</span><span class="s">&quot;</span>
+      <span class="k">id</span>: bmetemp
+    <span class="k">pressure</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">BME680</span> <span class="s">Pressure</span><span class="s">&quot;</span>
+      <span class="k">id</span>: bmepress
+    <span class="k">humidity</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">BME680</span> <span class="s">Humidity</span><span class="s">&quot;</span>
+      <span class="k">id</span>: bmehum
+    <span class="k">gas_resistance</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">BME680</span> <span class="s">Gas</span> <span class="s">Resistance</span><span class="s">&quot;</span>
+      <span class="k">id</span>: bmegas
+    <span class="k">iaq</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">IAQ</span><span class="s">&quot;</span>
+      <span class="k">id</span>: iaqv
+    <span class="k">co2_equivalent</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">CO2</span> <span class="s">Equivalent</span><span class="s">&quot;</span>
+      <span class="k">id</span>: eco2
+    <span class="k">breath_voc_equivalent</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">Breath</span> <span class="s">VOC</span> <span class="s">Equivalent</span><span class="s">&quot;</span>
+      <span class="k">id</span>: bvoc
+  - <span class="k">platform</span>: ld2450
+    <span class="k">ld2450_id</span>: ld2450_radar
+    <span class="k">target_count</span>:
+      <span class="k">name</span>: Presence Target Count
+      <span class="k">id</span>: target_total
+    <span class="k">still_target_count</span>:
+      <span class="k">name</span>: Still Target Count
+    <span class="k">moving_target_count</span>:
+      <span class="k">name</span>: Moving Target Count
+    <span class="k">target_1</span>:
+      <span class="k">x</span>:
+        <span class="k">name</span>: Target-1 X
+      <span class="k">y</span>:
+        <span class="k">name</span>: Target-1 Y
+      <span class="k">distance</span>:
+        <span class="k">name</span>: Target-1 Distance
+        <span class="k">id</span>: mmdt
+
+<span class="k">text_sensor</span>:
+  - <span class="k">platform</span>: bme68x_bsec2
+    <span class="k">iaq_accuracy</span>:
+      <span class="k">name</span>: <span class="s">&quot;</span><span class="s">IAQ</span> <span class="s">Accuracy</span><span class="s">&quot;</span>
+      <span class="k">id</span>: iaqacc
+
+<span class="k">logger</span>:</code></pre></div>
+<h3 id="integrating-with-home-assistant">Integrating with Home Assistant</h3>
+<p>Once the ESP32-C6 is giving you solid readings, it's time to get that data into Home Assistant.</p>
+<p>Pulling in numbers is the easy part. The fun starts when you do something with them. Because the LD2450 knows roughly where you are in the room, you can build automations that are way cooler than basic motion sensors.</p>
+<ol>
+<li>Proximity lighting: Step toward your desk and the light ramps up. Step away and it fades back down.</li>
+<li>Bedtime mode: Get into bed and Home Assistant kicks on your night light and powers down the rest of the room.</li>
+<li>Instant presence: Walk in and the lights come on right away. Walk out and they reliably shut off.</li>
+</ol>
+<h3 id="congrats-you-now-have-a-spox">Congrats, you now have a Spox!</h3>
+<p>There's a lot more you can do with it, and we'd love to hear what you come up with.</p>
+<p>Thanks for building along. If there's an automation you want to see next, tell us, or better yet, write it yourself and show us.</p>
+<h3 id="glossary-and-notation">Glossary and Notation</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Acronym</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32</td>
+<td>-</td>
+<td>A low-cost, low-power system on a chip microcontroller with integrated Wi-Fi.</td>
+</tr>
+<tr>
+<td>mmWave</td>
+<td>Millimeter Wave</td>
+<td>A radar technology that uses short-wavelength electromagnetic waves to detect exact positioning and micro-movements.</td>
+</tr>
+<tr>
+<td>VOC</td>
+<td>Volatile Organic Compounds</td>
+<td>Gases emitted from certain solids or liquids, used here as a metric for indoor air quality.</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>Universal Asynchronous Receiver-Transmitter</td>
+<td>A physical circuit in a microcontroller used to transmit and receive serial data.</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>Serial Peripheral Interface</td>
+<td>A synchronous serial communication interface used for short-distance communication, primarily in embedded systems.</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+</section>
+</main>
+<footer>
+ <nav aria-label="Footer"><a href="../../../partners/">Partner with us</a><a href="../../../join/">Join</a><a href="../../../projects/">Guides</a><a href="https://github.com/spark-hpi">GitHub</a><a href="https://www.instagram.com/hpi.spark/">Instagram</a><a href="mailto:klub-spark-sprecher@hpi.de">E-mail</a><a href="../../../impressum/">Impressum</a><a href="../../../privacy/">Privacy</a></nav>
+ <div class="last"><svg class="line2" role="img" aria-label="The maker club" xmlns="http://www.w3.org/2000/svg" viewBox="13.8 -680.0 9383.3 690.0"><path d="M413.4 0H263.3V-670H413.4ZM662.1 -534.8H13.8V-670H662.1Z M1406.4 0H1256.3V-670H1406.4ZM905.7 0H755.6V-670H905.7ZM1332.7 -269.3H797.6V-404.4H1332.7Z M1675.7 0H1525.6V-670H1675.7ZM2092.8 0H1568V-135.2H2092.8ZM2077.8 -269.8H1568V-404.2H2077.8ZM2092.8 -534.8H1568V-670H2092.8Z M2544.7 0H2394.6V-670H2598.5L2754.6 -340.4L2818.2 -183.2H2828.8L2890.1 -340.4L3041.9 -670H3245.8V0H3095.7V-340.1L3101 -445.2H3090.4L3051 -340.1L2911.2 -40H2729.2L2589.4 -340.1L2550 -445.2H2539.4L2544.7 -340.1Z M3487.8 0H3319.8L3613.4 -670H3827.4L4121.7 0H3949.9L3766.4 -428.5L3724.6 -533.1H3714L3673.1 -428.5ZM3951.7 -147.5H3480V-282.7H3951.7Z M4868.5 0H4689.1L4515.6 -257.9H4303.7V-403.7H4513.6L4692.2 -670H4871.6L4638.9 -340.3ZM4346.7 0H4196.6V-670H4346.7Z M5099.7 0H4949.6V-670H5099.7ZM5516.8 0H4992V-135.2H5516.8ZM5501.8 -269.8H4992V-404.2H5501.8ZM5516.8 -534.8H4992V-670H5516.8Z M5774.7 0H5624.6V-670H5995.2Q6078.2 -670 6135.9 -646.4Q6193.6 -622.7 6223.8 -577.9Q6253.9 -533.2 6253.9 -468.6Q6253.9 -414.4 6233 -375.1Q6212.1 -335.7 6170.1 -312.5Q6128 -289.2 6064.5 -283.1V-274.8Q6110.3 -263.2 6132.3 -239.2Q6154.3 -215.1 6172.8 -180L6269.5 0H6096.4L6003.7 -173.8Q5990.3 -199.8 5975.1 -214.9Q5960 -230 5936.6 -236.4Q5913.2 -242.9 5873.5 -242.9H5774.7ZM5774.7 -534.8V-356H5993.7Q6046.9 -356 6071.8 -374.7Q6096.8 -393.4 6096.8 -445.8Q6096.8 -495.9 6071.8 -515.4Q6046.9 -534.8 5993.7 -534.8Z M6894.3 10Q6784 10 6703.4 -32.5Q6622.8 -75 6579.3 -152.5Q6535.8 -230 6535.8 -335Q6535.8 -440 6579.3 -517.5Q6622.8 -595 6703.4 -637.5Q6784 -680 6894.3 -680Q6998.9 -680 7075.5 -647.2Q7152.2 -614.4 7194.1 -553Q7236 -491.7 7236 -406V-390.7H7069V-406Q7069 -472.4 7028.6 -504.2Q6988.2 -536 6896.6 -536Q6823.5 -536 6779.3 -516.7Q6735.1 -497.5 6715.2 -453.7Q6695.2 -409.9 6695.2 -335Q6695.2 -261.1 6715.2 -216.8Q6735.1 -172.5 6779.3 -153.3Q6823.5 -134 6896.6 -134Q6988.2 -134 7028.6 -165.8Q7069 -197.6 7069 -264V-279.3H7236V-264Q7236 -179.3 7194.1 -117.5Q7152.2 -55.6 7075.5 -22.8Q6998.9 10 6894.3 10Z M7490.7 0H7340.6V-670H7490.7ZM7890.2 0H7383V-135.2H7890.2Z M8314.4 10Q8205.3 10 8132.3 -24.8Q8059.4 -59.6 8022.4 -124.6Q7985.4 -189.6 7985.4 -279.6V-670H8135.4V-291Q8135.4 -233.6 8151.8 -199.5Q8168.1 -165.4 8207.3 -150.5Q8246.6 -135.5 8314.4 -135.5Q8383 -135.5 8421.8 -150.5Q8460.7 -165.4 8477 -199.5Q8493.4 -233.6 8493.4 -291V-670H8643.4V-279.6Q8643.4 -189.6 8606.4 -124.6Q8569.4 -59.6 8496.6 -24.8Q8423.7 10 8314.4 10Z M9176.9 0H8756.2V-670H9158.2Q9227.1 -670 9274 -651.3Q9321 -632.5 9345.2 -596.2Q9369.4 -559.8 9369.4 -506.8Q9369.4 -445 9333.4 -403.4Q9297.3 -361.9 9212.5 -355.5V-347Q9306.1 -340.1 9351.6 -297Q9397.1 -253.8 9397.1 -185.5Q9397.1 -129 9373.1 -87.2Q9349.2 -45.3 9300.5 -22.6Q9251.8 0 9176.9 0ZM8905.5 -279.8V-135.2H9158.6Q9204.9 -135.2 9225.2 -151.6Q9245.5 -168.1 9245.5 -208.3Q9245.5 -248.1 9225.3 -263.9Q9205.2 -279.8 9158.6 -279.8ZM8905.5 -534.8V-403.5H9140.6Q9182.6 -403.5 9201 -419Q9219.4 -434.5 9219.4 -468.8Q9219.4 -503.3 9200.1 -519.1Q9180.9 -534.8 9139.2 -534.8Z"/></svg></div>
+</footer>
+<script src="../../../params.js"></script>
+<script src="../../../mobile.js"></script>
+<script src="../../../dither.js"></script>
+<script src="../../../button.js"></script>
+<script src="../../../ground.js"></script>
+<script src="../../../foot.js"></script>
+<script src="../../../menu.js"></script>
+<script src="../../../nav.js"></script>
+<script src="../../../steps.js"></script>
+<script src="../../../pages/pages.js"></script>
+</body>
+</html>

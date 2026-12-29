@@ -1,0 +1,15 @@
+board.webp, board-top.webp, silk.png, nets.webp, nets-top.webp, board.json, art.json: modified from "The C64 250407 replica", Copyright Bwack 2025
+(layout begun by Michael K., "Der Alte Bastler"), licensed under the CERN OHL v1.2 (copy: LICENSE-CERN-OHL-1.2.txt).
+These pictures are licensed under the CERN OHL v1.2 as well. Provided "as is", without any warranty.
+
+Modified by Spark, 28 December 2026: rasterised to a class map of dither cells (copper of one layer, pads, vias, holes,
+front silkscreen), trace widths evened, tiled as a production panel with slot and break-off tabs.
+
+Original files (native KiCad format): https://github.com/bwack/C64-250407-Replica-KiCad (commit 9bf17bb)
+How the modification is made: design/home/tools/board.py (art.json: board_art.py)
+
+Show on the website (footer or imprint):
+  Board art: Commodore 64 replica layout by Bwack, CERN OHL v1.2, modified.
+  (link to the original repository and to this folder or a copy of these files)
+
+Commodore and Commodore 64 are trademarks of their owners. No affiliation or endorsement.
