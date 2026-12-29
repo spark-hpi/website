@@ -70,8 +70,8 @@ http://spark-hpi.de {
 		}
 	}
 
-	# New versions of the site to try and comment on, behind a password. The branch `test` holds them
-	# and puts them on this server. If that service is down, only /test answers with an error.
+	# New versions of the site to try and comment on, behind a password. The branch `test` holds the
+	# pages, test/ the server. If that service is down, only /test answers with an error.
 	@test path /test /test/*
 	handle @test {
 		request_body {

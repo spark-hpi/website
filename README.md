@@ -18,7 +18,7 @@ For the two services you need Node 22.18 or newer. `npm ci` followed by `npm tes
 
 ## Trying a new version first
 
-<https://spark-hpi.de/test> shows a version that is not live yet, behind a password, and visitors can leave comments on it. It comes from the branch `test`: every push there goes to the server (`.github/workflows/test.yaml` on that branch) without touching the live site. `deploy/spark.caddy` passes `/test` on to it. **Never merge `test` into `main`.**
+<https://spark-hpi.de/test> shows a version that is not live yet, behind a password (the secret `TEST_PASSWORD`), and visitors can leave comments on it. The pages come from the branch `test`, and the workflow Deploy, started by hand with "test", puts them on the server without touching the live site. The small server behind it is in `test/`, and `deploy/spark.caddy` passes `/test` on to it. **Never merge the branch `test` into `main`.**
 
 ## Messages
 

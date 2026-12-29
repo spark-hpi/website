@@ -1,0 +1,36 @@
+# On the spark VM, beside the live site. setup.sh starts it. TEST_PASSWORD comes from the repository's secrets.
+name: spark-test
+
+services:
+  test:
+    build: .
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    environment:
+      BASE: /test
+      TEST_PASSWORD: ${TEST_PASSWORD:?set it as a secret of the repository}
+      DELETE_ON: ${DELETE_ON:-2027-02-28}
+    volumes:
+      - data:/data
+    # no ports: only the Caddy in front reaches it, over the network they share
+    networks:
+      site:
+        aliases: [spark-test]
+    restart: unless-stopped
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:4750/healthz
+      interval: 10s
+      timeout: 3s
+
+volumes:
+  data:
+
+networks:
+  site:
+    name: ${SITE_NETWORK:-makernight-prod_default}
+    external: true

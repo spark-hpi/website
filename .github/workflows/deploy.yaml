@@ -6,17 +6,25 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      what:
+        description: "live: the site on main. test: the pages on the branch test, at spark-hpi.de/test"
+        type: choice
+        options: [live, test]
+        default: live
 
 permissions:
   contents: read
 
-# One deploy at a time, and none cancelled halfway through
+# One deploy at a time, and none cancelled halfway through. Test versions wait in their own line,
+# so that they never push a waiting live deploy out.
 concurrency:
-  group: deploy
+  group: deploy-${{ inputs.what || 'live' }}
   cancel-in-progress: false
 
 jobs:
   build:
+    if: inputs.what != 'test'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -58,3 +66,23 @@ jobs:
           path: ${{ runner.temp }}/site
 
       - run: deploy/deploy.sh "$RUNNER_TEMP/site"
+
+  # The test version at spark-hpi.de/test. Only the pages come from the branch `test`;
+  # what runs on the server is test/ on main. The live site isn't touched.
+  test-site:
+    if: inputs.what == 'test'
+    runs-on: [self-hosted, spark-deploy]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: test
+
+      - uses: actions/checkout@v7
+        with:
+          ref: test
+          path: test-pages
+          sparse-checkout: site
+
+      - run: rm -rf test/site && cp -a test-pages/site test/site && sh test/setup.sh
+        env:
+          TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
