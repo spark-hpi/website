@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TRMNL Hackathon — Spark</title><meta name="description" content="Spark"><link rel="icon" type="image/svg+xml" href="/test/b/favicon.svg"><link rel="icon" type="image/x-icon" href="/test/b/favicon.ico"><script>
+      // Apply persisted theme + color overrides before paint to avoid flash.
+      // Dark is the default; only an explicit "light" changes it.
+      try {
+        const active =
+          localStorage.getItem("spark-theme") === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = active;
+        const raw = localStorage.getItem("spark-colors-" + active);
+        if (raw) {
+          const v = JSON.parse(raw);
+          for (const k of ["bg", "fg", "link"]) {
+            if (v && typeof v[k] === "string")
+              document.documentElement.style.setProperty("--" + k, v[k]);
+          }
+        }
+      } catch (_) {}
+    </script><link rel="stylesheet" href="/test/b/_astro/Base.DQnGolnE.css"><style>.back-link[data-astro-cid-c4cqltiy]{display:inline-flex;align-items:center;gap:.4em;width:fit-content;min-height:44px;font-family:var(--display);font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--fg);text-decoration:none;margin-bottom:24px}.back-link[data-astro-cid-c4cqltiy]:hover{color:var(--link)}
+.ws-page-hero[data-astro-cid-fqyoqgpa]{display:grid;gap:48px;min-height:60vh;padding:80px 0;border-bottom:1px solid var(--rule);align-items:start}@media(min-width:1024px){.ws-page-hero[data-astro-cid-fqyoqgpa]{grid-template-columns:1fr 1fr;gap:6%;padding:96px 0}}.ws-page-hero[data-astro-cid-fqyoqgpa] h1[data-astro-cid-fqyoqgpa]{font-family:var(--display);font-size:72px;font-weight:600;line-height:1.02;letter-spacing:-.02em;margin:0}.meta[data-astro-cid-fqyoqgpa]{display:grid;gap:6px;margin-top:24px;font-family:var(--display);font-size:15px;color:var(--muted)}.meta[data-astro-cid-fqyoqgpa] strong[data-astro-cid-fqyoqgpa]{color:var(--fg);font-weight:500}.ws-cover-large[data-astro-cid-fqyoqgpa]{background-image:var(--texture);background-repeat:repeat;border:1px solid var(--rule);aspect-ratio:4 / 3;position:relative;overflow:hidden;display:grid;place-items:center}.ws-cover-large[data-astro-cid-fqyoqgpa] img[data-astro-cid-fqyoqgpa]{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:cover;object-position:center}.ws-cover-large[data-astro-cid-fqyoqgpa] .placeholder[data-astro-cid-fqyoqgpa]{font-family:var(--display);font-size:15px;color:var(--muted)}.ws-body[data-astro-cid-2u2effvm]{display:grid;grid-template-columns:1fr;margin-top:48px}@media(min-width:1024px){.ws-body[data-astro-cid-2u2effvm]{grid-template-columns:220px minmax(0,1fr);gap:64px}}
+</style><link rel="stylesheet" href="/test/b/_astro/links.CwkHix22.css"><style>.prose{max-width:var(--content-w);overflow-wrap:break-word;min-width:0}.prose p{margin:16px 0}.prose .broken{color:var(--muted);text-decoration:line-through}.prose code{font-family:var(--mono);font-size:13px;background:color-mix(in oklab,var(--fg) 8%,transparent);padding:1px 5px;border-radius:2px}.prose pre{background:color-mix(in oklab,var(--fg) 6%,transparent);border:1px solid var(--rule);padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6;margin:24px 0}.prose pre code{background:transparent;padding:0;font-size:inherit}.prose .table-wrap{overflow-x:auto;margin:24px 0}.prose .table-wrap table{margin:0}.prose table{border-collapse:collapse;margin:24px 0;width:100%;font-size:14px}.prose th,.prose td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--rule)}.prose th{font-family:var(--display);font-size:15px;color:var(--muted);border-bottom-width:2px}.prose figure.md-figure{margin:32px auto;display:flex;flex-direction:column;align-items:center;gap:10px}.prose figure.md-figure .md-img-frame{display:inline-block;max-width:100%;padding:12px;border:1px solid var(--rule);background-image:var(--texture);background-repeat:repeat;line-height:0;box-sizing:content-box}.prose figure.md-figure .md-img-frame img{display:block;max-width:100%;height:auto}.prose figure.md-figure figcaption{font-family:var(--display);font-size:15px;color:var(--muted);text-align:center;max-width:90%}.prose img{max-width:100%;height:auto}.prose.workshop h1{font-family:var(--display);font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin-top:64px;margin-bottom:20px}.prose.workshop h2.chapter-divider{font-family:var(--display);font-size:20px;margin-top:80px;margin-bottom:24px;color:var(--fg);text-align:center;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center}.prose.workshop h2.chapter-divider:before,.prose.workshop h2.chapter-divider:after{content:"";height:2px;background:color-mix(in oklab,var(--link) 55%,transparent)}.prose.workshop h2:not(.chapter-divider){font-family:var(--display);font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.005em;margin-top:48px;margin-bottom:16px}.prose.workshop h3{font-family:var(--display);font-size:20px;font-weight:600;margin-top:32px;margin-bottom:12px;line-height:1.2;letter-spacing:-.005em}.prose.workshop ul,.prose.workshop ol{margin:16px 0;padding-left:24px}.prose.workshop li{margin:8px 0}.prose.subpage h1{font-family:var(--display);font-size:32px;font-weight:600;margin-top:56px;margin-bottom:20px;line-height:1.1;letter-spacing:-.01em}.prose.subpage h2{font-family:var(--display);font-size:24px;font-weight:600;margin-top:40px;margin-bottom:14px}.prose.subpage h3{font-family:var(--display);font-size:18px;font-weight:600;margin-top:28px;margin-bottom:10px}
+</style></head> <body> <header class="site-header" data-astro-cid-ctg3m53h> <a class="brand" href="/test/b/" aria-label="Spark home" data-astro-cid-ctg3m53h> <span class="symbol" aria-hidden="true" data-astro-cid-ctg3m53h></span>Spark
+</a> <nav aria-label="Main" data-astro-cid-ctg3m53h> <a href="/test/b/events" data-astro-cid-ctg3m53h> Events </a><a href="/test/b/team" data-astro-cid-ctg3m53h> Team </a><a href="/test/b/workshops" aria-current="page" data-astro-cid-ctg3m53h> Workshops </a> <a class="write" href="/test/b/#write" data-astro-cid-ctg3m53h>Write to us</a> </nav> </header>   <section class="page" data-astro-cid-2u2effvm> <a class="back-link" href="/test/b/workshops" data-astro-cid-c4cqltiy> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" data-astro-cid-c4cqltiy> <path d="M14 8H2.5M7.5 3 2.5 8l5 5" stroke="currentColor" stroke-width="1.7" data-astro-cid-c4cqltiy></path> </svg> Workshops </a> <section class="ws-page-hero" data-astro-cid-fqyoqgpa> <div data-astro-cid-fqyoqgpa> <h1 data-astro-cid-fqyoqgpa>TRMNL Hackathon</h1> <div class="meta" data-astro-cid-fqyoqgpa>   <span data-astro-cid-fqyoqgpa><strong data-astro-cid-fqyoqgpa>3 <strong data-astro-cid-fqyoqgpa>pages</strong></strong> · 2.2k words</span> </div> </div> <div class="ws-cover-large" data-astro-cid-fqyoqgpa> <img src="/test/b/images/TRMNL%20Hackathon/cover.png" alt="" decoding="async" data-astro-cid-fqyoqgpa> </div> </section> <div class="ws-body" data-astro-cid-2u2effvm> <nav class="toc" aria-label="On this page" data-astro-cid-py2rbz24> <span class="label" data-astro-cid-py2rbz24>On this page</span> <ul class="chapters" data-astro-cid-py2rbz24> <li class="tier-h2" data-astro-cid-py2rbz24> <a href="#prerequisites" data-toc-link="prerequisites" class="astro-py2rbz24" data-astro-cid-py2rbz24> Prerequisites </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#assembling-your-device" data-toc-link="assembling-your-device" class="astro-py2rbz24" data-astro-cid-py2rbz24> Assembling your device </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#getting-started-with-the-software" data-toc-link="getting-started-with-the-software" class="astro-py2rbz24" data-astro-cid-py2rbz24> Getting started with the software </a> </li><li class="tier-h3" data-astro-cid-py2rbz24> <a href="#setting-up-your-trmnl" data-toc-link="setting-up-your-trmnl" class="astro-py2rbz24" data-astro-cid-py2rbz24> Setting up your TRMNL </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#development-setup" data-toc-link="development-setup" class="astro-py2rbz24" data-astro-cid-py2rbz24> Development setup </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#scaffolding-your-first-plugin" data-toc-link="scaffolding-your-first-plugin" class="astro-py2rbz24" data-astro-cid-py2rbz24> Scaffolding your first plugin </a> </li><li class="tier-h3" data-astro-cid-py2rbz24> <a href="#anatomy-of-a-plugin" data-toc-link="anatomy-of-a-plugin" class="astro-py2rbz24" data-astro-cid-py2rbz24> Anatomy of a plugin </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#building-your-plugin" data-toc-link="building-your-plugin" class="astro-py2rbz24" data-astro-cid-py2rbz24> Building your plugin </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#uploading-your-plugin-to-your-device" data-toc-link="uploading-your-plugin-to-your-device" class="astro-py2rbz24" data-astro-cid-py2rbz24> Uploading your plugin to your device </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#resources-and-references" data-toc-link="resources-and-references" class="astro-py2rbz24" data-astro-cid-py2rbz24> Resources and references </a> </li><li class="tier-h3" data-astro-cid-py2rbz24> <a href="#building-plugins-with-an-llm" data-toc-link="building-plugins-with-an-llm" class="astro-py2rbz24" data-astro-cid-py2rbz24> Building plugins with an LLM </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#tips-and-tricks" data-toc-link="tips-and-tricks" class="astro-py2rbz24" data-astro-cid-py2rbz24> Tips and tricks </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#how-to-submit-your-plugin" data-toc-link="how-to-submit-your-plugin" class="astro-py2rbz24" data-astro-cid-py2rbz24> How to submit your plugin </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#glossary" data-toc-link="glossary" class="astro-py2rbz24" data-astro-cid-py2rbz24> Glossary </a> </li><li class="tier-h2" data-astro-cid-py2rbz24> <a href="#legal" data-toc-link="legal" class="astro-py2rbz24" data-astro-cid-py2rbz24> Legal </a> </li><li class="chapter-group chapter-leaf" data-astro-cid-py2rbz24> <a class="chapter-text" href="#project-ideas" data-toc-link="project-ideas" data-astro-cid-py2rbz24> <span class="arrow arrow-placeholder" aria-hidden="true" data-astro-cid-py2rbz24></span> <span data-astro-cid-py2rbz24>Project ideas</span> </a> </li><li class="chapter-group" data-astro-cid-py2rbz24> <details data-astro-cid-py2rbz24> <summary data-astro-cid-py2rbz24> <span class="arrow" aria-hidden="true" data-astro-cid-py2rbz24>
+&gt;
+</span> <span class="chapter-text" data-toc-link="self-host-larapaper" data-astro-cid-py2rbz24> Self host larapaper </span> </summary> <div class="chapter-body" data-astro-cid-py2rbz24> <ul class="chapter-items" data-astro-cid-py2rbz24> <li class="tier-h2" data-astro-cid-py2rbz24> <a href="#deploy-your-own-larapaper" data-toc-link="deploy-your-own-larapaper" class="astro-py2rbz24" data-astro-cid-py2rbz24> Deploy your own Larapaper </a> </li> </ul>  </div> </details> </li> </ul>  </nav> <article class="prose workshop"> <p>We are hosting a hackathon together with TRMNL where we develop new open source plugins for the community. This document walks you through the setup.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>We assume you know how to use a terminal (as in, the command line) and Git/GitHub. If you're on Windows, please use WSL if possible. If you have questions about anything, please ask.</p>
+<h2 id="assembling-your-device">Assembling your device</h2>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_0.jpg" alt="Your Kit"></span><figcaption>Your Kit</figcaption></figure>
+<p>Watch <a href="https://youtu.be/Z64FDqIaKpg" data-preview-key="https://youtu.be/Z64FDqIaKpg">this video</a> until 0:29 and follow the steps: Remove the protective film and connect ribbon cable to PCB. Be careful! If the ribbon cable breaks, you are royally fucked. If you are having issues, watch <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-preview-key="https://www.youtube.com/watch?v=dQw4w9WgXcQ">this video</a>.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_1.jpg" alt="Yours should look like this"></span><figcaption>Yours should look like this</figcaption></figure>
+<p>Press the PCB into the backplate until it snaps in. Hold the backplate in your hand: if it were to lay on the table, the USB-C connector would push the PCB up.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_4.jpg" alt="Make sure it snaps in"></span><figcaption>Make sure it snaps in</figcaption></figure>
+<p>We have three holes but only one screw. Screw the PCB into the hole next to the USB-C connector, so it sits firmly in place.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_5.jpg" alt="Screwing"></span><figcaption>Screwing</figcaption></figure>
+<p>Check if it sits right by trying to flip the switch on the backside of the backplate. If you can't flip it with your fingernail, it doesn't sit properly. Then, put the display into the frame.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_7.jpg" alt="Placing the display into the frame"></span><figcaption>Placing the display into the frame</figcaption></figure>
+<p>Close the case by aligning the backplate with the indents on the lower side of the frame and then pressing it shut.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_8.jpg" alt="Closing the Case"></span><figcaption>Closing the Case</figcaption></figure>
+<p>Almost done! Now, you still need to slide the stand onto the back.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_9.jpg" alt="Sliding the Prism onto the case"></span><figcaption>Sliding the Prism onto the case</figcaption></figure>
+<p>And just like that, you are ready to go.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/build_10.jpg" alt="Well Done!"></span><figcaption>Well Done!</figcaption></figure>
+<h2 id="getting-started-with-the-software">Getting started with the software</h2>
+<p>First, go to <a href="https://trmnl.hpi.church" data-preview-key="https://trmnl.hpi.church">https://trmnl.hpi.church</a> in your browser and click "Sign up". Use any email (it doesn't have to exist) and a secure password.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/register.png" alt="Register page"></span><figcaption>Register page</figcaption></figure>
+<p>This is going to be the server which will serve images to your TRMNL. An admin will have to approve your account:</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/confirmation.png" alt="Waiting for approval"></span><figcaption>Waiting for approval</figcaption></figure>
+<p>Once approved, log in again. You will now be able to register a device.</p>
+<h3 id="setting-up-your-trmnl">Setting up your TRMNL</h3>
+<p>The device should display a "Friendly ID". Note it somewhere, you'll need it. Go into your wifi settings (easier on your phone) and look for the TRMNL-&#x3C;YOUR_FRIENDLY_ID> wifi. Connect to it.</p>
+<p>A captive portal should open. Scroll down and click on Advanced, then on Custom URL. Click Yes and enter <a href="https://trmnl.hpi.church" data-preview-key="https://trmnl.hpi.church">https://trmnl.hpi.church</a> into the field (do not skip the "https://"!).</p>
+<p>Scroll down and click on Save, then Back to wifi. Now, look for the TRMNL Public SSID and enter the password (it will be written somewhere in the room). Then click Connect.</p>
+<p>After some time, the device should display a rather big TRMNL logo. If not, try pressing the reset button and wait for a bit. If that doesn't help, ask us or people around you for help.</p>
+<p>Now, open <a href="https://trmnl.hpi.church" data-preview-key="https://trmnl.hpi.church">https://trmnl.hpi.church</a> again and go to the Devices section. Find the device with your Friendly ID and rename it to MYNAME's TRMNL (to edit, click the eye icon, then the notebook icon).</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/devices-list.png" alt="The devices page"></span><figcaption>The devices page</figcaption></figure>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/device-rename.png" alt="Renaming a device"></span><figcaption>Renaming a device</figcaption></figure>
+<p>Scroll down and click the save button. Then, click on your profile in the top right and head to Settings -> API Tokens.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/api-tokens-page.png" alt="The api tokens menu"></span><figcaption>The api tokens menu</figcaption></figure>
+<p>Generate a token named "trmnlp" and set it aside.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/api-tokens-confirm.png" alt="Creating an API token"></span><figcaption>Creating an API token</figcaption></figure>
+<h2 id="development-setup">Development setup</h2>
+<p>First fork the repo <a href="https://github.com/spark-hpi/trmnl-plugins" data-preview-key="https://github.com/spark-hpi/trmnl-plugins">trmnl-plugins</a> and clone the fork into a folder of your choice. It will be used to gather all submissions later.</p>
+<p>We're going to be developing plugins using <code>trmnlp</code>. To get started, you need to install Ruby 4 on your machine. It may be already installed on your system.</p>
+<p>Try running</p>
+<pre><code class="hljs language-sh">ruby -v
+</code></pre>
+<p>to see whether you have Ruby installed. If this returns version 4, you're done; otherwise, install it using your package manager. If you're on Windows, use <a href="https://rubyinstaller.org" data-preview-key="https://rubyinstaller.org">rubyinstaller</a> (the non-devkit version).</p>
+<p>After installing, the <code>gem</code> command (the Ruby package manager) should become available. Run</p>
+<pre><code class="hljs language-sh">gem install trmnl_preview
+</code></pre>
+<p>which will install the development tool we need.</p>
+<aside class="callout callout-info" data-callout="info">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span><span class="callout-label">Build failed</span></div>
+<p>If this fails with "ERROR: Failed to build gem native extension", you might need additional C/C++ compiler tooling. On Deb-based distros, try installing <code>build-essential</code>. On RPM-based distros, try installing <code>ruby-devel</code>. On macOS, you might need the Command Line Developer tools.</p>
+</aside>
+<p>Now, log in using the token we created earlier. Run</p>
+<pre><code class="hljs language-sh">trmnlp login --server https://trmnl.hpi.church
+</code></pre>
+<p>then paste the token and hit Enter.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/trmnlp-setup.png" alt="Shell showing the output of last four commands"></span><figcaption>Shell showing the output of last four commands</figcaption></figure>
+<h2 id="scaffolding-your-first-plugin">Scaffolding your first plugin</h2>
+<p>To begin building your plugin, we will first initialize a project using <code>trmnlp</code>. Change into any directory, then run</p>
+<pre><code class="hljs language-sh">trmnlp init your-brand-new-plugin
+</code></pre>
+<p>which will create a plugin in <code>your-brand-new-plugin/</code>.</p>
+<aside class="callout callout-warning" data-callout="warning">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span><span class="callout-label">IMPORTANT</span></div>
+<p>Delete the <code>.git</code> folder <em>in the newly created folder</em> (<code>your-brand-new-plugin</code>), <em>NOT</em> the <code>.git</code> folder in the <code>trmnl-plugins</code> folder!
+If you skip this, it will cause problems later on.</p>
+</aside>
+<p>Open the new directory in your editor and edit <code>src/settings.yml</code>.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/plugin-skeleton.png" alt="Terminal open with plugin file list and settings.yml"></span><figcaption>Terminal open with plugin file list and settings.yml</figcaption></figure>
+<p>Update the line that says</p>
+<pre><code class="hljs language-yml"><span class="hljs-attr">name:</span> <span class="hljs-string">My</span> <span class="hljs-string">Plugin</span>
+</code></pre>
+<p>to something else, like</p>
+<pre><code class="hljs language-yml"><span class="hljs-attr">name:</span> <span class="hljs-string">"Frank's amazing plugin!"</span>
+</code></pre>
+<p>For the final submission, ensure the plugin name contains your name so that it's recognizable by the admins. Then, run</p>
+<pre><code class="hljs language-sh">trmnlp serve
+</code></pre>
+<p>and open the URL it prints (<a href="http://localhost:4567" data-preview-key="http://localhost:4567">http://localhost:4567</a>) in your browser. This will preview your plugin inside the browser and update as you change it. For example, try changing the "Hello, TRMNL!" inside <code>src/full.liquid</code> to "Hello, TRMNL x Spark!".</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/preview.png" alt="Preview rendered by trmnlp"></span><figcaption>Preview rendered by trmnlp</figcaption></figure>
+<p>Keep this running and check it after changes for when we continue to edit our example plugin. But for now, let's take a step back and look at what a plugin actually contains.</p>
+<h3 id="anatomy-of-a-plugin">Anatomy of a plugin</h3>
+<p>A plugin consists of up to 6-7 files: the <code>settings.yml</code>, a <a href="https://help.trmnl.com/en/articles/14130649-serverless" data-preview-key="https://help.trmnl.com/en/articles/14130649-serverless">transform file</a> if needed and five <a href="https://shopify.github.io/liquid/" data-preview-key="https://shopify.github.io/liquid/">Liquid templates</a> for the different splits and for shared code. It runs in one of three modes:</p>
+<ul>
+<li>Static, where template data is a static blob of JSON (duh)</li>
+<li>Polling, where JSON data is fetched from an API and optionally edited by a serverless function</li>
+<li><a href="https://docs.trmnl.com/go/private-plugins/webhooks" data-preview-key="https://docs.trmnl.com/go/private-plugins/webhooks">Webhooks</a>, where data is pushed to the server from an external service</li>
+</ul>
+<p>The <code>.liquid</code> files are templates outputting HTML, organized by different layouts. We will be focusing on the <code>full.liquid</code> file used when your plugin fills the entire device's screen. Additionally, you can share code between templates using the <a href="https://trmnl.com/blog/private-plugin-shared-markup" data-preview-key="https://trmnl.com/blog/private-plugin-shared-markup"><code>shared.liquid</code></a>.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/split.png" alt="Example of split views"></span><figcaption>Example of split views</figcaption></figure>
+<h2 id="building-your-plugin">Building your plugin</h2>
+<blockquote>
+<p>Note: This part of the guide is mostly to help understand the plugins, you do not have to follow along if you do not want to, but it may help.</p>
+</blockquote>
+<p>Now, we will walk through building an actual plugin which polls data from Hacker News, based on the <code>trmnlp</code> example plugin. On the top level, a TRMNL liquid template consists of two <code>div</code>s; a <code>div.view</code> containing a <code>div.layout</code> (the content) and most of the time, a <code>div.title_bar</code> (the bottom bar). We will start with this code snippet for <code>full.liquid</code>:</p>
+<pre><code class="hljs language-html"><span class="hljs-tag">&#x3C;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"view view--{{ size }}"</span>></span>
+<span class="hljs-tag">&#x3C;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"layout"</span>></span>
+
+<span class="hljs-tag">&#x3C;/<span class="hljs-name">div</span>></span>
+
+<span class="hljs-tag">&#x3C;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"title_bar"</span>></span>
+  <span class="hljs-tag">&#x3C;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"title"</span>></span>Hacker News<span class="hljs-tag">&#x3C;/<span class="hljs-name">span</span>></span>
+  <span class="hljs-tag">&#x3C;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"instance"</span>></span>Top {{ fetched_count }} stories<span class="hljs-tag">&#x3C;/<span class="hljs-name">span</span>></span>
+<span class="hljs-tag">&#x3C;/<span class="hljs-name">div</span>></span>
+<span class="hljs-tag">&#x3C;/<span class="hljs-name">div</span>></span>
+</code></pre>
+<p>This template already contains a variable, <code>fetched_count</code>. Liquid expressions are surrounded by <code>{{ }}</code> or <code>{% %}</code>, depending on the expression. To render this, we need to specify some data. Let's take a look at what <a href="https://github.com/hackernews/api" data-preview-key="https://github.com/hackernews/api">our example API</a> gives us:</p>
+<blockquote>
+<p><strong>New, Top and Best Stories</strong><br>
+Up to 500 top and new stories are at <code>/v0/topstories</code> (also contains jobs) and <code>/v0/newstories</code>. Best stories are at <code>/v0/beststories</code>.
+Example: <a href="https://hacker-news.firebaseio.com/v0/topstories.json" data-preview-key="https://hacker-news.firebaseio.com/v0/topstories.json">hn-topstories</a></p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span><span class="hljs-number">9128264</span><span class="hljs-punctuation">,</span> <span class="hljs-number">9127792</span><span class="hljs-punctuation">,</span> <span class="hljs-number">9129248</span><span class="hljs-punctuation">,</span> <span class="hljs-number">9127092</span><span class="hljs-punctuation">,</span> <span class="hljs-number">9128367</span><span class="hljs-punctuation">,</span> ...<span class="hljs-punctuation">,</span> <span class="hljs-number">9038733</span><span class="hljs-punctuation">]</span>
+</code></pre>
+</blockquote>
+<p>That doesn't help too much, because we can't do anything with these IDs yet. Querying <code>/v0/item/&#x3C;id></code> would help, but we can specify only a fixed list of URLs to query inside Larapaper. To circumvent this, we can use a <a href="https://help.trmnl.com/en/articles/14130649-serverless" data-preview-key="https://help.trmnl.com/en/articles/14130649-serverless">"serverless transform"</a>: an arbitrary function in Python, JS, or PHP which runs on the server, like a poor man's AWS Lambda.</p>
+<p>First, let's configure our plugin. In <code>src/settings.yml</code>, update the following keys:</p>
+<pre><code class="hljs language-yml"><span class="hljs-attr">strategy:</span> <span class="hljs-string">polling</span>
+<span class="hljs-attr">polling_verb:</span> <span class="hljs-string">get</span>
+<span class="hljs-attr">polling_url:</span> <span class="hljs-string">https://hacker-news.firebaseio.com/v0/topstories.json</span>
+<span class="hljs-attr">polling_headers:</span> <span class="hljs-string">""</span>
+<span class="hljs-attr">serverless_language:</span> <span class="hljs-string">python</span>
+</code></pre>
+<p>Then, we can write a <code>src/transform.py</code> to modify the data:</p>
+<pre><code class="hljs language-python"><span class="hljs-keyword">import</span> requests
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">run</span>(<span class="hljs-params"><span class="hljs-built_in">input</span></span>):
+    ids = <span class="hljs-built_in">input</span>.get(<span class="hljs-string">"data"</span>, [])[:<span class="hljs-number">6</span>] <span class="hljs-comment"># get the 6 top stories</span>
+
+    stories = []
+    <span class="hljs-keyword">for</span> idx, <span class="hljs-built_in">id</span> <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(ids, start=<span class="hljs-number">1</span>):
+        item = requests.get(<span class="hljs-string">f"https://hacker-news.firebaseio.com/v0/item/<span class="hljs-subst">{<span class="hljs-built_in">id</span>}</span>.json"</span>).json()
+
+        stories.append(
+            {
+                <span class="hljs-string">"rank"</span>: idx,
+                <span class="hljs-string">"title"</span>: item.get(<span class="hljs-string">"title"</span>, <span class="hljs-string">""</span>),
+                <span class="hljs-string">"by"</span>: item.get(<span class="hljs-string">"by"</span>, <span class="hljs-string">""</span>),
+                <span class="hljs-string">"score"</span>: item.get(<span class="hljs-string">"score"</span>, <span class="hljs-number">0</span>),
+                <span class="hljs-string">"comments"</span>: item.get(<span class="hljs-string">"descendants"</span>, <span class="hljs-number">0</span>),
+            }
+        )
+
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">"stories"</span>: stories, <span class="hljs-string">"fetched_count"</span>: <span class="hljs-built_in">len</span>(stories)}
+</code></pre>
+<p>This takes in the initial response (<code>input["data"]</code>) and turns it into a list of JSON objects, as well as the <code>fetched_count</code> we used earlier. Now, we can update our template to iterate over <code>stories</code>. Inside the layout <code>div</code> from earlier, insert</p>
+<pre><code class="hljs language-html"><span class="hljs-tag">&#x3C;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"grid grid--cols-1 gap--small"</span>></span>
+  {% for story in stories %}
+    <span class="hljs-tag">&#x3C;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"item"</span>></span>
+      <span class="hljs-tag">&#x3C;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"meta"</span>></span>
+        <span class="hljs-tag">&#x3C;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"index"</span>></span>{{ story.rank }}<span class="hljs-tag">&#x3C;/<span class="hljs-name">span</span>></span>
+      <span class="hljs-tag">&#x3C;/<span class="hljs-name">div</span>></span>
+      <span class="hljs-tag">&#x3C;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"content"</span>></span>
+        <span class="hljs-tag">&#x3C;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"title title--small"</span> <span class="hljs-attr">data-clamp</span>=<span class="hljs-string">"2"</span>></span>{{ story.title }}<span class="hljs-tag">&#x3C;/<span class="hljs-name">span</span>></span>
+        <span class="hljs-tag">&#x3C;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"description"</span>></span>{{ story.by }}{% if story.score %} <span class="hljs-symbol">&#x26;nbsp;</span>·<span class="hljs-symbol">&#x26;nbsp;</span> {{ story.score }} pts{% endif %}{% if story.comments %} <span class="hljs-symbol">&#x26;nbsp;</span>·<span class="hljs-symbol">&#x26;nbsp;</span> {{ story.comments }} comments{% endif %}<span class="hljs-tag">&#x3C;/<span class="hljs-name">span</span>></span>
+      <span class="hljs-tag">&#x3C;/<span class="hljs-name">div</span>></span>
+    <span class="hljs-tag">&#x3C;/<span class="hljs-name">div</span>></span>
+  {% endfor %}
+<span class="hljs-tag">&#x3C;/<span class="hljs-name">div</span>></span>
+</code></pre>
+<p>We can access the fields of our JSON objects using <code>.field</code> notation. For control structures, see the Liquid reference at the bottom of the document.</p>
+<h2 id="uploading-your-plugin-to-your-device">Uploading your plugin to your device</h2>
+<p>Once you're done with your changes, run</p>
+<pre><code class="hljs language-sh">trmnlp push
+</code></pre>
+<p>which will upload the plugin to the server. Now, you should be able to see your plugin at <a href="https://trmnl.hpi.church" data-preview-key="https://trmnl.hpi.church">https://trmnl.hpi.church</a> (alternatively, open the URL <code>trmnlp push</code> printed):</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/plugins.png" alt="The plugin overview page"></span><figcaption>The plugin overview page</figcaption></figure>
+<p>Click the name of your plugin. This will open the following page:</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/plugin-detail.png" alt="Per plugin page"></span><figcaption>Per plugin page</figcaption></figure>
+<p>Here, you can view and edit the code of the plugin, but more importantly, you can add it to playlists. Click the large "add to playlist" button.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/playlist.png" alt="Add to playlist modal"></span><figcaption>Add to playlist modal</figcaption></figure>
+<p>Check the box with your device's name, and create a playlist if one doesn't exist already. Leave the scheduling options as-is and keep the layout as full. Give it any name, like Hackathon.</p>
+<p>Turn on your TRMNL and press the reset button. Now, the image on it should update to the plugin you created. The dashboard view will only update when polled from the device. For previewing a plugin, use <code>trmnlp</code> or the preview button on the plugin page.</p>
+<figure class="md-figure"><span class="md-img-frame"><img src="/test/b/images/TRMNL%20Hackathon/applied.png" alt="The dashboard view"></span><figcaption>The dashboard view</figcaption></figure>
+<h2 id="resources-and-references">Resources and references</h2>
+<p>There are existing catalogues of so-called "Recipes". These are published plugins you can download.
+Use these as inspiration, but keep in mind that if you clone an existing plugin (which is totally fine!) you will not be selected as a winner.</p>
+<div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Resource</th><th>URL</th><th></th></tr></thead><tbody><tr><td>Recipe catalogue</td><td><a href="https://trmnl.com/recipes" data-preview-key="https://trmnl.com/recipes">trmnl recipes</a></td><td>Official catalogue of community plugins</td></tr><tr><td>OSS catalogue</td><td><a href="https://bnussbau.github.io/trmnl-recipe-catalog/" data-preview-key="https://bnussbau.github.io/trmnl-recipe-catalog/">OSS recipes</a></td><td>Community catalogue of open-source plugins</td></tr><tr><td>TRMNL framework</td><td><a href="https://trmnl.com/framework" data-preview-key="https://trmnl.com/framework">framework</a></td><td>Complete documentation by TRMNL on how to design the dashboards + examples</td></tr><tr><td>trmnlp</td><td><a href="https://github.com/usetrmnl/trmnlp" data-preview-key="https://github.com/usetrmnl/trmnlp">trmnlp</a></td><td>Dev tool we installed earlier</td></tr><tr><td>trmnl-liquid</td><td><a href="https://github.com/usetrmnl/trmnl-liquid" data-preview-key="https://github.com/usetrmnl/trmnl-liquid">trmnl-liquid</a></td><td>TRMNL's custom Liquid filters and tags (date and currency formatting, and more).</td></tr><tr><td>Liquid docs</td><td><a href="https://shopify.github.io/liquid/" data-preview-key="https://shopify.github.io/liquid/">liquid-docs</a></td><td>The base templating language: Loops, conditionals, and filters.</td></tr><tr><td>Agent Skills</td><td><a href="https://github.com/usetrmnl/trmnl-agent-skills" data-preview-key="https://github.com/usetrmnl/trmnl-agent-skills">trmnl-agent-skills</a></td><td>TRMNL's official AI skill</td></tr></tbody></table></div>
+<h3 id="building-plugins-with-an-llm">Building plugins with an LLM</h3>
+<p>If you're using an AI assistant to write your plugin, you should use the agent skill above, otherwise the agent will probably invent utility classes or fall back to Tailwind.</p>
+<p>See the agents skill repo above for installation instructions. If your harness is unsupported, copy all files in <code>skills/trmnl/references</code> directly to your repository and instruct your agent to read it.</p>
+<p>If your agent asks about configuring an MCP server then refuse; the MCP server is part of trmnl.com and not available with BYOS deployments.</p>
+<h2 id="tips-and-tricks">Tips and tricks</h2>
+<ul>
+<li>TRMNL's utility classes might look like Tailwind, but they are not. Tailwind classes will be ignored.
+<ul>
+<li>Use the framework's grayscale classes (<code>bg--black</code>, <code>bg--gray-60</code>, <code>bg--gray-30</code>, <code>bg--white</code>) instead of hex colours. The panels here are 2-bit (4 shades of gray); the framework also handles 1-bit and 4-bit devices and falls back via dithering. See the <a href="https://help.trmnl.com/en/articles/12386214-grayscale-1-bit-2-bit-4-bit-in-framework" data-preview-key="https://help.trmnl.com/en/articles/12386214-grayscale-1-bit-2-bit-4-bit-in-framework">TRMNL help article about grayscale</a>.</li>
+</ul>
+</li>
+<li>The HTML output rendered by <code>trmnlp serve</code> is not entirely accurate, you can turn on a more accurate but slower PNG output in the top bar. This requires imagemagick to be installed globally.</li>
+<li>Use <a href="https://help.trmnl.com/en/articles/14130649-serverless" data-preview-key="https://help.trmnl.com/en/articles/14130649-serverless">serverless transforms</a> to modify incoming API data if needed. Please note that runtime is restricted to 30s per transform and that Ruby is unsupported. For JS, ensure to <code>export</code> the run function.
+<ul>
+<li>When testing with <code>trmnlp</code>, transforms require the appropriate interpreter to be installed.</li>
+</ul>
+</li>
+<li>For Home Assistant or other polled APIs, put the token in <code>polling_headers</code> as <code>Authorization: Bearer &#x3C;TOKEN></code>.</li>
+</ul>
+<h2 id="how-to-submit-your-plugin">How to submit your plugin</h2>
+<p>Once you are done developing, please submit your plugin! Only submitted plugins will be respected in the voting.</p>
+<p>Push all your changes to your fork of the <code>trmnl-plugins</code> repo and create a Pull Request from your fork, back to the main <code>trmnl-plugins</code> repo. If you do not know how, please ask.</p>
+<h2 id="glossary">Glossary</h2>
+<div class="table-wrap">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Acronym</th><th>Definition</th></tr></thead><tbody><tr><td>Dithering</td><td></td><td>Noise filter used to create an illusion of more colour depth</td></tr><tr><td>Build your own server</td><td>BYOS</td><td>Term used by TRMNL to describe self-hostable open-source servers compatible with their devices</td></tr><tr><td>Larapaper</td><td></td><td>BYOS server written in Laravel, which is what we're using for this hackathon</td></tr><tr><td>Liquid</td><td></td><td>Templating language used by plugins</td></tr><tr><td>Templating language</td><td></td><td>Markup language with control structures. Usually directly transpiles to another markup language, often HTML</td></tr><tr><td>Jason</td><td>JSON</td><td>Ex-Google engineer who invented a markup language for structured data, named after his online handle @json. Died of ligma in 2012.</td></tr></tbody></table></div>
+<h2 id="legal">Legal</h2>
+<p>Entrants retain ownership of all intellectual and industrial property rights (including moral rights) in and to submissions. However, you agree to license your contribution as free and open-source software under the terms of the <a href="https://eupl.eu" data-preview-key="https://eupl.eu">European Union Public License</a>, a GPL-compatible copyleft license. If you don't know what that means, then you probably don't have to worry about it. If you take issue with this, please talk to us.</p>  <h2 class="chapter-divider" id="project-ideas">Project ideas</h2> <ul>
+<li>Alarm which requires walking to another room (where the TRMNL is) and scanning the QR code on it to turn it off</li>
+<li>Public transit departures with walking time</li>
+<li>Tamagochi based on a soil moisture sensor inside Home Assistant to incentivize keeping your plants alive</li>
+<li>Countdown to next meeting, deadline or exam</li>
+<li>Hallway dashboard with chores shared between roommates and their assignees</li>
+<li>Mensa dashboard for either exclusively Griebnitzsee/Filmuni/Campus Kitchen or a comparison between all three</li>
+</ul>  <h2 class="chapter-divider" id="self-host-larapaper">Self host larapaper</h2> <h2 id="deploy-your-own-larapaper">Deploy your own Larapaper</h2>
+<p>To self-host larapaper with serverless transforms, you have to use <a href="https://github.com/spark-hpi/larapaper" data-preview-key="https://github.com/spark-hpi/larapaper">our fork</a> of <a href="https://github.com/usetrmnl/larapaper" data-preview-key="https://github.com/usetrmnl/larapaper">larapaper</a>. We will once again use <a href="../How%20to%20Home%20Server/03%20Installing%20Docker.md">docker compose</a> for this.</p>
+<p>We are currently working on merging our fork back into the main repo, but this might take a while. Check for updates on this topic.</p>
+<p>Begin by creating a <code>compose.yaml</code> with the following contents:</p>
+<pre><code class="hljs language-yml"><span class="hljs-attr">services:</span>
+  <span class="hljs-attr">larapaper:</span>
+    <span class="hljs-attr">container_name:</span> <span class="hljs-string">larapaper</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">ghcr.io/spark-hpi/larapaper:latest</span>
+    <span class="hljs-attr">ports:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"4567:8080"</span>
+    <span class="hljs-attr">environment:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">APP_KEY=base64:&#x3C;TODO></span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">PHP_OPCACHE_ENABLE=1</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">TRMNL_PROXY_REFRESH_MINUTES=15</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">DB_DATABASE=database/storage/database.sqlite</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">TRANSFORM_RUNNER_URL=transform-runner:3000</span>
+      <span class="hljs-comment"># - MULTI_USER_MODE=1 # if you are planning to use larapaper with multiple users</span>
+    <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">database:/var/www/html/database/storage</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">storage:/var/www/html/storage/app/public/images/generated</span>
+    <span class="hljs-attr">restart:</span> <span class="hljs-string">unless-stopped</span>
+
+  <span class="hljs-attr">transform-runner:</span>
+    <span class="hljs-attr">container_name:</span> <span class="hljs-string">transform-runner</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">ghcr.io/spark-hpi/larapaper-serverless-runner:latest</span>
+    <span class="hljs-attr">security_opt:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">seccomp=unconfined</span>
+      <span class="hljs-comment"># try adding the following flags if you get errors about permissions when executing transforms</span>
+      <span class="hljs-comment"># - no-new-privileges=false</span>
+      <span class="hljs-comment"># - apparmor=unconfined</span>
+    <span class="hljs-attr">environment:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">TRANSFORM_TIMEOUT=30</span> <span class="hljs-comment"># maximum time a transform may run</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">TRANSFORM_MEMORY_LIMIT=134217728</span> <span class="hljs-comment"># (128MB) the amount of memory a single transform may use, killed if the limit is exceeded</span>
+      <span class="hljs-comment"># - FORCE_HTTPS=1 # if running behind a reverse proxy</span>
+
+<span class="hljs-attr">volumes:</span>
+  <span class="hljs-attr">database:</span>
+  <span class="hljs-attr">storage:</span>
+</code></pre>
+<p>Replace <code>&#x3C;TODO></code> inside the <code>APP_KEY</code> with the output of the command <code>openssl rand -hex 16 | base64</code>.</p>
+<p>For more information, refer to Larapapers <a href="https://github.com/spark-hpi/larapaper/blob/main/README.md" data-preview-key="https://github.com/spark-hpi/larapaper/blob/main/README.md">README</a>, create an issue or ask us if you have questions. Pull requests with improvements are also always welcome!</p> </article> </div> </section> <script type="module">const p=Array.from(document.querySelectorAll(".prose h1[id], .prose h2[id], .prose h3[id]"));if(p.length>0){let d=function(t){if(!t)return;const e=t.closest(".toc");if(!e||e.scrollHeight<=e.clientHeight)return;const o=t.getBoundingClientRect(),i=e.getBoundingClientRect(),n=12;o.top<i.top+n?e.scrollTop+=o.top-i.top-n:o.bottom>i.bottom-n&&(e.scrollTop+=o.bottom-i.bottom+n)},g=function(t){if(!t)return;const e=t.closest(".toc");if(!e||e.scrollHeight<=e.clientHeight)return;const o=t.getBoundingClientRect().top-e.getBoundingClientRect().top+e.scrollTop;e.scrollTo({top:o,behavior:"smooth"})},r=function(t){return t?u.get(t)?.closest("li")??null:null},h=function(t){if(s===t)return;r(s)?.classList.remove("active"),s=t;const e=r(t);e?.classList.add("active");const o=t?f.get(t)??null:null;if(o!==c){r(c)?.classList.remove("in-chapter"),c=o;const n=r(c);n?.classList.add("in-chapter");const a=n?.querySelector("details");a&&!a.open&&(a.open=!0),g(n)}let i=e??null;for(;i;){const n=i.closest("details");if(!n)break;n.open||(n.open=!0),i=n.parentElement}d(e??r(c))};const u=new Map;document.querySelectorAll("[data-toc-link]").forEach(t=>u.set(t.dataset.tocLink,t));const f=new Map;let l=null;p.forEach(t=>{t.classList.contains("chapter-divider")&&(l=t.id),l&&f.set(t.id,l)});let s=null,c=null;const v=new IntersectionObserver(t=>{const e=t.filter(o=>o.isIntersecting).sort((o,i)=>o.boundingClientRect.top-i.boundingClientRect.top);e.length>0&&h(e[0].target.id)},{rootMargin:"0px 0px -75% 0px",threshold:0});p.forEach(t=>v.observe(t))}</script>  <script type="application/json" id="link-previews">{"/test/b/workshops/how-to-home-server#choosing-an-os":{"kind":"chapter","tag":"CHAPTER","title":"Choosing an OS","excerpt":"Do you have an old Laptop, mini PC or PC tower that is not used? Just use it as your new server!"},"/test/b/workshops/how-to-home-server#dedicated-hardware":{"kind":"chapter","tag":"CHAPTER","title":"Dedicated Hardware","excerpt":"Do you have an old Laptop, mini PC or PC tower that is not used? Just use it as your new server!"},"/test/b/workshops/how-to-home-server#only-a-laptop":{"kind":"chapter","tag":"CHAPTER","title":"Only a laptop","excerpt":"No dedicated hardware? No problem. Just use your laptop! Jump to installing Docker on your laptop: 03 Installing Docker"},"/test/b/workshops/how-to-home-server#connecting-via-ssh":{"kind":"chapter","tag":"CHAPTER","title":"Connecting via SSH","excerpt":"Then, create an SSH config file, a file named config (no extension) in the \u003cYOUR-USER-PATH\u003e/.ssh folder in your PC's home:"},"/test/b/workshops/how-to-home-server#creating-an-ssh-config":{"kind":"chapter","tag":"CHAPTER","title":"Creating an SSH config","excerpt":"Then, create an SSH config file, a file named config (no extension) in the \u003cYOUR-USER-PATH\u003e/.ssh folder in your PC's home:"},"/test/b/workshops/how-to-home-server#logging-in":{"kind":"chapter","tag":"CHAPTER","title":"Logging in","excerpt":"Now, try running"},"/test/b/workshops/how-to-home-server#securing-the-ssh-server":{"kind":"chapter","tag":"CHAPTER","title":"Securing the SSH server","excerpt":"Once your SSH key is on the server, we're going to disable password authentication for security reasons. Log into the server as root, then run"},"/test/b/workshops/how-to-home-server#installing-docker":{"kind":"chapter","tag":"CHAPTER","title":"Installing Docker","excerpt":""},"/test/b/workshops/how-to-home-server#linux-debian-proxmox-raspberry-pi-os":{"kind":"chapter","tag":"CHAPTER","title":"Linux (Debian / Proxmox / Raspberry Pi OS)","excerpt":"Unfortunately, Docker is not available on Debian out of the box. Install it by running (as root)"},"/test/b/workshops/how-to-home-server#linux-other":{"kind":"chapter","tag":"CHAPTER","title":"Linux (Other)","excerpt":"If you are using another distribution, ensure that curl is already installed. Then, run the same curl-bash-script as on Debian."},"/test/b/workshops/how-to-home-server#macos":{"kind":"chapter","tag":"CHAPTER","title":"macOS","excerpt":"Docker is available via Docker Desktop on macOS, but the performance is quite bad. Instead, you can use OrbStack, which uses a different engine, but is completely compatible…"},"/test/b/workshops/how-to-home-server#windows":{"kind":"chapter","tag":"CHAPTER","title":"Windows","excerpt":"Windows is a horrible choice to use as a server, this guide is only for testing! You should never run it as a home server unless you absolutely know what you're doing."},"/test/b/workshops/how-to-home-server#testing-the-installation":{"kind":"chapter","tag":"CHAPTER","title":"Testing the installation","excerpt":"Try running"},"/test/b/workshops/how-to-home-server#setting-up-your-workspace":{"kind":"chapter","tag":"CHAPTER","title":"Setting up your workspace","excerpt":"When using Compose, each service gets it's own folder containing a compose.yaml and optionally, the service data or configuration. We will put all of these folders in a folder we…"},"/test/b/workshops/how-to-home-server#first-service":{"kind":"chapter","tag":"CHAPTER","title":"First service","excerpt":"Now that we are all on the same page, we can install our first service: Home Assistant, an all-in-one local smart home solution like Google Home or Apple HomeKit. You can use it…"},"/test/b/workshops/how-to-home-server#installation":{"kind":"chapter","tag":"CHAPTER","title":"Installation","excerpt":"First, create a service directory in your workspace. Run"},"/test/b/workshops/how-to-home-server#what-does-it-do":{"kind":"chapter","tag":"CHAPTER","title":"What does it do?","excerpt":"Now you should be ready to setup HomeAssistant on port 8123 in your web browser. Sometimes it can take a up to 5 min until the web server is started. Especially if it is the first…"},"/test/b/workshops/how-to-home-server#accessing-the-server-remotely":{"kind":"chapter","tag":"CHAPTER","title":"Accessing the server remotely","excerpt":"Now, you have a service running. You can do all the Home Assistant things you want. But what happens if you are on the go and want to access Home Assistant? Or if you have set up…"},"/test/b/workshops/how-to-home-server#going-further":{"kind":"chapter","tag":"CHAPTER","title":"Going further","excerpt":"There are so many possibilities that you have with your server, we can't cover everything. However, we are always open for ideas, questions, recommendations and feedback. In the…"},"/test/b/workshops/how-to-home-server#congrats-you-now-have-home-server":{"kind":"chapter","tag":"CHAPTER","title":"Congrats, you now have home server","excerpt":"There are so many possibilities that you have with your server, we can't cover everything. However, we are always open for ideas, questions, recommendations and feedback. In the…"},"/test/b/workshops/how-to-home-server/debian":{"kind":"subpage","tag":"PAGE","title":"Debian","excerpt":"We have already prepared USB thumb drives with the installer, but if you want you can download balenaEtcher and a Debian install image (x86, ARM) to flash your own."},"/test/b/workshops/how-to-home-server/debian#using-the-installer-to-install-debian":{"kind":"chapter","tag":"CHAPTER","title":"Using the installer to install Debian","excerpt":"Follow the guide below to install Debian on your machine. Use the RETURN KEY (In German ENTER TASTE) to confirm a selection and the arrow keys to move up/down"},"/test/b/workshops/how-to-home-server/debian#get-your-ip":{"kind":"chapter","tag":"CHAPTER","title":"Get your IP","excerpt":"After a reboot you will see a terminal prompting you to enter a username and after that a password:"},"/test/b/workshops/how-to-home-server/debian#remote-connection":{"kind":"chapter","tag":"CHAPTER","title":"Remote Connection","excerpt":"In your terminal of your PC, enter"},"/test/b/workshops/how-to-home-server/debian#key-based-authentication":{"kind":"chapter","tag":"CHAPTER","title":"Key Based Authentication","excerpt":"This step requires you to be root"},"/test/b/workshops/how-to-home-server#glossary-and-notation":{"kind":"chapter","tag":"CHAPTER","title":"Glossary and Notation","excerpt":"We use a common notation for placeholders. \u003cNAME\u003e is the required variable NAME, which you have to replace with the name needed (context should usually tell you what name we are…"},"/test/b/workshops/how-to-home-server#glossary":{"kind":"chapter","tag":"CHAPTER","title":"Glossary","excerpt":""},"/test/b/workshops/how-to-home-server#variable-notation":{"kind":"chapter","tag":"CHAPTER","title":"Variable notation","excerpt":"We use a common notation for placeholders. \u003cNAME\u003e is the required variable NAME, which you have to replace with the name needed (context should usually tell you what name we are…"},"/test/b/workshops/how-to-home-server#file-content-notation":{"kind":"chapter","tag":"CHAPTER","title":"File content notation","excerpt":"For files you need to create, we usually put the file path into the first line. For example, if you need to create the files /etc/foo.txt, /etc/bar.txt and /etc/baz.txt, the…"},"/test/b/workshops/how-to-home-server":{"kind":"workshop","tag":"WORKSHOP","title":"How To Home Server","excerpt":"One might think that servers exist only in big racks inside data centres. That might be the case for complex deployments of critical systems, but is not feasible to deploy at…","image":"/test/b/images/How%20to%20Home%20Server/cover.png"},"/test/b/workshops/how-to-home-server#what-is-a-server":{"kind":"chapter","tag":"CHAPTER","title":"What is a server?","excerpt":"One might think that servers exist only in big racks inside data centres. That might be the case for complex deployments of critical systems, but is not feasible to deploy at…"},"/test/b/workshops/how-to-home-server#what-are-we-going-to-deploy":{"kind":"chapter","tag":"CHAPTER","title":"What are we going to deploy?","excerpt":"We're going to deploy Home Assistant for home automation. This will allow us to connect to Sensors and E-Ink displays in future Workshops. Of course, we can support you if you…"},"/test/b/workshops/how-to-home-server#so-lets-get-started":{"kind":"chapter","tag":"CHAPTER","title":"So, let's get started","excerpt":"First, we have to decide on an operating system based on available hardware. If you are ever confused about terminology or specific notation, jump to Glossary and Notation. It is…"},"/test/b/workshops/how-to-home-server#more-on-docker":{"kind":"chapter","tag":"CHAPTER","title":"More on Docker","excerpt":"All docker compose commands expect you to be in the same directory as the compose.yml file. For more info on compose.yml files you can read the official docs."},"/test/b/workshops/how-to-home-server#handy-docker-commands":{"kind":"chapter","tag":"CHAPTER","title":"Handy Docker Commands","excerpt":"All docker compose commands expect you to be in the same directory as the compose.yml file. For more info on compose.yml files you can read the official docs."},"/test/b/workshops/how-to-home-server#multiple-container-in-one-file":{"kind":"chapter","tag":"CHAPTER","title":"Multiple Container In One File","excerpt":"It is possible to have multiple containers in the same compose.yml file. You can start them all at once and they share an internal virtual network. This is quite handy because you…"},"/test/b/workshops/how-to-home-server#deleting-containers":{"kind":"chapter","tag":"CHAPTER","title":"Deleting containers","excerpt":"Docker container are designed to be deleted. User data is stored on disk or in volumes which are persistent. However, this means that you will have to ensure that all…"},"/test/b/workshops/how-to-home-server#updating-containers":{"kind":"chapter","tag":"CHAPTER","title":"Updating containers","excerpt":"This might be counter intuitive at first , but you do not update, you replace containers with its newer version. Using this approach you are guarantied to always have a working…"},"/test/b/workshops/how-to-home-server/proxmox":{"kind":"subpage","tag":"PAGE","title":"Proxmox","excerpt":"Proxmox is a Debian-based Linux distribution designed for running virtual machines. It is suited well for home labs because of it's friendly web interface and big community. We…"},"/test/b/workshops/how-to-home-server/proxmox#installing-proxmox":{"kind":"chapter","tag":"CHAPTER","title":"Installing Proxmox","excerpt":"Grab a USB stick labelled Proxmox or download an image and flash your own. Plug in the USB stick into your device and boot from it. If you don't know how to do this, search for…"},"/test/b/workshops/how-to-home-server/proxmox#setting-up-proxmox":{"kind":"chapter","tag":"CHAPTER","title":"Setting up Proxmox","excerpt":"Since we want to run Docker on our Proxmox machine, we recommend installing a Debian LXC on Proxmox and running Docker on that instance."},"/test/b/workshops/how-to-home-server/proxmox#post-installation-maintenance":{"kind":"chapter","tag":"CHAPTER","title":"Post-installation maintenance","excerpt":"Before we can continue, we are going to run a postinstall script for some sensible defaults. For that, click on your host in the left tree and on the top bar on the right, click…"},"/test/b/workshops/how-to-home-server/proxmox#getting-the-debian-template":{"kind":"chapter","tag":"CHAPTER","title":"Getting the Debian template","excerpt":""},"/test/b/workshops/how-to-home-server/proxmox#create-the-container":{"kind":"chapter","tag":"CHAPTER","title":"Create the container","excerpt":"From the Proxmox web GUI, click the blue Create CT button in the top-right corner. Tab by tab: Set the hostname to docker, ensure the CT ID is set to 100 and that \"Unprivileged…"},"/test/b/workshops/how-to-home-server/proxmox#unfuck-the-container":{"kind":"chapter","tag":"CHAPTER","title":"Unfuck the container","excerpt":"Now, since Docker is very peculiar with permissions, we need to edit the container privileges. For that, click on your host in the left tree and on the top bar on the right, click…"},"/test/b/workshops/how-to-home-server/proxmox#starting-it":{"kind":"chapter","tag":"CHAPTER","title":"Starting it","excerpt":"In the right tree, select the newly created LXC and click start."},"/test/b/workshops/how-to-home-server/proxmox#taking-it-home-do-this-at-the-end-of-the-workshop":{"kind":"chapter","tag":"CHAPTER","title":"Taking it home (do this at the end of the workshop)","excerpt":"Before you can take your device home, you should change the network configuration so you can just plug it in. In the Proxmox UI. Go to your node on the left, then click Network,…"},"/test/b/workshops/how-to-home-server/raspberry-pi-os":{"kind":"subpage","tag":"PAGE","title":"Raspberry Pi OS","excerpt":"Raspberry Pi uses its own optimised version of Debian and offers a separate installation tool."},"/test/b/workshops/how-to-home-server/raspberry-pi-os#raspberry-pi-imager":{"kind":"chapter","tag":"CHAPTER","title":"Raspberry Pi Imager","excerpt":"You can download the Raspberry Pi Imager. If you have problems with running the imager, you can download an older, more stable version. The older version might differ from this…"},"/test/b/workshops/how-to-home-server/raspberry-pi-os#starting-raspberry-pi-os":{"kind":"chapter","tag":"CHAPTER","title":"Starting Raspberry Pi OS","excerpt":"Ensure the Raspberry Pi is powered off. Now insert the SD Cart into the SD Card slot on the back of the Pi. Supply the Pi with power. It should start on its own and extract and…"},"/test/b/workshops/how-to-home-server/raspberry-pi-os#dedicated-hard-drive":{"kind":"chapter","tag":"CHAPTER","title":"Dedicated hard drive","excerpt":"If you have a dedicated hard drive available, we strongly recommend using for storing data. SD cards have bad write endurance and can break over time. Other drives are faster and…"},"/test/b/workshops/trmnl-hackathon#project-ideas":{"kind":"chapter","tag":"CHAPTER","title":"Project ideas","excerpt":""},"/test/b/workshops/trmnl-hackathon#self-host-larapaper":{"kind":"chapter","tag":"CHAPTER","title":"Self host larapaper","excerpt":"To self-host larapaper with serverless transforms, you have to use our fork of larapaper. We will once again use docker compose for this."},"/test/b/workshops/trmnl-hackathon#deploy-your-own-larapaper":{"kind":"chapter","tag":"CHAPTER","title":"Deploy your own Larapaper","excerpt":"To self-host larapaper with serverless transforms, you have to use our fork of larapaper. We will once again use docker compose for this."},"/test/b/workshops/trmnl-hackathon":{"kind":"workshop","tag":"WORKSHOP","title":"TRMNL Hackathon","excerpt":"We are hosting a hackathon together with TRMNL where we develop new open source plugins for the community. This document walks you through the setup.","image":"/test/b/images/TRMNL%20Hackathon/cover.png"},"/test/b/workshops/trmnl-hackathon#prerequisites":{"kind":"chapter","tag":"CHAPTER","title":"Prerequisites","excerpt":"We assume you know how to use a terminal (as in, the command line) and Git/GitHub. If you're on Windows, please use WSL if possible. If you have questions about anything, please…"},"/test/b/workshops/trmnl-hackathon#assembling-your-device":{"kind":"chapter","tag":"CHAPTER","title":"Assembling your device","excerpt":""},"/test/b/workshops/trmnl-hackathon#getting-started-with-the-software":{"kind":"chapter","tag":"CHAPTER","title":"Getting started with the software","excerpt":"First, go to https://trmnl.hpi.church in your browser and click \"Sign up\". Use any email (it doesn't have to exist) and a secure password."},"/test/b/workshops/trmnl-hackathon#setting-up-your-trmnl":{"kind":"chapter","tag":"CHAPTER","title":"Setting up your TRMNL","excerpt":"The device should display a \"Friendly ID\". Note it somewhere, you'll need it. Go into your wifi settings (easier on your phone) and look for the TRMNL-\u003cYOUR_FRIENDLY_ID\u003e wifi.…"},"/test/b/workshops/trmnl-hackathon#development-setup":{"kind":"chapter","tag":"CHAPTER","title":"Development setup","excerpt":"First fork the repo trmnl-plugins and clone the fork into a folder of your choice. It will be used to gather all submissions later."},"/test/b/workshops/trmnl-hackathon#scaffolding-your-first-plugin":{"kind":"chapter","tag":"CHAPTER","title":"Scaffolding your first plugin","excerpt":"To begin building your plugin, we will first initialize a project using trmnlp. Change into any directory, then run"},"/test/b/workshops/trmnl-hackathon#anatomy-of-a-plugin":{"kind":"chapter","tag":"CHAPTER","title":"Anatomy of a plugin","excerpt":"A plugin consists of up to 6-7 files: the settings.yml, a transform file if needed and five Liquid templates for the different splits and for shared code. It runs in one of three…"},"/test/b/workshops/trmnl-hackathon#building-your-plugin":{"kind":"chapter","tag":"CHAPTER","title":"Building your plugin","excerpt":"Now, we will walk through building an actual plugin which polls data from Hacker News, based on the trmnlp example plugin. On the top level, a TRMNL liquid template consists of…"},"/test/b/workshops/trmnl-hackathon#uploading-your-plugin-to-your-device":{"kind":"chapter","tag":"CHAPTER","title":"Uploading your plugin to your device","excerpt":"Once you're done with your changes, run"},"/test/b/workshops/trmnl-hackathon#resources-and-references":{"kind":"chapter","tag":"CHAPTER","title":"Resources and references","excerpt":"There are existing catalogues of so-called \"Recipes\". These are published plugins you can download. Use these as inspiration, but keep in mind that if you clone an existing plugin…"},"/test/b/workshops/trmnl-hackathon#building-plugins-with-an-llm":{"kind":"chapter","tag":"CHAPTER","title":"Building plugins with an LLM","excerpt":"If you're using an AI assistant to write your plugin, you should use the agent skill above, otherwise the agent will probably invent utility classes or fall back to Tailwind."},"/test/b/workshops/trmnl-hackathon#tips-and-tricks":{"kind":"chapter","tag":"CHAPTER","title":"Tips and tricks","excerpt":""},"/test/b/workshops/trmnl-hackathon#how-to-submit-your-plugin":{"kind":"chapter","tag":"CHAPTER","title":"How to submit your plugin","excerpt":"Once you are done developing, please submit your plugin! Only submitted plugins will be respected in the voting."},"/test/b/workshops/trmnl-hackathon#glossary":{"kind":"chapter","tag":"CHAPTER","title":"Glossary","excerpt":""},"/test/b/workshops/trmnl-hackathon#legal":{"kind":"chapter","tag":"CHAPTER","title":"Legal","excerpt":"Entrants retain ownership of all intellectual and industrial property rights (including moral rights) in and to submissions. However, you agree to license your contribution as…"},"/test/b/workshops/the-digital-maker-landscape":{"kind":"workshop","tag":"WORKSHOP","title":"The (digital) Maker Landscape","excerpt":"There is a forest of maker content, education etc out there. This is just a small, but expandable list of cool things some of us have seen on the internet.","image":"/test/b/images/The%20(Digital)%20Maker%20Map/cover.png"},"/test/b/workshops/the-digital-maker-landscape#youtube":{"kind":"chapter","tag":"CHAPTER","title":"YouTube","excerpt":"Let's start with the best and biggest: YouTube. You can practically find anything in here, so it is quite hard to filter it out. But we tried our best:"},"/test/b/workshops/the-digital-maker-landscape#hardware":{"kind":"chapter","tag":"CHAPTER","title":"Hardware","excerpt":"pierogi engineering - One of the best and funniest. No one loves gyroscopes more than him."},"/test/b/workshops/the-digital-maker-landscape#educational":{"kind":"chapter","tag":"CHAPTER","title":"Educational","excerpt":"KnowArt - Educative channel about many mechanical concepts and how things work in general. Gives off \"Sendung mit der Maus\" vibes :)."},"/test/b/workshops/the-digital-maker-landscape#electronics-computers":{"kind":"chapter","tag":"CHAPTER","title":"Electronics/Computers","excerpt":"Jeff Geerling - Mostly talking about Hardware and networking."},"/test/b/workshops/the-digital-maker-landscape#hacking":{"kind":"chapter","tag":"CHAPTER","title":"Hacking","excerpt":"f4mi - Less hardware, more hacky."},"/test/b/workshops/the-digital-maker-landscape#keyboards":{"kind":"chapter","tag":"CHAPTER","title":"Keyboards","excerpt":"Cheese Turbulence - He is building Keyboards, mostly."},"/test/b/workshops/the-digital-maker-landscape#3d-modelling":{"kind":"chapter","tag":"CHAPTER","title":"3D Modelling","excerpt":"Deltahedra3D - CAD using FreeCAD. Good for beginners."},"/test/b/workshops/the-digital-maker-landscape#websites":{"kind":"chapter","tag":"CHAPTER","title":"Websites","excerpt":""},"/test/b/workshops/the-digital-maker-landscape#3d-printing":{"kind":"chapter","tag":"CHAPTER","title":"3D Printing","excerpt":"Yeggi - A 3D model aggregator for community 3D Models. No need to go to every website below (even though website specific searches work better sometimes)"},"/test/b/workshops/the-digital-maker-landscape#manufacturing":{"kind":"chapter","tag":"CHAPTER","title":"Manufacturing","excerpt":"JLCPCB - Here you can order PCBs, 3D Prints, CNC parts, metal sheet parts etc. (PCBWay)"},"https://orbstack.dev/":{"kind":"external-fallback","tag":"EXTERNAL","title":"orbstack.dev","href":"https://orbstack.dev/"},"https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe?utm_source=docker\u0026utm_medium=webreferral\u0026utm_campaign=docs-driven-download-win-amd64":{"kind":"external-fallback","tag":"EXTERNAL","title":"desktop.docker.com","href":"https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe?utm_source=docker\u0026utm_medium=webreferral\u0026utm_campaign=docs-driven-download-win-amd64"},"https://docs.docker.com/desktop/setup/install/windows-install/":{"kind":"external-fallback","tag":"EXTERNAL","title":"docs.docker.com","href":"https://docs.docker.com/desktop/setup/install/windows-install/"},"http://IP:8123":{"kind":"external-fallback","tag":"EXTERNAL","title":"ip","href":"http://IP:8123"},"http://localhost:8123":{"kind":"external-fallback","tag":"EXTERNAL","title":"localhost","href":"http://localhost:8123"},"https://en.wikipedia.org/wiki/Man-in-the-middle_attack":{"kind":"external-fallback","tag":"EXTERNAL","title":"en.wikipedia.org","href":"https://en.wikipedia.org/wiki/Man-in-the-middle_attack"},"https://netbird.io":{"kind":"external-fallback","tag":"EXTERNAL","title":"netbird.io","href":"https://netbird.io"},"https://app.netbird.io":{"kind":"external-fallback","tag":"EXTERNAL","title":"app.netbird.io","href":"https://app.netbird.io"},"https://hub.docker.com/":{"kind":"external-fallback","tag":"EXTERNAL","title":"hub.docker.com","href":"https://hub.docker.com/"},"https://etcher.balena.io/":{"kind":"external-fallback","tag":"EXTERNAL","title":"etcher.balena.io","href":"https://etcher.balena.io/"},"https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.4.0-amd64-netinst.iso":{"kind":"external-fallback","tag":"EXTERNAL","title":"cdimage.debian.org","href":"https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.4.0-amd64-netinst.iso"},"https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/debian-13.4.0-arm64-netinst.iso":{"kind":"external-fallback","tag":"EXTERNAL","title":"cdimage.debian.org","href":"https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/debian-13.4.0-arm64-netinst.iso"},"https://www.home-assistant.io/":{"kind":"external-fallback","tag":"EXTERNAL","title":"home-assistant.io","href":"https://www.home-assistant.io/"},"https://docs.docker.com/reference/compose-file/":{"kind":"external-fallback","tag":"EXTERNAL","title":"docs.docker.com","href":"https://docs.docker.com/reference/compose-file/"},"https://proxmox.com/en/downloads/proxmox-virtual-environment":{"kind":"external-fallback","tag":"EXTERNAL","title":"proxmox.com","href":"https://proxmox.com/en/downloads/proxmox-virtual-environment"},"https://community-scripts.org/":{"kind":"external-fallback","tag":"EXTERNAL","title":"community-scripts.org","href":"https://community-scripts.org/"},"https://community-scripts.org/scripts/post-pve-install":{"kind":"external-fallback","tag":"EXTERNAL","title":"community-scripts.org","href":"https://community-scripts.org/scripts/post-pve-install"},"https://www.raspberrypi.com/software/":{"kind":"external-fallback","tag":"EXTERNAL","title":"raspberrypi.com","href":"https://www.raspberrypi.com/software/"},"https://github.com/raspberrypi/rpi-imager/releases/tag/v1.9.6":{"kind":"external-fallback","tag":"EXTERNAL","title":"github.com","href":"https://github.com/raspberrypi/rpi-imager/releases/tag/v1.9.6"},"https://github.com/spark-hpi/larapaper":{"kind":"external-fallback","tag":"EXTERNAL","title":"github.com","href":"https://github.com/spark-hpi/larapaper"},"https://github.com/usetrmnl/larapaper":{"kind":"external-fallback","tag":"EXTERNAL","title":"github.com","href":"https://github.com/usetrmnl/larapaper"},"https://github.com/spark-hpi/larapaper/blob/main/README.md":{"kind":"external-fallback","tag":"EXTERNAL","title":"github.com","href":"https://github.com/spark-hpi/larapaper/blob/main/README.md"},"https://www.youtube.com/watch?v=dQw4w9WgXcQ":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/watch?v=dQw4w9WgXcQ"},"https://trmnl.hpi.church":{"kind":"external-fallback","tag":"EXTERNAL","title":"trmnl.hpi.church","href":"https://trmnl.hpi.church"},"http://localhost:4567":{"kind":"external-fallback","tag":"EXTERNAL","title":"localhost","href":"http://localhost:4567"},"https://www.youtube.com/@pierogiengineering":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@pierogiengineering"},"https://www.youtube.com/@worksbydesign":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@worksbydesign"},"https://www.youtube.com/@henryseg":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@henryseg"},"https://www.youtube.com/@matthewlim88":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@matthewlim88"},"https://www.youtube.com/@henry_kidman":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@henry_kidman"},"https://www.youtube.com/@DIYPerks":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@DIYPerks"},"https://www.youtube.com/@ExcessiveOverkill":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@ExcessiveOverkill"},"https://www.youtube.com/@HTXStudio":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@HTXStudio"},"https://www.youtube.com/@Engineezy":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@Engineezy"},"https://www.youtube.com/@MadeByDennis":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@MadeByDennis"},"https://www.youtube.com/@soiboisoft":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@soiboisoft"},"https://www.youtube.com/@salimbenbouz":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@salimbenbouz"},"https://www.youtube.com/@KnowArt":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@KnowArt"},"https://www.youtube.com/@INSIDEVERYTHING1":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@INSIDEVERYTHING1"},"https://www.youtube.com/@TechnologyConnections":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@TechnologyConnections"},"https://www.youtube.com/@PosyMusic":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@PosyMusic"},"https://www.youtube.com/@styropyro":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@styropyro"},"https://www.youtube.com/@MadeWithLayers":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@MadeWithLayers"},"https://www.youtube.com/@TheStockPot-AU/videos":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@TheStockPot-AU/videos"},"https://www.youtube.com/@mediacccde":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@mediacccde"},"https://www.youtube.com/@StuffMadeHere":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@StuffMadeHere"},"https://www.youtube.com/@JeffGeerling":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@JeffGeerling"},"https://www.youtube.com/@christianlempa":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@christianlempa"},"https://www.youtube.com/@axiometa":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@axiometa"},"https://www.youtube.com/@bitluni":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@bitluni"},"https://www.youtube.com/@greatscottlab":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@greatscottlab"},"https://www.youtube.com/@ThisDoesNotCompute":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@ThisDoesNotCompute"},"https://www.youtube.com/@dellpartspeople":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@dellpartspeople"},"https://www.youtube.com/@f4micom/videos":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@f4micom/videos"},"https://www.youtube.com/@BennJordan":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@BennJordan"},"https://www.youtube.com/@CheeseTurbulence":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@CheeseTurbulence"},"https://www.youtube.com/@flurples":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@flurples"},"https://www.youtube.com/@BenVallack":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@BenVallack"},"https://www.youtube.com/@deltahedra3D":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@deltahedra3D"},"https://www.youtube.com/@TheDucky3D":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@TheDucky3D"},"https://www.youtube.com/@Polyfjord":{"kind":"external-fallback","tag":"EXTERNAL","title":"youtube.com","href":"https://www.youtube.com/@Polyfjord"},"https://www.yeggi.com":{"kind":"external-fallback","tag":"EXTERNAL","title":"yeggi.com","href":"https://www.yeggi.com"},"https://makerworld.com/en":{"kind":"external-fallback","tag":"EXTERNAL","title":"makerworld.com","href":"https://makerworld.com/en"},"https://www.printables.com":{"kind":"external-fallback","tag":"EXTERNAL","title":"printables.com","href":"https://www.printables.com"},"https://www.thingiverse.com":{"kind":"external-fallback","tag":"EXTERNAL","title":"thingiverse.com","href":"https://www.thingiverse.com"},"https://jlcpcb.com":{"kind":"external-fallback","tag":"EXTERNAL","title":"jlcpcb.com","href":"https://jlcpcb.com"},"https://www.pcbway.com/":{"kind":"external-fallback","tag":"EXTERNAL","title":"pcbway.com","href":"https://www.pcbway.com/"},"https://www.reichelt.de":{"kind":"external-fallback","tag":"EXTERNAL","title":"reichelt.de","href":"https://www.reichelt.de"},"https://www.mouser.de/":{"kind":"external-fallback","tag":"EXTERNAL","title":"mouser.de","href":"https://www.mouser.de/"},"https://pinouts.org/":{"kind":"external-fallback","tag":"EXTERNAL","title":"pinouts.org","href":"https://pinouts.org/"}}</script> <script>
+  (() => {
+    const dataEl = document.getElementById("link-previews");
+    if (!dataEl) return;
+    let previews = null;
+    try {
+      previews = JSON.parse(dataEl.textContent || "{}");
+    } catch (_) {
+      return;
+    }
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    let pop = null;
+    let currentAnchor = null;
+    let showTimer = null;
+    let hideTimer = null;
+    let hoveringPop = false;
+
+    function ensurePop() {
+      if (pop) return pop;
+      pop = document.createElement("div");
+      pop.id = "link-preview-popover";
+      pop.setAttribute("role", "tooltip");
+      pop.hidden = true;
+      pop.innerHTML =
+        '<div class="lp-head"><span class="lp-tag"></span></div>' +
+        '<a class="lp-title" href="#"></a>' +
+        '<div class="lp-body">' +
+        '<div class="lp-excerpt"></div>' +
+        '<img class="lp-img" alt="" />' +
+        "</div>";
+      document.body.appendChild(pop);
+      pop.addEventListener("mouseenter", () => {
+        hoveringPop = true;
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+      });
+      pop.addEventListener("mouseleave", () => {
+        hoveringPop = false;
+        scheduleHide();
+      });
+      return pop;
+    }
+
+    function keyFor(a) {
+      const k = a.getAttribute("data-preview-key");
+      if (k) return k;
+      const href = a.getAttribute("href");
+      if (href && href.startsWith("#")) {
+        return location.pathname.replace(/\/$/, "") + href;
+      }
+      return null;
+    }
+
+    function scheduleShow(a) {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      if (currentAnchor === a && pop && !pop.hidden) return;
+      if (showTimer) clearTimeout(showTimer);
+      showTimer = setTimeout(() => show(a), 220);
+    }
+
+    function scheduleHide() {
+      if (showTimer) {
+        clearTimeout(showTimer);
+        showTimer = null;
+      }
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (!hoveringPop) hide();
+      }, 140);
+    }
+
+    function show(a) {
+      const key = keyFor(a);
+      if (!key) return;
+      const p = previews[key];
+      if (!p) return;
+      const el = ensurePop();
+      el.querySelector(".lp-tag").textContent = p.tag || "";
+      const titleEl = el.querySelector(".lp-title");
+      const dest = p.href || a.getAttribute("href") || "#";
+      // Always give the anchor an accessible name (a11y: empty <a> has none).
+      titleEl.textContent = p.title || dest;
+      titleEl.setAttribute("href", dest);
+      if (/^https?:\/\//i.test(dest)) {
+        titleEl.setAttribute("target", "_blank");
+        titleEl.setAttribute("rel", "noopener");
+      } else {
+        titleEl.removeAttribute("target");
+        titleEl.removeAttribute("rel");
+      }
+      const ex = el.querySelector(".lp-excerpt");
+      ex.textContent = p.excerpt || "";
+      ex.hidden = !p.excerpt;
+      const img = el.querySelector(".lp-img");
+      if (p.image) {
+        img.onerror = () => {
+          img.hidden = true;
+        };
+        img.onload = () => {
+          img.hidden = false;
+        };
+        img.hidden = true;
+        img.src = p.image;
+      } else {
+        img.hidden = true;
+        img.removeAttribute("src");
+      }
+      el.dataset.kind = p.kind || "";
+      el.hidden = false;
+      el.style.visibility = "hidden";
+      currentAnchor = a;
+      position(el, a);
+      el.style.visibility = "";
+    }
+
+    function hide() {
+      if (pop) pop.hidden = true;
+      currentAnchor = null;
+    }
+
+    function position(el, a) {
+      const rect = a.getBoundingClientRect();
+      const vw = innerWidth;
+      const vh = innerHeight;
+      const maxW = Math.min(340, vw - 16);
+      el.style.width = maxW + "px";
+      const ph = el.offsetHeight;
+      const pw = el.offsetWidth;
+      const gap = 8;
+      let top = rect.bottom + gap;
+      if (top + ph > vh - 8) {
+        const above = rect.top - gap - ph;
+        if (above >= 8) top = above;
+      }
+      let left = rect.left;
+      if (left + pw > vw - 8) left = vw - 8 - pw;
+      if (left < 8) left = 8;
+      el.style.top = top + scrollY + "px";
+      el.style.left = left + scrollX + "px";
+    }
+
+    document.addEventListener("mouseover", (e) => {
+      const a = e.target.closest
+        ? e.target.closest("a[data-preview-key]")
+        : null;
+      if (!a) return;
+      scheduleShow(a);
+    });
+    document.addEventListener("mouseout", (e) => {
+      const a = e.target.closest
+        ? e.target.closest("a[data-preview-key]")
+        : null;
+      if (!a) return;
+      const to = e.relatedTarget;
+      if (!to || !a.contains(to)) scheduleHide();
+    });
+    window.addEventListener("scroll", hide, { passive: true });
+    window.addEventListener("resize", hide, { passive: true });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hide();
+    });
+  })();
+</script> <script>
+  (() => {
+    const attach = () => {
+      const blocks = document.querySelectorAll("pre > code.hljs");
+      for (const code of blocks) {
+        const pre = code.parentElement;
+        if (!pre || pre.parentElement?.classList.contains("code-block"))
+          continue;
+        const wrap = document.createElement("div");
+        wrap.className = "code-block";
+        pre.replaceWith(wrap);
+        wrap.appendChild(pre);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.setAttribute("aria-label", "Copy code");
+        btn.innerHTML =
+          '<span class="copy-icon" aria-hidden="true"></span><span class="copy-done" aria-hidden="true">✓</span>';
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent ?? "");
+            btn.dataset.copied = "true";
+            setTimeout(() => {
+              delete btn.dataset.copied;
+            }, 1500);
+          } catch (_) {}
+        });
+        wrap.appendChild(btn);
+      }
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", attach);
+    } else {
+      attach();
+    }
+  })();
+</script>  <footer data-astro-cid-gcn2mc3v> <span class="brand" data-astro-cid-gcn2mc3v> <button id="theme-toggle" class="edit" type="button" aria-label="Toggle color theme" data-astro-cid-gcn2mc3v>Theme: dark</button> <button id="theme-edit-btn" class="edit" type="button" aria-controls="theme-edit-panel" aria-label="Edit colors" data-astro-cid-gcn2mc3v>Edit colors</button> </span> <div class="center" data-astro-cid-gcn2mc3v></div> <span class="links" data-astro-cid-gcn2mc3v> <a class="info-link" href="/test/b/#write" data-astro-cid-gcn2mc3v>Write to us</a> <a class="info-link" href="https://github.com/spark-hpi" rel="noopener" data-astro-cid-gcn2mc3v>GitHub ↗</a> <a class="info-link" href="/test/b/info" data-astro-cid-gcn2mc3v>Info</a> <a class="info-link" href="/test/b/impressum" data-astro-cid-gcn2mc3v>Impressum</a> </span> </footer> <div id="theme-edit-panel" role="dialog" aria-label="Color editor" hidden> <div class="head"> <span class="title">Colors · <span id="clr-theme-label">light</span></span> <button id="clr-close" type="button" aria-label="Close">×</button> </div> <div class="row"> <label for="clr-bg-text">Background</label> <input id="clr-bg-swatch" data-var="bg" type="color"> <input id="clr-bg-text" data-var="bg" type="text" spellcheck="false" maxlength="7" placeholder="#9EC8FF"> </div> <div class="row"> <label for="clr-fg-text">Foreground</label> <input id="clr-fg-swatch" data-var="fg" type="color"> <input id="clr-fg-text" data-var="fg" type="text" spellcheck="false" maxlength="7" placeholder="#0E003B"> </div> <div class="row"> <label for="clr-link-text">Link</label> <input id="clr-link-swatch" data-var="link" type="color"> <input id="clr-link-text" data-var="link" type="text" spellcheck="false" maxlength="7" placeholder="#240195"> </div> <div class="actions"> <button id="clr-reset" type="button">Reset this theme</button> <span class="hint">Saved to this browser</span> </div> <script type="module">const u=["bg","fg","link"],a=document.documentElement,v=document.getElementById("theme-edit-panel"),E=document.getElementById("clr-reset"),k=document.getElementById("clr-theme-label"),h=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i;function c(){const e=a.dataset.theme;return e==="light"||e==="dark"?e:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}function m(e){return`spark-colors-${e}`}function i(e){try{const t=localStorage.getItem(m(e));return t?JSON.parse(t):{}}catch{return{}}}function g(e,t){try{Object.keys(t).length===0?localStorage.removeItem(m(e)):localStorage.setItem(m(e),JSON.stringify(t))}catch{}}function l(e){for(const t of u){const n=e[t];n?a.style.setProperty(`--${t}`,n):a.style.removeProperty(`--${t}`)}}function L(e){const t=getComputedStyle(a).getPropertyValue(`--${e}`).trim();return p(t)}function p(e){if(!e)return"#000000";if(h.test(e))return e.length===4?("#"+e.slice(1).split("").map(n=>n+n).join("")).toLowerCase():e.toLowerCase();const t=e.match(/rgba?\(([^)]+)\)/i);if(t){const[n,r,o]=t[1].split(/[,\s/]+/).map(Number),s=y=>Math.max(0,Math.min(255,Math.round(y))).toString(16).padStart(2,"0");return`#${s(n)}${s(r)}${s(o)}`}return"#000000"}function d(){const e=c();k.textContent=e;const t=i(e);for(const n of u){const r=document.getElementById(`clr-${n}-swatch`),o=document.getElementById(`clr-${n}-text`),s=t[n]??L(n);r.value=s,o.value=s,o.classList.remove("invalid")}}function f(e,t){const n=c(),r=i(n);r[e]=t,g(n,r),l(r)}for(const e of u){const t=document.getElementById(`clr-${e}-swatch`),n=document.getElementById(`clr-${e}-text`);t.addEventListener("input",()=>{n.value=t.value,n.classList.remove("invalid"),f(e,t.value)}),n.addEventListener("input",()=>{const r=n.value.trim();if(h.test(r)){n.classList.remove("invalid");const o=p(r);t.value=o,f(e,o)}else n.classList.add("invalid")})}document.addEventListener("spark:settings-open",d);E.addEventListener("click",()=>{const e=c();g(e,{}),l({}),d()});new MutationObserver(()=>{l(i(c())),v.hidden||d()}).observe(a,{attributes:!0,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{a.dataset.theme||(l(i(c())),v.hidden||d())});</script> <div class="section-divider" aria-hidden="true"></div> <div class="head"> <span class="title">Voxel star</span> <button id="vox-reset" type="button" aria-label="Reset voxel settings">↰</button> </div> <div class="row"> <label>Effects</label> <div class="segmented" role="group" aria-label="Voxel effects toggle"> <button type="button" data-voxel-enable="on" class="seg">on</button> <button type="button" data-voxel-enable="off" class="seg">off</button> </div> </div> <div class="row"> <label for="vox-mode">Mode</label> <select id="vox-mode" data-voxel="mode"> <option value="explode">Explode</option> <option value="repel">Repel</option> <option value="magnet">Magnet</option> <option value="tilt">Tilt</option> <option value="gravity">Gravity</option> </select> </div> <div class="row"> <label for="vox-idle">Idle</label> <select id="vox-idle" data-voxel="idle"> <option value="still">Still</option> <option value="breathe">Breathe</option> </select> </div> <div class="row"> <label for="vox-edge">Edge</label> <select id="vox-edge" data-voxel="edge"> <option value="blocky">Blocky</option> <option value="carved">Carved</option> </select> </div> <div class="row range"> <label for="vox-resolution">Voxels</label> <input id="vox-resolution" data-voxel-num="resolution" type="range"> <output id="vox-resolution-out"></output> </div> <div class="row range"> <label for="vox-stiffness">Stiffness</label> <input id="vox-stiffness" data-voxel-num="stiffness" type="range"> <output id="vox-stiffness-out"></output> </div> <div class="row range"> <label for="vox-damping">Damping</label> <input id="vox-damping" data-voxel-num="damping" type="range"> <output id="vox-damping-out"></output> </div> <div class="row range"> <label for="vox-mass">Mass</label> <input id="vox-mass" data-voxel-num="mass" type="range"> <output id="vox-mass-out"></output> </div> <div class="row range"> <label for="vox-strength">Strength</label> <input id="vox-strength" data-voxel-num="strength" type="range"> <output id="vox-strength-out"></output> </div> <div class="row range"> <label for="vox-gravity">Gravity</label> <input id="vox-gravity" data-voxel-num="gravity" type="range"> <output id="vox-gravity-out"></output> </div> <script type="module">const o={resolution:{min:16,max:240,step:2,default:120},stiffness:{min:5,max:160,step:1,default:55},damping:{min:0,max:20,step:.2,default:6},mass:{min:.2,max:5,step:.1,default:1},strength:{min:0,max:3,step:.05,default:.15},gravity:{min:0,max:10,step:.1,default:1.5}},I=["explode","repel","magnet","tilt","gravity"],M=["solid"],k=["still","breathe"],L=["blocky","carved"],r={enabled:!0,mode:"repel",variant:"solid",idle:"still",edge:"carved",resolution:o.resolution.default,stiffness:o.stiffness.default,damping:o.damping.default,mass:o.mass.default,strength:o.strength.default,gravity:o.gravity.default},g="spark-voxel-settings";function B(e){return typeof e=="string"&&I.includes(e)}function N(e){return typeof e=="string"&&M.includes(e)}function A(e){return typeof e=="string"&&k.includes(e)}function O(e){return typeof e=="string"&&L.includes(e)}function l(e,a){return typeof e!="number"||!isFinite(e)?a.default:Math.max(a.min,Math.min(a.max,e))}function D(e){const a=typeof e.enabled=="boolean"?e.enabled:r.enabled,i=B(e.mode)?e.mode:r.mode,n=N(e.variant)?e.variant:r.variant,v=A(e.idle)?e.idle:r.idle,x=O(e.edge)?e.edge:r.edge,t=Math.round(l(e.resolution,o.resolution)),s=l(e.stiffness,o.stiffness),c=l(e.damping,o.damping),d=l(e.mass,o.mass),b=l(e.strength,o.strength),S=l(e.gravity,o.gravity);return{enabled:a,mode:i,variant:n,idle:v,edge:x,resolution:t,stiffness:s,damping:c,mass:d,strength:b,gravity:S}}function T(){try{const e=localStorage.getItem(g);if(!e)return{...r};const a=JSON.parse(e);return D(a)}catch{return{...r}}}function y(e){try{localStorage.setItem(g,JSON.stringify(e))}catch{}}function F(){try{localStorage.removeItem(g)}catch{}}const E="spark:voxel-settings",u=document.getElementById("vox-mode"),m=document.getElementById("vox-idle"),f=document.getElementById("vox-edge"),h=document.getElementById("vox-reset"),p=document.querySelectorAll("[data-voxel-enable]");if(u&&m&&f){let e=function(){u.value=n.mode,m.value=n.idle,f.value=n.edge;for(const t of p)t.setAttribute("aria-pressed",(t.dataset.voxelEnable===(n.enabled?"on":"off")).toString());for(const t of Object.keys(o)){const s=document.getElementById(`vox-${t}`),c=document.getElementById(`vox-${t}-out`);if(!s||!c)continue;const d=o[t];s.min=String(d.min),s.max=String(d.max),s.step=String(d.step),s.value=String(n[t]),c.value=a(n[t],d.step)}},a=function(t,s){return s>=1?String(Math.round(t)):t.toFixed(s>=.1?1:2)},i=function(t){n={...n,...t},y(n),e(),document.dispatchEvent(new CustomEvent(E,{detail:n}))},n=T();u.addEventListener("change",()=>i({mode:u.value})),m.addEventListener("change",()=>i({idle:m.value})),f.addEventListener("change",()=>i({edge:f.value}));for(const t of p)t.addEventListener("click",()=>i({enabled:t.dataset.voxelEnable==="on"}));h&&h.addEventListener("click",()=>{F(),n={...r},matchMedia("(hover: none) and (pointer: coarse)").matches&&(n.mode="explode"),matchMedia("(prefers-reduced-motion: reduce)").matches&&(n.idle="still"),y(n),e(),document.dispatchEvent(new CustomEvent(E,{detail:n}))});for(const t of Object.keys(o)){const s=document.getElementById(`vox-${t}`);if(!s)continue;s.addEventListener("input",()=>{const d=Number(s.value);isFinite(d)&&i({[t]:d})});const c=document.querySelector(`label[for="vox-${t}"]`);c&&(c.classList.add("resettable"),c.title="Click to reset",c.addEventListener("click",d=>{d.preventDefault(),i({[t]:o[t].default})}))}matchMedia("(hover: none) and (pointer: coarse)").matches&&(u.querySelectorAll("option").forEach(t=>{t.value!=="explode"&&t.remove()}),n.mode!=="explode"&&i({mode:"explode"})),matchMedia("(prefers-reduced-motion: reduce)").matches&&!localStorage.getItem("spark-voxel-settings")&&i({idle:"still"}),e()}</script> </div>  <script type="module">const n=document.getElementById("theme-edit-btn"),t=document.getElementById("theme-edit-panel"),o=document.getElementById("clr-close");function r(){document.dispatchEvent(new CustomEvent("spark:settings-open")),t.hidden=!1,n.setAttribute("aria-expanded","true")}function d(){t.hidden=!0,n.setAttribute("aria-expanded","false")}n.addEventListener("click",()=>t.hidden?r():d());o.addEventListener("click",d);document.addEventListener("keydown",e=>{e.key==="Escape"&&!t.hidden&&d()});function i(e){return!e||!(e instanceof Node)?!1:!t.contains(e)&&!n.contains(e)}document.addEventListener("pointerdown",e=>{t.hidden||i(e.target)&&(e.preventDefault(),e.stopPropagation(),d())},!0);document.addEventListener("click",e=>{t.hidden||i(e.target)&&(e.preventDefault(),e.stopPropagation())},!0);</script>  <script type="module">const r=document.documentElement,t=["dark","light"],o=document.getElementById("theme-toggle");function d(){const e=localStorage.getItem("spark-theme");return t.includes(e??"")?e:"dark"}function c(e){r.setAttribute("data-theme",e),o.textContent=`Theme: ${e}`;try{localStorage.setItem("spark-theme",e)}catch{}}let n=d();c(n);o.addEventListener("click",()=>{n=t[(t.indexOf(n)+1)%t.length],c(n)});</script> </body></html>

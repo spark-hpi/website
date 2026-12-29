@@ -18,9 +18,9 @@
  const oct = (x, y) => { x = Math.abs(x); y = Math.abs(y); return Math.max(x, y, (x + y) * .7071); };
  // notches in the edge: every patch of cells has its own depth, the patches are cut straight and at 45 degrees
  const notch = (x, y) => (rnd(Math.floor(x / 9), Math.floor(y / 9)) + rnd(Math.floor((x + y) / 13) + 50, Math.floor((x - y) / 13))) / 2;
- let R = 1, P = 6, n = 0, m = 0, edge, id, lit, by, objs = [], star, notStar, key = '', old = null; const buf = mk(), ill = new Map();          // ill: object -> {x, y, s 0..1}
+ let R = 1, P = 6, n = 0, m = 0, edge, id, lit, side, by, plain = null, objs = [], star, notStar, key = '', old = null; const buf = mk(), ill = new Map();          // ill: object -> {x, y, s 0..1}
  function size() {
-  const h = hero.getBoundingClientRect(); R = Math.min(3, devicePixelRatio || 1); P = Math.max(1, Math.round(groundCell() * R)); const w = Math.round(h.width * R), t = Math.ceil(h.height * R), k = [w, t, P, V.size, V.x, V.y].join(); if (k === key) return; const first = !key; key = k;
+  const h = hero.getBoundingClientRect(); R = Math.min(3, devicePixelRatio || 1); P = Math.max(1, Math.round(groundCell() * R)); const w = Math.round(h.width * R), t = Math.ceil(h.height * R), k = [w, t, P, V.size, V.x, V.y].join(); skin.hidden = !film.done(); cv.hidden = false; if (k === key) return; const first = !key; key = k;
   for (const e of [skin, cv]) { e.width = w; e.height = t; e.style.width = w / R + 'px'; e.style.height = t / R + 'px'; } old = have = null; n = Math.ceil(w / P); m = Math.ceil(t / P); edge = new Float32Array(n * m); id = new Int8Array(n * m).fill(-1); lit = new Uint8Array(n * m);
   for (let y = 0, i = 0; y < m; y++) for (let x = 0; x < n; x++, i++) edge[i] = notch(x, y) - .5;
   // every letter in screen pixels and which cell belongs to it; lit: cells inside the big Spark
@@ -28,7 +28,9 @@
   [...objs, {path: star}].forEach((o, k) => { const at = o.at && [Math.floor(o.at[0] / P) - 1, Math.floor(o.at[1] / P) - 1, Math.ceil(o.at[2] / P) + 3, Math.ceil(o.at[3] / P) + 3], d = DITHER.covers(n, m, [1 / P, 0, 0, 1 / P, 0, 0], o.path, 0, at || undefined); let x0 = n, y0 = m, x1 = 0, y1 = 0;
    for (let y = 0, i = 0; y < m; y++) for (let x = 0; x < n; x++, i++) if (d[i * 4 + 3] > 8) { if (k === objs.length) lit[i] = d[i * 4 + 3] > 127; else if (d[i * 4 + 3] > 100) id[i] = k; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } o.box = [x0, y0, x1 - x0 + 1, y1 - y0 + 1]; });
   by = new Uint8Array(n * m); for (let y = 0, i = 0; y < m; y++) for (let x = 0; x < n; x++, i++) by[i] = near1(i, x, y) ? 1 : 0;
-  by = new Uint8Array(n * m); for (let y = 0, i = 0; y < m; y++) for (let x = 0; x < n; x++, i++) by[i] = near1(i, x, y) ? 1 : 0;
+  // 1: the big Spark reaches this cell or one beside it, 2: the page outside it does. A pass that would paint nothing is left out (a clip costs Firefox milliseconds)
+  const sd = DITHER.covers(n, m, [1 / P, 0, 0, 1 / P, 0, 0], star); side = new Uint8Array(n * m); plain = null;
+  for (let y = 0, i = 0; y < m; y++) for (let x = 0; x < n; x++, i++) { const a = sd[i * 4 + 3], v = (a > 0 ? 1 : 0) | (a < 255 ? 2 : 0); for (let v2 = Math.max(0, y - 1); v2 <= Math.min(m - 1, y + 1); v2++) for (let u = Math.max(0, x - 1); u <= Math.min(n - 1, x + 1); u++) side[v2 * n + u] |= v; }
   if (!first) ill.forEach((q, k) => { q.x = objs[k].box[0]; q.y = objs[k].box[1]; q.s = 1; q.full = !q.auto; }); if (!first) glaze();
  }
  // cells x0, y0, w, h through fn(cell index, column, row, threshold) -> colour or nothing, enlarged onto a canvas
@@ -38,17 +40,23 @@
  }
  const pick = (pal, v, b) => { const z = Math.min(pal.length - .001, v * pal.length), l = z | 0; return pal[z - l > b ? l : l - 1]; };
  // out: the part beside the Spark, if it is another one than path
- const inside = (to, path, fn, out = path) => {
-  for (const on of [0, 1]) { if (!on && !out) continue; to.save(); on ? to.clip(star) : to.clip(notStar, 'evenodd'); to.clip(on ? path : out); fn(on ? NEG : SUB, CUT); to.restore(); }
+ const inside = (to, path, fn, out = path, sides = 3) => {
+  for (const on of [0, 1]) { if (!(sides & (on ? 1 : 2)) || (!on && !out)) continue; to.save(); on ? to.clip(star) : to.clip(notStar, 'evenodd'); to.clip(on ? path : out); fn(on ? NEG : SUB, CUT); to.restore(); }
  };
  // A front starts under the cursor in the very frame of the touch, races off and rolls out softly. way: how far a cell lies from the touch, a bit
  // nearer in the direction of the hand. past: how many cells ago the front came by, below 0 not yet; its edge is dithered
  const TRAIL = 20, way = (q, x, y) => oct(x - q.x, y - q.y) - .3 * ((x - q.x) * q.dx + (y - q.y) * q.dy), roll = s => 1 - (1 - s) ** 2.8, past = (q, x, y, b) => 5 + (q.far + TRAIL + 6) * roll(q.s) - way(q, x, y) + edge[y * n + x] * 5 - b * 5;
  // colour of a cell of a touched letter: the front is light everywhere, also on the dark letters, and breaks up into the ground behind it. glow: extra light under the puddle
  const tone = (q, pal, lead, i, x, y, b, glow = 0) => { const u = q.s >= 1 ? 1e3 : past(q, x, y, b); if (u < 0 && !q.full && !(q.base && pal === NEG)) return null; if (u >= 0 && u < 3.5) return lead[0]; if (u >= 0 && u < 3.5 + TRAIL * (1 - b) ** 1.6) return lead[1]; return pick(pal, flow.value(x, y) + glow, b) || pal[0]; };
+ // a finished letter where no signal runs: the number of its cell never changes, so it is worked out once per board
+ const rest = () => { const {heat, at, place} = flow.lie(); if (plain?.heat !== heat || plain.place !== place) plain = {heat, place, at: new Int32Array(n * m).fill(-1), code: new Uint8Array(n * m)}; return (i, x, y, b) => {
+  let s = plain.at[i]; if (s < 0) { s = plain.at[i] = at(x, y); if (!heat[s]) plain.code[i] = pick(CODE, flow.value(x, y), b) || CODE[0]; }
+  if (heat[s]) return pick(CODE, flow.value(x, y), b) || CODE[0];
+  return plain.code[i] ||= pick(CODE, flow.value(x, y), b) || CODE[0];
+ }; };
  // all touched letters as they are now: the finished ones in one go, those with a front running through them one by one. The canvas keeps its picture:
  // first every cell is worked out as a number, and only the rectangle in which numbers changed is painted again, mostly nothing or little
- let have = null, settled = 0; const calm = {s: 1}, CODE = [1, 2, 3, 4], LEAD = [5, 6];
+ let have = null, settled = 0; const CODE = [1, 2, 3, 4], LEAD = [5, 6];
  function glaze() {
   gold = flow.signal().map(rgb);
   if (!ill.size) { if (have) sk.clearRect(0, 0, skin.width, skin.height); have = null; return; }
@@ -60,7 +68,7 @@
   };
   let x0 = n, y0 = m, x1 = 0, y1 = 0, some = false;
   ill.forEach((q, k) => { const [x, y, w, h] = objs[k].box; if (q.s >= 1) { some = true; path.addPath(objs[k].path); if (!q.auto) { q.full = true; out.addPath(objs[k].path); } x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); } });
-  if (some) note(path, out, [x0, y0, x1 - x0, y1 - y0], (i, x, y, b) => by[i] ? tone(calm, CODE, LEAD, i, x, y, b) : 0);
+  const done = some && rest(); if (some) note(path, out, [x0, y0, x1 - x0, y1 - y0], (i, x, y, b) => by[i] ? done(i, x, y, b) : 0);
   // 9 to 12: a letter that is the Spark's negative already and has been touched: before the front only the part on the Spark shows it
   ill.forEach((q, k) => { if (q.s < 1) note(objs[k].path, q.auto ? null : objs[k].path, objs[k].box, (i, x, y, b) => tone(q, CODE, LEAD, i, x, y, b) || (q.base ? (pick(CODE, flow.value(x, y), b) || 1) + 8 : 0)); });
   let X0 = n, Y0 = m, X1 = -1, Y1 = -1; for (let i = 0; i < want.length; i++) if (want[i] !== (have ? have[i] : 0)) { const x = i % n, y = i / n | 0; if (x < X0) X0 = x; if (x > X1) X1 = x; if (y < Y0) Y0 = y; if (y > Y1) Y1 = y; }
@@ -69,7 +77,8 @@
   sk.clearRect(...rect);                                                        // every layer below only draws the cells inside it: no clip for it, that would change the soft edges
   for (const {path, out, box: [x, y, w, h], code} of layers) {
    const a = Math.max(x, X0), b = Math.max(y, Y0), W = Math.min(x + w, X1 + 1) - a, H = Math.min(y + h, Y1 + 1) - b; if (W <= 0 || H <= 0) continue;
-   inside(sk, path, (pal, lead) => cells(sk, [a, b, W, H], (i, X, Y) => { const v = code[(Y - y) * w + X - x]; return !v ? null : v > 8 ? (pal === NEG ? pal[v - 9] : null) : v < 5 ? pal[v - 1] : lead[v - 5]; }), out);
+   let sides = 0; for (let Y = b; Y < b + H && sides !== 3; Y++) for (let X = a; X < a + W; X++) if (code[(Y - y) * w + X - x]) sides |= side[Y * n + X];
+   inside(sk, path, (pal, lead) => cells(sk, [a, b, W, H], (i, X, Y) => { const v = code[(Y - y) * w + X - x]; return !v ? null : v > 8 ? (pal === NEG ? pal[v - 9] : null) : v < 5 ? pal[v - 1] : lead[v - 5]; }), out, sides);
   }
  }
  const near1 = (i, x, y) => id[i] >= 0 || (x && id[i - 1] >= 0) || (x < n - 1 && id[i + 1] >= 0) || (y && id[i - n] >= 0) || (y < m - 1 && id[i + n] >= 0) || (x && y && id[i - n - 1] >= 0) || (x < n - 1 && y && id[i - n + 1] >= 0) || (x && y < m - 1 && id[i + n - 1] >= 0) || (x < n - 1 && y < m - 1 && id[i + n + 1] >= 0);   // a letter or right beside one
@@ -82,9 +91,11 @@
   // the tail is thinner the further it hangs behind: at rest head and tail are one, without a last jump in shape
   const near = (i, x, y) => { const u = cl(((x + .5 - H[0]) * dx + (y + .5 - H[1]) * dy) / L), d = oct(x + .5 - H[0] - u * dx, y + .5 - H[1] - u * dy) / (r * (1 - thin * u)); return cl((1 - d + edge[i] * .8) / .8) * cl((m - 1 - y) / low); };
   const box = [x0, y0, w, h], px = [x0 * P, y0 * P, w * P, h * P], hit = new Set(); c.save(); c.beginPath(); c.rect(...px); c.clip();
-  cells(c, box, (i, x, y, b) => { const q = near(i, x, y); if (q <= b) return; if (id[i] >= 0) hit.add(id[i]); if (lit[i]) return null; const h = flow.warm(x, y); return h > .675 ? gold[0] : h > .3 ? gold[1] : pick(GROUND, .2 + .8 * flow.raw(x, y), b); });
+  const Q = new Float32Array(w * h); cells(c, box, (i, x, y, b) => { const q = Q[(y - y0) * w + x - x0] = near(i, x, y); if (q <= b) return; if (id[i] >= 0) hit.add(id[i]); if (lit[i]) return null; const h = flow.warm(x, y); return h > .675 ? gold[0] : h > .3 ? gold[1] : pick(GROUND, .2 + .8 * flow.raw(x, y), b); });
   c.globalCompositeOperation = 'destination-out'; objs.forEach((o, k) => hit.has(k) && c.fill(o.path)); c.globalCompositeOperation = 'source-over';
-  hit.forEach(k => ill.has(k) && inside(c, objs[k].path, (pal, lead) => cells(c, box, (i, x, y, b) => { const q = near(i, x, y); return q > b ? tone(ill.get(k), pal, lead, i, x, y, b, .3 * q) : null; })));
+  hit.forEach(k => { if (!ill.has(k)) return; const [ox, oy, ow, oh] = objs[k].box, a = Math.max(x0, ox - 1), b = Math.max(y0, oy - 1), W = Math.min(x0 + w, ox + ow + 1) - a, H = Math.min(y0 + h, oy + oh + 1) - b; if (W <= 0 || H <= 0) return;
+   let sides = 0; for (let y = b; y < b + H && sides !== 3; y++) for (let x = a; x < a + W; x++) if (Q[(y - y0) * w + x - x0] > B[(y & 3) * 4 + (x & 3)]) sides |= side[y * n + x];
+   inside(c, objs[k].path, (pal, lead) => cells(c, [a, b, W, H], (i, x, y, t) => { const q = Q[(y - y0) * w + x - x0]; return q > t ? tone(ill.get(k), pal, lead, i, x, y, t, .3 * q) : null; }), undefined, sides); });
   c.restore(); old = px;
  }
  // the cursor has moved: every letter on its way since the last event is touched, however fast it was
@@ -119,6 +130,8 @@
  const crossed = () => { if (!small.matches || still || !id) return; objs.forEach((o, k) => { if (ill.has(k) && !ill.get(k).auto) return; const [x0, y0, w, h] = o.box; for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) { const i = y * n + x; if (id[i] === k && lit[i] && flow.warm(x, y) > .3) return infect(k, x, y, [0, 0]); } }); };
  flow.moved = () => { if (!film.done()) return; crossed(); if (![...ill.values()].some(q => q.s < 1)) glaze(); if (!raf && grown > 0) draw(); };                // the ground moved on, letters and puddle go with it
  let ready = false; const idly = f => window.requestIdleCallback ? requestIdleCallback(f, {timeout: 1000}) : setTimeout(f, 200), stand = () => idly(() => { if (film.done()) { size(); soon(); flow.cells().then(() => { if (film.done()) { claim(); soon(); } }, () => {}); } });
- film.on(() => { const d = film.done(); skin.hidden = !d; if (d) stand(); else if (ready) { ill.forEach((q, k) => q.auto && !q.full ? q.s = 1 : ill.delete(k)); on = -1; have = null; sk.clearRect(0, 0, skin.width, skin.height); glaze(); c.clearRect(0, 0, cv.width, cv.height); old = null; } ready = d; }); if (film.done()) { stand(); ready = true; }
+ // after a resize these canvases still hold the old places of the letters until size() has run, which waits for a quiet moment: unseen until then
+ const moved = () => { const h = hero.getBoundingClientRect(), r = Math.min(3, devicePixelRatio || 1); return skin.width !== Math.round(h.width * r) || skin.height !== Math.ceil(h.height * r); };
+ film.on(() => { const d = film.done(), late = d && moved(); skin.hidden = !d || late; cv.hidden = late; if (d) stand(); else if (ready) { ill.forEach((q, k) => q.auto && !q.full ? q.s = 1 : ill.delete(k)); on = -1; have = null; sk.clearRect(0, 0, skin.width, skin.height); glaze(); c.clearRect(0, 0, cv.width, cv.height); old = null; } ready = d; }); if (film.done()) { stand(); ready = true; }
  else if (film.dress && (window.heroPose || matchMedia('(min-width: 1001px) and (hover: hover)').matches)) flow.cells().then(() => { if (film.done()) return; size(); claim(true); glaze(); skin.hidden = true; film.dress(skin); }, () => film.dress(null));
 })();
