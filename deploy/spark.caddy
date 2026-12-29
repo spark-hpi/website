@@ -74,8 +74,9 @@ http://spark-hpi.de {
 	# pages, test/ the server. If that service is down, only /test answers with an error.
 	@test path /test /test/*
 	handle @test {
+		# comments may carry a picture; the service itself takes at most 2 MB
 		request_body {
-			max_size 16KB
+			max_size 3MB
 		}
 		# The visitor's address, for the limits, as above
 		@proxied {

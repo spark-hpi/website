@@ -27,13 +27,15 @@
    const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; const phone = small.matches, W = 11, H = 11 * h / w, pad = phone || !items.length ? 14 : items.length > 6 ? 96 : 74; B.field(W, H, W * (1 - (phone ? .06 : .1)), H * (1 - 2 * pad / h)); leads.setAttribute('viewBox', `0 0 ${w} ${h}`);
    const pos = at.map((n, i) => B.place(n, ...home[i], 1));
    if (phone) { spots = pos.map(([x, y], i) => quiet[i] ? [-99 - 99 * i, -99] : [x, y]); for (let r = 0; r < 60; r++) for (let i = 0; i < spots.length; i++) for (let j = 0; j < i; j++) { if (quiet[i] || quiet[j]) continue; const dx = spots[i][0] - spots[j][0] || .1, dy = spots[i][1] - spots[j][1] || .1, d = Math.hypot(dx, dy); if (d < 44) { const m = (44 - d) / 2 / d; spots[i][0] += dx * m; spots[i][1] += dy * m; spots[j][0] -= dx * m; spots[j][1] -= dy * m; } } spots.forEach((s, i) => { if (quiet[i]) return; s[0] = Math.max(18, Math.min(w - 18, s[0])); s[1] = Math.max(18, Math.min(h - 18, s[1])); T[i].style.transform = `translate(${Math.round(s[0] - 16)}px, ${Math.round(s[1] - 16)}px)`; }); return; }
-   const wide = T.map(t => t.offsetWidth), gut = parseFloat(getComputedStyle(st).getPropertyValue('--pad')) || 28, rows = {u: [], d: []};
+   const gut = parseFloat(getComputedStyle(st).getPropertyValue('--pad')) || 28, measure = () => T.map(t => t.offsetWidth), rows = {u: [], d: []}; view.classList.remove('tight'); let wide = measure(), gap = 14;
+   // a narrow window with many parts: two rows cannot hold the labels and they lay on each other (spark-sim at 801 to 860 px), so they are set smaller
+   if (wide.reduce((s, v) => s + v + gap, 0) > 2 * (w - 2 * gut) * .92) { view.classList.add('tight'); wide = measure(); gap = 6; }
    ways.forEach((q, i) => { const y = pos[i][1], cost = k => q[k][0] * 40 + (k === 'u' ? y : h - y); rows[q.side || (cost('u') <= cost('d') ? 'u' : 'd')].push(i); });
    // a full row hands its cheapest label to the other one
-   for (const [a, b] of [['u', 'd'], ['d', 'u']]) while (rows[a].reduce((s, i) => s + wide[i] + 14, 0) > w - 2 * gut) rows[b].push(rows[a].splice(rows[a].map((i, k) => [items[i].dataset.side ? 1e9 : ways[i][b][0], k]).sort((p, q) => p[0] - q[0])[0][1], 1)[0]);
+   for (const [a, b] of [['u', 'd'], ['d', 'u']]) while (rows[a].reduce((s, i) => s + wide[i] + gap, 0) > w - 2 * gut) rows[b].push(rows[a].splice(rows[a].map((i, k) => [items[i].dataset.side ? 1e9 : ways[i][b][0], k]).sort((p, q) => p[0] - q[0])[0][1], 1)[0]);
    for (const k of ['u', 'd']) {
     const r = rows[k].sort((a, b) => pos[a][0] - pos[b][0]), x = r.map(i => pos[i][0] - wide[i] / 2);
-    for (let n = 0; n < 80; n++) { for (let j = 1; j < r.length; j++) { const o = x[j - 1] + wide[r[j - 1]] + 14 - x[j]; if (o > 0) { x[j - 1] -= o / 2; x[j] += o / 2; } } if (r.length) { x[0] = Math.max(gut, x[0]); const e = r.length - 1; x[e] = Math.min(w - gut - wide[r[e]], x[e]); } }
+    for (let n = 0; n < 80; n++) { for (let j = 1; j < r.length; j++) { const o = x[j - 1] + wide[r[j - 1]] + gap - x[j]; if (o > 0) { x[j - 1] -= o / 2; x[j] += o / 2; } } if (r.length) { x[0] = Math.max(gut, x[0]); const e = r.length - 1; x[e] = Math.min(w - gut - wide[r[e]], x[e]); } }
     r.forEach((i, j) => { const top = k === 'u' ? 18 : h - 18 - 44, y = k === 'u' ? 62 : h - 62; T[i].style.transform = `translate(${Math.round(x[j])}px, ${top}px)`; spots[i] = {k, x: Math.max(x[j] + 10, Math.min(x[j] + wide[i] - 10, pos[i][0])), y, i, lane: 0}; });
     // lines that run side by side turn at different heights, so none lies on or crosses another
     const s = r.map(i => spots[i]), X = r.map(i => pos[i][0]);

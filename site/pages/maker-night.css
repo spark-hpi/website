@@ -15,6 +15,8 @@ html.is-mn26{color-scheme:only light;--bg:#000;--blue:#fff;--pale:#fff;--text:#b
 
 .plate{justify-self:start;margin:calc(10*var(--c)) 0 0 calc(50vw - 40*var(--c));color:#000;display:grid;gap:16px;justify-items:start;width:min(260px,calc(50vw + 40*var(--c) - var(--gut)))}.plate p{font-size:19px;line-height:1.36}
 .mn26 .plate .btn{background:#000;border-color:#000;color:#fff}@media(hover:hover){.mn26 .plate .btn:hover{background:#fff;color:#000}}.night :focus-visible{outline-color:#000}
+
+@media(max-width:359px){.night h1 img{width:267px}}
 @media(min-width:700px){.night h1 img{width:calc(322*var(--c))}}
 @media(min-width:1080px){.night h1{padding-top:calc(25*var(--c))}.plate{justify-self:center;width:calc(80*var(--c));min-width:232px;margin:calc(8*var(--c)) 0 0 calc(-7*var(--c));justify-items:center;text-align:center;gap:calc(4*var(--c))}.plate p{font-size:clamp(17px,calc(4.8*var(--c)),24px);line-height:1.3;text-wrap:balance}}
 

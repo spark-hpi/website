@@ -90,6 +90,7 @@
  window.film = {at: t => { cancelAnimationFrame(raf); raf = 0; at(t); }, play: () => { cancelAnimationFrame(raf); t0 = 0; raf = requestAnimationFrame(tick); }, resize: () => { size(); at(now); }, on: f => listeners.push(f), dress: s => { dress = s; rows.forEach(r => r.have = r.type = null); dressed?.(); }, done: () => now >= heroEnd(),
   // for puddle.js, in screen pixels: every letter on its own, the Spark last
   parts: () => [...at0.flatMap(([l, t, z, vx, vy, high], i) => (LETTERS ||= letterPaths())[i].map(o => { const path = new Path2D(); path.addPath(o.p, new DOMMatrix([z * R, 0, 0, z * R, (l - vx * z) * R, (t - vy * z) * R])); return {path, line: i, at: [(l + (o.l - vx) * z) * R, (t - high * .1) * R, (o.r - o.l) * z * R, high * 1.2 * R]}; })), {path: star}]};
+ hero.dataset.up = '';                                             // from here on this script says what of the letters shows (style.css)
  const frozen = q.has('t') ? +q.get('t') : window.heroStill || matchMedia('(prefers-reduced-motion: reduce)').matches ? 99 : null;
  size(); const stand = () => [hero.clientWidth, hero.clientHeight, devicePixelRatio, ...type.flatMap(s => { const b = s.getBoundingClientRect(); return [b.width, b.height]; })].join(); let was = stand();
  addEventListener('resize', () => { const now = stand(); if (now !== was) { was = now; film.resize(); } });
