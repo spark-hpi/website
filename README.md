@@ -16,6 +16,10 @@ For the two services you need Node 22.18 or newer. `npm ci` followed by `npm tes
 
 **A push to `main` goes live**, so work on a branch. `.github/workflows/deploy.yaml` runs the tests and then, on the spark VM, `deploy/deploy.sh`. The script starts both services and switches the server over to the new `site/`. It keeps the last 5 releases for a rollback. If the message service doesn't start, the site stays as it was; if only the dashboard fails, the site still goes live.
 
+## Trying a new version first
+
+<https://spark-hpi.de/test> shows a version that is not live yet, behind a password (the secret `TEST_PASSWORD`), and visitors can leave comments on it. The pages come from the branch `test`, and the workflow Deploy, started by hand with "test", puts them on the server without touching the live site. The small server behind it is in `test/`, and `deploy/spark.caddy` passes `/test` on to it. **Never merge the branch `test` into `main`.**
+
 ## Messages
 
 The contact form on the site opens the visitor's own mail app and no longer uses this service, which still runs for the messages it already holds. It still accepts messages at `/api/messages`: one IP address may send 3 in 10 minutes and 20 a day, and all visitors together 100 an hour (`messages/limits.ts`).
